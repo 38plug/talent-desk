@@ -1,8 +1,8 @@
 # Talent Desk — System Handoff
 
 > Ground truth is the shipped code, not prior intent.
-> **Documented from:** `ce2c253e6f43ac07a819ad1a20ab36a6c6322ab2` (docs refresh after compact frost liquid glass at `1a972ead`; product = Vite SPA + optional cloud)
-> **Visual system:** [`DESIGN.md`](./DESIGN.md) + [`.impeccable/design.json`](./.impeccable/design.json) — tokens from `src/index.css` `@theme` (lime-glass). Occupied-glass type/padding from PRs #8–#9. Overlay portal from PRs #10–#11. Candidate profile + delete from PRs #12–#13. Offer glass preview from PR #14. Hover pill, collapsed tooltip, spring page enter from PR #15. Candidate Forex/Chinese market chips from PR #16. Male/Female gender chips from PR #17. Admin accounts table + role badges from PRs #19–#20 (no token rebuild). Full shared desk (no `forUser`; seat delete keeps rows) from PR #21. Cloud sync (hosted Supabase feature flag + Settings storage/upload chrome) from PR #22. Languages column + icon-only row actions from PR #23. Glowing DeskTotalsStrip from PRs #24 + #28. Interview Calendar (`/calendar`) from PR #25. HeaderClock from PR #27. Offer-preview linked candidates + `?id=` drawer hold from PR #26. Interview start toast + OS Notification from PR #29. Personal Telegram (`/telegram`, teleproto) from PR #31. Header activity bell from PR #32. 1s live poll of bell + open Telegram thread from PR #33. Telegram Chats vs Groups + unread cap from PR #34. Past-interview Confirmed/Declined + Estimated commission from PR #35. Candidate stage auto-sync from interviews from PR #36. **Pattern C liquid glass** (`<GlassPanel>`, `Button variant="glass"`, glass `Modal`, vendored `src/lib/liquid-glass.js`) from `fe180685` (2026-11-26), **restrained optics** from `29c1275`, then **compact frost** from `1a972ead` (2026-11-26): desktop Pattern C (`DESK_GLASS` chroma 0.06 / specular 0.35); mobile / narrow touch skips `feDisplacementMap` and uses `.liquid-glass-host--frost`. Even mesh (no left-edge hotspot). `@theme` color/type tokens unchanged.
+> **Documented from:** `da0683f2de7a98d335dc75b39eb95f75afc872ea` (merge PR #40 — backdrop-lens glass + BrandLogo + compact Overview; product = Vite SPA + optional cloud)
+> **Visual system:** [`DESIGN.md`](./DESIGN.md) + [`.impeccable/design.json`](./.impeccable/design.json) — tokens from `src/index.css` `@theme` (lime-glass). Occupied-glass type/padding from PRs #8–#9. Overlay portal from PRs #10–#11. Candidate profile + delete from PRs #12–#13. Offer glass preview from PR #14. Hover pill, collapsed tooltip, spring page enter from PR #15. Candidate Forex/Chinese market chips from PR #16. Male/Female gender chips from PR #17. Admin accounts table + role badges from PRs #19–#20 (no token rebuild). Full shared desk (no `forUser`; seat delete keeps rows) from PR #21. Cloud sync (hosted Supabase feature flag + Settings storage/upload chrome) from PR #22. Languages column + icon-only row actions from PR #23. Glowing DeskTotalsStrip from PRs #24 + #28. Interview Calendar (`/calendar`) from PR #25. HeaderClock from PR #27. Offer-preview linked candidates + `?id=` drawer hold from PR #26. Interview start toast + OS Notification from PR #29. Personal Telegram (`/telegram`, teleproto) from PR #31. Header activity bell from PR #32. 1s live poll of bell + open Telegram thread from PR #33. Telegram Chats vs Groups + unread cap from PR #34. Past-interview Confirmed/Declined + Estimated commission from PR #35. Candidate stage auto-sync from interviews from PR #36. Liquid glass (`<GlassPanel>`, `Button variant="glass"`, glass `Modal`, vendored `src/lib/liquid-glass.js`) from `fe180685` (2026-11-26), restrained optics from `29c1275`, compact frost from `1a972ead`, then **backdrop-lens + BrandLogo + compact Overview** from PR #40 / `da0683f2` (2026-11-26): desktop `mode: 'backdrop'` (`DESK_GLASS` refraction 24 / chroma 0.06 / specular 0.4); mobile / narrow touch skips the SVG lens and uses `.liquid-glass-host--frost` (`blur(36px) saturate(1.85)`). Even mesh (no left-edge hotspot). `@theme` color/type tokens unchanged.
 > **Product / agent docs:** [`PRODUCT.md`](./PRODUCT.md), [`AGENTS.md`](./AGENTS.md), [`README.md`](./README.md), [`docs/local-data.md`](./docs/local-data.md), [`docs/cloud-sync.md`](./docs/cloud-sync.md)
 > **Refresh this file** whenever the desk is built or rebuilt. If `HEAD` still matches **Documented from** and product facts are unchanged, leave handoff + design untouched.
 
@@ -34,7 +34,7 @@ Export is **table CSV** plus a Settings **JSON dump**. Header search is chrome o
 | Desk shell | Session required | `AppShell` (`data-td-glass-stage` + `.bg-mesh`; hover pill, collapsed glass tooltip, HeaderClock, header notification bell, InterviewReminderWatcher) |
 | Telegram | Session required | `TelegramPage` (`/telegram`, nav `07`) — creds/phone/code/2FA on `.card-surface`, then dialogs / thread / candidate match |
 | Overview … Settings | Same | lazy pages under `AppShell` + `PageTransition` (`springSoft` opacity/y; no CSS filter on wrapper) |
-| Overlays | Any desk page | `Modal` / `Drawer` portal to `document.body` (`z-[200]`, `springSnappy` on the panel). Offer preview uses `glass` (desktop Pattern C / compact `--frost`). |
+| Overlays | Any desk page | `Modal` / `Drawer` portal to `document.body` (`z-[200]`, `springSnappy` on the panel). Offer preview uses `glass` (desktop backdrop-lens / compact `--frost`). HeaderNotifications dropdown also portals to `document.body` (`z-60`). |
 | Admin | `canViewAdmin(role)` | `AdminRoute` + `AdminPage` |
 
 Unsigned visitors always go to `/login`. There is no `talent-desk-demo-ui` flag.
@@ -57,7 +57,7 @@ Browser (Vite 8 + React 19 + React Router 7)
   ├─ Interview alerts    →  in-app toast (body portal z-220) + browser Notification
   ├─ Header activity     →  1s TanStack poll of `activities` (+ cloud realtime invalidate)
   ├─ Motion              →  framer-motion + GSAP slide-pill
-  ├─ Liquid glass        →  src/lib/liquid-glass.js Pattern C on desktop; .liquid-glass-host--frost on compact (leaf panes / chrome only)
+  ├─ Liquid glass        →  src/lib/liquid-glass.js mode:backdrop on desktop; .liquid-glass-host--frost on compact (leaf panes / chrome only)
   └─ SFX                 →  Web Audio (muted by default)
 ```
 
@@ -167,18 +167,20 @@ No object storage. Header search does not query. Never put `service_role` in `VI
 ## File map
 
 ```
-src/index.css                          → @theme tokens + even mesh / liquid-glass-host / --frost compact / leftover .glass-panel / card / nav / table CSS
-src/lib/liquid-glass.js                → vendored liquidglass.dev engine (Pattern C SVG lens)
+src/index.css                          → @theme tokens + even mesh / liquid-glass-host / --frost compact / header-pad / page-pad / brand-logo / leftover .glass-panel / card / nav / table CSS
+src/lib/liquid-glass.js                → vendored liquidglass.dev engine (backdrop-lens SVG)
 src/lib/liquid-glass.d.ts              → types for createGlass
-src/hooks/useLiquidGlass.ts            → DESK_GLASS / DESK_GLASS_BUTTON + isCompactGlassViewport / prefersReducedTransparency
-src/components/ui/GlassPanel.tsx       → Pattern C on desktop; --frost on compact over [data-td-glass-stage]
+src/hooks/useLiquidGlass.ts            → DESK_GLASS (refraction 24 / specular 0.4) / DESK_GLASS_BUTTON + isCompactGlassViewport / prefersReducedTransparency
+src/components/ui/GlassPanel.tsx       → mode:backdrop on desktop; --frost on compact over [data-td-glass-stage]
+src/components/brand/BrandLogo.tsx     → PNG lockup /brand/td-mark-*.png (rail sm, auth md pulse)
+public/brand/*                         → td-mark-128/256/512.png, apple-touch-icon.png; public/favicon-32.png
 src/main.tsx                           → StrictMode mount
 src/App.tsx                            → QueryClient + AuthProvider + routes
 src/auth/AuthProvider.tsx              → cloud: getSession + onAuthStateChange; local: localStorage + notifyAuthChanged
 src/auth/ProtectedRoute.tsx            → session required; AdminRoute
 src/pages/LoginPage.tsx                → helper copy: cloud on vs off; friendlyCloudAuthError when sync on
 src/pages/RegisterPage.tsx             → MAX_ACCOUNTS copy; friendlyCloudAuthError when sync on
-src/pages/DashboardPage.tsx           → GlassPanel KPI/chart/table panes; recent table: market + gender chips
+src/pages/DashboardPage.tsx           → GlassPanel KPI/chart/table panes; compact 2-col KPIs + denser charts; recent table: market + gender chips
 src/pages/CandidatesPage.tsx          → DeskTotalsStrip, schedule→calendar deep-link, `?id=` drawer deep-link, add/edit (wide modal), market/gender filters + chips, drawer, named delete confirm
 src/pages/OffersPage.tsx              → DeskTotalsStrip; card grid + glass preview modal (linked candidates by offerId); Edit/Delete stopPropagation
 src/pages/InterviewsPage.tsx          → DeskTotalsStrip; upcoming/past; Confirmed/Declined on past
@@ -195,14 +197,15 @@ src/pages/TelegramPage.tsx             → personal MTProto chat; Chats vs Group
 src/lib/telegram-mtproto.ts            → api creds / session helpers for Telegram user client
 src/pages/SettingsPage.tsx              → Storage row; Cloud sync upload card when flag on; JSON import/export
 src/pages/AdminPage.tsx               → seats KPIs, role Select, Add account, Protected owner
-src/components/layout/AppShell.tsx     → collapsible rail + hover pill + glass tooltip + header (live Intl clock, notification bell) + InterviewReminderWatcher
-src/components/layout/HeaderNotifications.tsx → bell badge for Added candidate/offer activity (1s poll + cloud realtime)
+src/components/layout/AppShell.tsx     → collapsible rail + BrandLogo + hover pill + glass tooltip + header-pad / page-pad + InterviewReminderWatcher
+src/components/layout/HeaderNotifications.tsx → bell badge; dropdown portals to document.body (1s poll + cloud realtime)
 src/lib/desk-notifications.ts          → seen watermark + add-activity filter
 src/components/layout/HeaderClock.tsx  → header date+time (browser locale / local TZ, 1s tick)
 src/lib/datetime.ts                    → datetime-local helpers + header Intl formatters
-src/components/auth/AuthShell.tsx      → data-td-glass-stage orbs + GlassPanel card + sound toggle
+src/components/auth/AuthShell.tsx      → data-td-glass-stage orbs + BrandLogo + GlassPanel card + sound toggle
+index.html                             → viewport-fit=cover; /favicon-32.png; apple-touch-icon
 src/components/motion/*                → PageTransition (springSoft opacity/y, no filter), Motion, AnimatedNumber, SoundToggle
-src/components/ui/*                    → Button (`variant="glass"` desktop Pattern C / compact frost), Input, Card (p-6, CardTitle text-xl), Badge (`stageTone` / `marketTone` / `genderTone`), GlassPanel, Modal/Drawer (body portal, springSnappy, `glass`), charts
+src/components/ui/*                    → Button (`variant="glass"` desktop backdrop-lens / compact frost), Input, Card (p-6, CardTitle text-xl), Badge (`stageTone` / `marketTone` / `genderTone`), GlassPanel, Modal/Drawer (body portal, springSnappy, `glass`), charts
 src/lib/api.ts                         → app façade (cloud-db when sync on, else local-db); canViewAdmin / canManagePipeline
 src/lib/supabase.ts                    → client + isCloudSyncEnabled feature flag
 src/lib/cloud-db.ts                    → hosted Supabase CRUD + upload/migrate
@@ -235,7 +238,7 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 | `.nav-tooltip` 70ms in / 180ms out | Collapsed rail labels |
 | Page `springSoft` y:14 in / y:-8 0.2s out (no CSS filter on wrapper) | `PageTransition` |
 | Overlay fade 0.2s; panel `springSnappy` blur-scale | `Modal` / `Drawer` |
-| `Modal glass` desktop Pattern C / compact frost (no Framer filter on panel) | Offer preview |
+| `Modal glass` desktop backdrop-lens / compact frost (no Framer filter on panel) | Offer preview |
 | `Button variant="glass"` | CSV export, calendar Today/prev/next, Scan offer, Edit offer |
 | `fadeUp` + stagger 0.07 | Dashboard, auth form |
 | `AnimatedNumber` | KPIs, gauge, live-desk money, **DeskTotalsStrip** |
@@ -263,8 +266,8 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 - Admin notes card prints the preferred-admin mailbox from `PRIMARY_ADMIN_EMAIL`. Do not copy that address into either docs file.
 - Offer-preview **Open**, interview-toast **Open interviews**, and Telegram candidate/API links are `text-cyan hover:text-lime`. In-page links in `DESIGN.md` are lime — do not canonize cyan as a second link color; new work should use lime.
 - `.glass-panel` CSS (`backdrop-filter: blur(20px) saturate(1.25)`) remains in `src/index.css` but **no live TSX uses the class**. Live frost is `.liquid-glass-host--frost` on compact viewports only. Do not revive `.glass-panel` as a working pane.
-- Do not restore the hard repeating-stripe `.bg-mesh` / `.td-glass-silk` from `fe180685`, or the left-edge hotspot mesh from `29c1275` — those produced oily glare / mobile rim ripples. Even orbs only. Do not run Pattern C refraction on compact viewports.
-- Open PRs are **not** on `main` — do not document them as live: #30 (DeskTotalsStrip per-cell subtexts), #38 (mobile Overview layout + notifications portal), #39 (liquid-glass brand logo).
+- Do not restore the hard repeating-stripe `.bg-mesh` / `.td-glass-silk` from `fe180685`, Pattern C stage-copy layers (`.td-glass-copy` is `display: none`), or the left-edge hotspot mesh from `29c1275` — those produced oily glare / opaque charcoal panes / mobile rim ripples. Even orbs only. Do not run Pattern C refraction on compact viewports.
+- Open PRs are **not** on `main` — do not document them as live: #30 (DeskTotalsStrip per-cell subtexts). #38 / #39 closed unmerged (superseded by merged #40).
 
 ## Invariants for the next build
 
@@ -279,7 +282,7 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 9. **Cloud sync is opt-in via env.** Hosted Supabase with `VITE_SUPABASE_*` is supported; keep localStorage fallback when unset. Never require Docker. Never expose `service_role` to the client.
 10. **Do not commit secrets.** Password hashes, salts, and export JSON with credentials stay out of git. Do not print `OWNER_EMAIL` in docs.
 11. **Vercel is a SPA, not an SSR host.** Keep `vercel.json` rewrites to `index.html`.
-12. **Overlays live on `document.body`.** Do not put CSS `filter` on `PageTransition`. Do not put `backdrop-blur` on the modal overlay. Framer blur on the **dialog panel** during open is the preview motion.
+12. **Overlays live on `document.body`.** Modal / Drawer at `z-[200]`. HeaderNotifications dropdown portals to `document.body` at `z-60` (do not clip it under the sticky header). Do not put CSS `filter` on `PageTransition`. Do not put `backdrop-blur` on the modal overlay. Framer blur on the **dialog panel** during open is the preview motion (opaque modals only; glass modals skip it).
 13. **Candidate delete is named + cascading.** Confirm modal must show the name. Cascade interviews and earnings; never delete the linked offer. Profile fields migrate; do not wipe older rows.
 14. **Nav pill follows hover and active.** Kill in-flight GSAP tweens. Collapsed labels are the glass tooltip, not a native `title`.
 15. **Offer cards open a glass preview.** Edit/Delete on the card must `stopPropagation`. Preview uses `Modal` `wide` + `glass`.
