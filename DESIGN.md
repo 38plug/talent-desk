@@ -193,6 +193,7 @@ Density is operational. Dashboard panes, the auth card, and DeskTotalsStrip use 
 - `BrandLogo` PNG lockup (`/brand/td-mark-*.png`) with lime drop-shadow + sheen (not a CSS TD square, not a three-stop gradient)
 - GSAP stretchy lime nav pill on hover + active + collapsible 17rem → 4.75rem rail with glass tooltips
 - Liquid-glass panes (`<GlassPanel>` over `[data-td-glass-stage]`): `@ybouane/liquidglass` WebGL on desktop + mobile, CSS frost fallback; neon Recharts (lime + peach)
+- CSS glass cards (`.glass-card` / `.card-surface` / `.hero-glass` / `.glass-rail`): frosted `rgba(20,20,25,0.55–0.75)` + `blur(20–32px)` + `#A3E635` edge glow — docs in Project `docs/glass-card-css.md`
 - `Button variant="glass"` for quiet chrome (export, calendar, scan, offer edit) — not conversion
 - Auth liquid-glass card on orbs — no rail until session; no demo-preview bypass
 - Offer cards click into a wide glass preview modal with a linked-candidates list; Edit/Delete stay independent

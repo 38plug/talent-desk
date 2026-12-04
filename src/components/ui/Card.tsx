@@ -6,7 +6,7 @@ export function Card({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('card-surface p-6', className)} {...props}>
+    <div className={cn('glass-card card-surface p-6', className)} {...props}>
       {children}
     </div>
   )

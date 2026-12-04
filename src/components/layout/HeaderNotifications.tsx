@@ -160,7 +160,7 @@ export function HeaderNotifications() {
             ref={panelRef}
             role="dialog"
             aria-label="Desk notifications"
-            className="fixed z-[60] max-h-[min(24rem,calc(100dvh-5rem))] overflow-hidden rounded-[16px] border border-border bg-canvas-raised/95 shadow-[0_16px_48px_rgb(0_0_0/0.45)] backdrop-blur-xl"
+            className="glass-card fixed z-[60] max-h-[min(24rem,calc(100dvh-5rem))] overflow-hidden rounded-[16px]"
             style={{
               top: panelBox.top,
               left: panelBox.left,

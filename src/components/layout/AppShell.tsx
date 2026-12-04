@@ -146,7 +146,7 @@ export function AppShell() {
     <div className="bg-mesh flex min-h-dvh overflow-x-hidden" data-td-glass-stage>
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex flex-col border-r border-border bg-canvas-raised/95 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl transition-[width,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:static lg:translate-x-0',
+          'glass-rail fixed inset-y-0 left-0 z-40 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-[width,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:static lg:translate-x-0',
           collapsed ? 'w-[4.75rem]' : 'w-[17rem]',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
@@ -330,7 +330,7 @@ export function AppShell() {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="header-pad sticky top-0 z-20 flex items-center gap-2 border-b border-border bg-canvas/80 backdrop-blur-xl sm:gap-3">
+        <header className="glass-header header-pad sticky top-0 z-20 flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             className="shrink-0 rounded-[12px] border border-border p-2 text-ink-muted hover:bg-white/5 lg:hidden"

@@ -157,7 +157,7 @@ export function DashboardPage() {
       ) : null}
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-5">
-        <MotionItem className="hero-gradient-violet relative overflow-hidden rounded-[20px] p-5 text-white shadow-[0_0_48px_rgb(198_244_50/0.15)] sm:p-6 lg:col-span-3">
+        <MotionItem className="hero-glass relative overflow-hidden rounded-[20px] p-5 text-white sm:p-6 lg:col-span-3">
           <p className="floating-label text-[11px] tracking-[0.22em] uppercase">{APP_NAME}</p>
           <h2 className="mt-2 max-w-lg text-2xl font-extrabold tracking-tight sm:text-4xl">
             Pipeline command center
@@ -204,7 +204,7 @@ export function DashboardPage() {
               ].map((cell) => (
                 <div
                   key={cell.label}
-                  className="min-w-0 rounded-[12px] border border-white/5 bg-white/[0.04] px-2 py-2.5 backdrop-blur"
+                  className="glass-inset min-w-0 px-2 py-2.5"
                 >
                   <p className="text-[10px] font-semibold tracking-wide text-ink-dim uppercase">
                     {cell.label}
@@ -283,7 +283,7 @@ export function DashboardPage() {
                     initial={reduce ? false : { opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ ...springSoft, delay: 0.05 * i }}
-                    className="flex items-start justify-between gap-3 rounded-[14px] border border-border bg-canvas-raised/70 px-3.5 py-3"
+                    className="glass-inset flex items-start justify-between gap-3 px-3.5 py-3"
                     onMouseEnter={() => playSfx('hover')}
                   >
                     <div className="min-w-0">
