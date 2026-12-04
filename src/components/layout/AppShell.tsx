@@ -153,7 +153,7 @@ export function AppShell() {
       >
         <div
           className={cn(
-            'flex items-center gap-3 border-b border-border py-5',
+            'flex items-center gap-3 border-b border-white/10 py-5',
             collapsed ? 'justify-center px-2' : 'px-5',
           )}
         >
@@ -272,10 +272,10 @@ export function AppShell() {
           })}
         </nav>
 
-        <div className={cn('space-y-3 border-t border-border p-3', collapsed && 'px-2')}>
+        <div className={cn('space-y-3 border-t border-white/10 p-3', collapsed && 'px-2')}>
           <button
             type="button"
-            className="hidden w-full items-center justify-center gap-2 rounded-[12px] border border-border py-2 text-xs font-semibold text-ink-muted hover:border-lime/40 hover:text-lime lg:flex"
+            className="glass-inset hidden w-full items-center justify-center gap-2 py-2.5 text-xs font-semibold text-ink-muted hover:border-lime/40 hover:text-lime lg:flex"
             onClick={toggleCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -284,7 +284,7 @@ export function AppShell() {
           </button>
           <div
             className={cn(
-              'overflow-hidden rounded-[18px] border border-lime/25 bg-lime/10',
+              'glass-inset overflow-hidden',
               collapsed && 'hidden',
             )}
           >
@@ -333,7 +333,7 @@ export function AppShell() {
         <header className="glass-header header-pad sticky top-0 z-20 flex items-center gap-2 sm:gap-3">
           <button
             type="button"
-            className="shrink-0 rounded-[12px] border border-border p-2 text-ink-muted hover:bg-white/5 lg:hidden"
+            className="glass-inset shrink-0 p-2 text-ink-muted hover:border-lime/35 hover:text-lime lg:hidden"
             onClick={() => {
               playSfx('thud')
               setMobileOpen(true)
@@ -355,7 +355,7 @@ export function AppShell() {
             <div className="relative hidden md:block">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-dim" />
               <input
-                className="h-10 w-60 rounded-full border border-border bg-surface/80 pl-9 pr-3 text-sm text-ink placeholder:text-ink-dim focus:border-lime/50 focus:outline-none focus:ring-2 focus:ring-lime/20"
+                className="glass-inset h-10 w-60 rounded-full !border-[rgb(163_230_53/0.22)] bg-[rgb(12_12_16/0.55)] pl-9 pr-3 text-sm text-ink placeholder:text-ink-dim focus:border-lime/50 focus:outline-none focus:ring-2 focus:ring-lime/20"
                 placeholder="Search Talent Desk…"
                 aria-label="Search"
                 onFocus={() => playSfx('pop')}

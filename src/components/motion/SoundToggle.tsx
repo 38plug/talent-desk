@@ -16,7 +16,7 @@ export function SoundToggle({ className }: { className?: string }) {
       aria-label={muted ? 'Unmute UI sounds' : 'Mute UI sounds'}
       title={muted ? 'Unmute UI sounds' : 'Mute UI sounds'}
       className={cn(
-        'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/70 text-ink-muted backdrop-blur transition hover:border-cyan/40 hover:text-cyan',
+        'glass-inset inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition hover:border-lime/40 hover:text-lime',
         className,
       )}
       onClick={() => {

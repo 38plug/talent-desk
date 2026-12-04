@@ -60,13 +60,13 @@ function GaugeRing({
           initial={reduce ? { strokeDashoffset: offset } : { strokeDashoffset: c }}
           animate={{ strokeDashoffset: offset }}
           transition={{ duration: reduce ? 0 : 1.15, ease: [0.16, 1, 0.3, 1] }}
-          style={{ filter: 'drop-shadow(0 0 8px rgba(198,244,50,0.65))' }}
+          style={{ filter: 'drop-shadow(0 0 10px rgba(163,230,53,0.7))' }}
         />
         <defs>
           <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#F4B183" />
-            <stop offset="55%" stopColor="#C6F432" />
-            <stop offset="100%" stopColor="#D9FF6A" />
+            <stop offset="55%" stopColor="#A3E635" />
+            <stop offset="100%" stopColor="#BEF264" />
           </linearGradient>
         </defs>
       </svg>
@@ -148,41 +148,41 @@ export function DashboardPage() {
   ]
 
   return (
-    <MotionStagger className="space-y-4 sm:space-y-5">
+    <MotionStagger className="space-y-6 sm:space-y-7">
       {data.candidates === 0 && data.liveOffers === 0 && data.totalIncome === 0 && data.estimated === 0 ? (
-        <MotionItem className="rounded-[16px] border border-lime/30 bg-lime/10 px-4 py-3 text-sm text-lime shadow-[0_0_24px_rgb(198_244_50/0.12)]">
+        <MotionItem className="glass-card px-5 py-4 text-sm text-lime">
           <span className="font-semibold">{APP_NAME}</span> has no pipeline rows yet for this account.
           KPIs stay at zero until you add records or import JSON from Settings.
         </MotionItem>
       ) : null}
 
-      <div className="grid gap-3 sm:gap-4 lg:grid-cols-5">
-        <MotionItem className="hero-glass relative overflow-hidden rounded-[20px] p-5 text-white sm:p-6 lg:col-span-3">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-5">
+        <MotionItem className="hero-glass relative overflow-hidden p-6 text-white sm:p-8 lg:col-span-3">
           <p className="floating-label text-[11px] tracking-[0.22em] uppercase">{APP_NAME}</p>
-          <h2 className="mt-2 max-w-lg text-2xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="mt-3 max-w-lg text-2xl font-extrabold tracking-tight sm:text-4xl">
             Pipeline command center
           </h2>
-          <p className="mt-2 max-w-md text-sm text-white/85">
+          <p className="mt-3 max-w-md text-sm text-white/85 sm:text-base">
             Scan income, confirm estimates, and clear what needs attention today.
           </p>
           <Link
             to="/candidates"
             onMouseEnter={() => playSfx('pop')}
             onClick={() => playSfx('bass')}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-canvas glow-lime transition hover:bg-lime-glow sm:mt-6"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-canvas glow-lime transition hover:bg-lime-glow sm:mt-8"
           >
             Open candidates <ArrowUpRight className="h-4 w-4" />
           </Link>
           <motion.div
-            className="pointer-events-none absolute -right-8 -bottom-12 h-48 w-48 rounded-full bg-lime/25 blur-3xl"
-            animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.25, 0.45, 0.25] }}
+            className="pointer-events-none absolute -right-8 -bottom-12 h-48 w-48 rounded-full bg-lime/20 blur-3xl"
+            animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.2, 0.4, 0.2] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <div className="pointer-events-none absolute top-6 right-10 h-20 w-20 rounded-full bg-peach/20 blur-2xl" />
+          <div className="pointer-events-none absolute top-6 right-10 h-20 w-20 rounded-full bg-violet/25 blur-2xl" />
         </MotionItem>
 
         <MotionItem className="lg:col-span-2">
-          <GlassPanel className="relative h-full overflow-hidden rounded-[20px] p-4 sm:p-5">
+          <GlassPanel className="relative h-full p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-lime uppercase">
@@ -223,32 +223,32 @@ export function DashboardPage() {
         </MotionItem>
       </div>
 
-      <MotionStagger fast className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
+      <MotionStagger fast className="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
         {kpis.map((k) => (
           <MotionItem key={k.label} hoverSfx>
-            <GlassPanel className="card-glow !p-3 sm:!p-4">
-              <div className="flex items-start justify-between gap-1.5">
+            <GlassPanel className="p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-2">
                 <div
-                  className="flex h-7 w-7 items-center justify-center rounded-[9px] sm:h-9 sm:w-9 sm:rounded-[12px]"
+                  className="flex h-9 w-9 items-center justify-center rounded-[12px] sm:h-10 sm:w-10 sm:rounded-[14px]"
                   style={{ background: `${k.color}22`, boxShadow: `0 0 18px ${k.color}33` }}
                 >
-                  <k.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" style={{ color: k.color }} />
+                  <k.icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" style={{ color: k.color }} />
                 </div>
                 <Sparkline data={k.spark} color={k.color} />
               </div>
-              <p className="mt-2 text-[11px] text-ink-muted sm:text-sm">{k.label}</p>
-              <p className="mt-0.5 text-lg font-extrabold tracking-tight tabular text-ink sm:text-2xl">
+              <p className="mt-3 text-xs text-ink-muted sm:text-sm">{k.label}</p>
+              <p className="mt-1 text-xl font-extrabold tracking-tight tabular text-ink sm:text-2xl">
                 <AnimatedNumber value={k.value} money={k.money} />
               </p>
-              <p className="mt-1 text-[10px] leading-snug text-ink-muted sm:text-xs">{k.delta}</p>
+              <p className="mt-1.5 text-[11px] leading-snug text-ink-muted sm:text-xs">{k.delta}</p>
             </GlassPanel>
           </MotionItem>
         ))}
       </MotionStagger>
 
-      <div className="grid gap-3 sm:gap-4 xl:grid-cols-3">
+      <div className="grid gap-5 sm:gap-6 xl:grid-cols-3">
         <MotionItem className="xl:col-span-2">
-          <GlassPanel className="card-glow min-w-0 p-4 sm:p-7">
+          <GlassPanel className="min-w-0 p-5 sm:p-7">
             <CardHeader className="mb-3 sm:mb-5">
               <div className="min-w-0">
                 <CardTitle className="text-lg sm:text-xl">Income vs estimated</CardTitle>
@@ -262,8 +262,8 @@ export function DashboardPage() {
           </GlassPanel>
         </MotionItem>
         <MotionItem>
-          <GlassPanel className="card-glow flex h-full flex-col p-4 sm:p-7">
-            <CardHeader className="mb-3 sm:mb-5">
+          <GlassPanel className="flex h-full flex-col p-5 sm:p-7">
+            <CardHeader className="mb-4 sm:mb-5">
               <div className="min-w-0">
                 <CardTitle className="text-lg sm:text-xl">Needs attention</CardTitle>
                 <CardSubtitle className="text-sm sm:text-[15px]">
@@ -305,10 +305,10 @@ export function DashboardPage() {
         </MotionItem>
       </div>
 
-      <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-3">
         <MotionItem>
-          <GlassPanel className="card-glow flex h-full min-w-0 flex-col p-4 sm:p-7">
-            <CardHeader className="mb-3 sm:mb-5">
+          <GlassPanel className="flex h-full min-w-0 flex-col p-5 sm:p-7">
+            <CardHeader className="mb-4 sm:mb-5">
               <div className="min-w-0">
                 <CardTitle className="text-lg sm:text-xl">Pipeline mix</CardTitle>
                 <CardSubtitle className="text-sm sm:text-[15px]">Candidates by stage</CardSubtitle>
@@ -324,8 +324,8 @@ export function DashboardPage() {
           </GlassPanel>
         </MotionItem>
         <MotionItem>
-          <GlassPanel className="card-glow min-w-0 p-4 sm:p-7">
-            <CardHeader className="mb-3 sm:mb-5">
+          <GlassPanel className="min-w-0 p-5 sm:p-7">
+            <CardHeader className="mb-4 sm:mb-5">
               <div className="min-w-0">
                 <CardTitle className="text-lg sm:text-xl">Daily income</CardTitle>
                 <CardSubtitle className="text-sm sm:text-[15px]">Booked provision by day</CardSubtitle>
@@ -335,8 +335,8 @@ export function DashboardPage() {
           </GlassPanel>
         </MotionItem>
         <MotionItem>
-          <GlassPanel className="card-glow flex h-full min-w-0 flex-col p-4 sm:p-7">
-            <CardHeader className="mb-3 sm:mb-5">
+          <GlassPanel className="flex h-full min-w-0 flex-col p-5 sm:p-7">
+            <CardHeader className="mb-4 sm:mb-5">
               <div className="min-w-0">
                 <CardTitle className="text-lg sm:text-xl">Awaiting confirmation</CardTitle>
                 <CardSubtitle className="text-sm sm:text-[15px]">Estimated → Pending</CardSubtitle>
@@ -354,7 +354,7 @@ export function DashboardPage() {
                     initial={reduce ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ ...springSoft, delay: 0.04 * i }}
-                    className="flex items-center justify-between gap-2 rounded-[14px] border border-border px-3 py-2.5 sm:px-3.5 sm:py-3"
+                    className="glass-inset flex items-center justify-between gap-2 px-3.5 py-3"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium sm:text-[15px]">
@@ -381,8 +381,8 @@ export function DashboardPage() {
       </div>
 
       <MotionItem>
-        <GlassPanel className="card-glow overflow-hidden !p-0">
-          <div className="flex items-center justify-between border-b border-border px-4 py-4 sm:px-7 sm:py-5">
+        <GlassPanel className="overflow-hidden !p-0">
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-7 sm:py-6">
             <div className="min-w-0">
               <CardTitle className="text-lg sm:text-xl">Recent candidates</CardTitle>
               <CardSubtitle className="text-sm sm:text-[15px]">

@@ -1,16 +1,16 @@
 ---
 name: Talent Desk
-description: Charcoal lime-glass forex recruiting command center — #111 canvas, lime conversion, peach kickers, Plus Jakarta Sans, stretchy nav pill.
+description: Deep glass desk forex recruiting command center — #08080a canvas, #A3E635 conversion, peach kickers, Plus Jakarta Sans, stretchy nav pill.
 colors:
-  canvas: "#111111"
-  canvas-raised: "#161616"
-  surface: "#1A1A1A"
-  surface-raised: "#1F1F1F"
-  surface-hover: "#262626"
+  canvas: "#08080a"
+  canvas-raised: "#0c0c10"
+  surface: "#101014"
+  surface-raised: "#14141a"
+  surface-hover: "#1a1a22"
   border: "rgb(255 255 255 / 0.08)"
   border-strong: "rgb(255 255 255 / 0.14)"
-  lime: "#C6F432"
-  lime-glow: "#D9FF6A"
+  lime: "#A3E635"
+  lime-glow: "#BEF264"
   peach: "#F4B183"
   violet: "#7C3AED"
   violet-glow: "#A78BFA"
@@ -179,23 +179,22 @@ components:
 
 **Creative North Star: "The Lime Glass Desk"**
 
-Talent Desk is a charcoal operating floor: `#111` canvas, lime `#C6F432` conversion, peach kickers, and Plus Jakarta Sans as the only working face. It is an operate-mode Vite SPA on Vercel — not a marketing site and not a Next.js app. Persistence is hosted Supabase when `VITE_SUPABASE_*` is set, otherwise device-local `localStorage`; the visual world does not change between those modes. Auth is a centered glass card on a mesh of lime / peach / violet orbs, with a film-grain overlay, a sound toggle, and a 12px muted helper line that says whether cloud sync is on. Once inside, a collapsible raised rail plus a sticky glass header (peach date kicker + mono live time on `sm+`, lime notification bell, sound toggle) hold the desk; the working canvas is liquid-glass KPI heroes (`<GlassPanel>` over `[data-td-glass-stage]` — `@ybouane/liquidglass` WebGL on desktop and mobile, CSS frost while loading / a11y), a glowing **DeskTotalsStrip** on Candidates / Offers / Interviews, an Interview Calendar at `/calendar`, a personal Telegram chat at `/telegram`, glowing Recharts, and data tables — never a photo-led landing. Interview start alerts portal a lime toast to `document.body` (`z-[220]`) while the desk is open.
+Talent Desk is a deep glass operating floor: `#08080a` canvas, lime `#A3E635` conversion, peach kickers, and Plus Jakarta Sans as the only working face. It is an operate-mode Vite SPA on Vercel — not a marketing site and not a Next.js app. Persistence is hosted Supabase when `VITE_SUPABASE_*` is set, otherwise device-local `localStorage`; the visual world does not change between those modes. Auth is a centered frosted glass card on a mesh of purple / lime ambient glows, with a film-grain overlay, a sound toggle, and a 12px muted helper line that says whether cloud sync is on. Once inside, a collapsible `.glass-rail` plus a sticky `.glass-header` (peach date kicker + mono live time on `sm+`, lime notification bell, sound toggle) hold the desk; the working canvas is CSS frosted-glass KPI heroes (`<GlassPanel>` → `.glass-card`), a glowing **DeskTotalsStrip** on Candidates / Offers / Interviews, an Interview Calendar at `/calendar`, a personal Telegram chat at `/telegram`, glowing Recharts, and data tables — never a photo-led landing. Interview start alerts portal a lime toast to `document.body` (`z-[220]`) while the desk is open.
 
-The room is signed by `BrandLogo` (`/brand/td-mark-*.png`, 44px rail / 64px auth, 14px radius, lime drop-shadow + sheen). Lime is the conversion color (primary CTA, active nav pill, selection wash, scrollbar). Peach is the floating-label / estimated-series voice. Violet, cyan, and magenta remain as heritage signals on charts, KPI sparks, and leftover field-focus — they do not replace lime on conversion. Emerald / amber / rose are pipeline status only.
+The room is signed by `BrandLogo` (`/brand/td-mark-*.png`, 44px rail / 64px auth, 14px radius, lime drop-shadow + sheen). Lime `#A3E635` is the conversion color (primary CTA, active nav pill, selection wash, scrollbar, glass edge glow). Peach is the floating-label / estimated-series voice. Violet, cyan, and magenta remain as heritage signals on charts and KPI sparks — they do not replace lime on conversion. Emerald / amber / rose are pipeline status only.
 
-Density is operational. Dashboard panes, the auth card, and DeskTotalsStrip use `<GlassPanel>` over `[data-td-glass-stage]`. Glass uses the **Apple LiquidGlass skill** (`@ybouane/liquidglass`, vendored at `vendor/ybouane-liquidglass`): each pane is a **micro-root** (neon atmosphere sibling + glass child — library requires direct children). WebGL refraction / blur / chromatic aberration / specular run on **desktop and mobile**; `.liquid-glass-host--frost` (`blur(36px) saturate(1.85)` + lime bloom) covers load, WebGL-slot exhaustion, and a11y skips. Host chrome is `.liquid-glass-host` (20px radius, translucent lime sheen, no charcoal slab fill); `.liquid-glass-host--webgl` clears the CSS wash so the shader canvas shows. Desk optics (`DESK_GLASS`): blurAmount 0.32, refraction 0.52, chromAberration 0.045, edgeHighlight 0.16, specular 0.12, cornerRadius 20, zRadius 18, `tintStrength: 0` (keep lime brand — no cool cyan restyle). Compact softens bend (`DESK_GLASS_COMPACT`). `.liquid-glass-host.card-glow` keeps the lime bloom. Inner padding is `p-6` / `sm:p-7` on working panes; Overview compact densifies to `p-4` / KPI `!p-3` / titles `text-lg`. Working forms still sit on `.card-surface`. Motion is cinematic: GSAP stretchy slide-pill (hover + active), Framer spring page enter (opacity + y only — no CSS `filter` on the wrapper). Modals / drawers / header notifications portal to `document.body`; `glass` modals refract their dim sibling via WebGL and skip Framer `filter` on the panel. Offer cards open a wide liquid-glass preview. Chrome actions may use `Button variant="glass"` (WebGL `button: true` on desktop; frost on compact). SFX muted by default. `prefers-reduced-motion` / `prefers-reduced-transparency` skip WebGL (frost or tint + rim). Do not restore opaque Pattern C stage-copy layers or the old SVG `backdrop-filter: url(#…)` engine.
+Density is operational and generous. Dashboard panes, the auth card, and DeskTotalsStrip use `<GlassPanel>` which renders CSS `.glass-card` only — dark frost `rgba(12,12,16,0.6–0.75)` + `blur(28–40px) saturate(180%)` + lime edge `rgba(163,230,53,0.3)` + floating shadow + top-edge inner highlight. WebGL micro-roots / painted atmosphere are retired on the Overview path so real page ambient shows through `backdrop-filter`. Tokens and snippets live in [`docs/glass-card-css.md`](./docs/glass-card-css.md). Inner padding is `p-5` / `sm:p-7` on working panes; KPI cards `p-4 sm:p-5`. Working forms still sit on `.card-surface` (= `.glass-card`). Motion is cinematic: GSAP stretchy slide-pill (hover + active), Framer spring page enter (opacity + y only — no CSS `filter` on the wrapper). Modals / drawers / header notifications portal to `document.body`. Offer cards open a wide glass preview. Chrome actions may use `Button variant="glass"` (CSS frost capsule). Primary buttons are solid lime, rounded-full, soft glow. SFX muted by default. Honor `prefers-reduced-motion`. Do not restore opaque charcoal slabs or the old flat card look.
 
 **Key Characteristics:**
-- Charcoal canvas (`#111111`) with an even lime / violet / peach orb mesh (centered, no left-edge hotspot, no hard stripes) and optional film grain on auth
-- Lime (`#C6F432`) as conversion; peach (`#F4B183`) as kicker and estimated series; heritage violet / cyan / magenta as chart sparks only
-- Soft 12–20px radii on controls and cards; pills for badges, search, and toggle chips
+- Deep canvas (`#08080a`) with soft purple + lime ambient glows (`.bg-mesh`) behind floating glass
+- Lime (`#A3E635`) as conversion + glass edge glow; peach (`#F4B183`) as kicker and estimated series; heritage violet / cyan / magenta as chart sparks only
+- Soft 16–24px radii on glass cards; pills for badges, search, primary CTAs, and toggle chips
 - Plus Jakarta Sans for all UI; JetBrains Mono only for money, counts, and the header clock (`.tabular`)
 - `BrandLogo` PNG lockup (`/brand/td-mark-*.png`) with lime drop-shadow + sheen (not a CSS TD square, not a three-stop gradient)
 - GSAP stretchy lime nav pill on hover + active + collapsible 17rem → 4.75rem rail with glass tooltips
-- Liquid-glass panes (`<GlassPanel>` over `[data-td-glass-stage]`): `@ybouane/liquidglass` WebGL on desktop + mobile, CSS frost fallback; neon Recharts (lime + peach)
-- CSS glass cards (`.glass-card` / `.card-surface` / `.hero-glass` / `.glass-rail`): frosted `rgba(20,20,25,0.55–0.75)` + `blur(20–32px)` + `#A3E635` edge glow — docs in Project `docs/glass-card-css.md`
-- `Button variant="glass"` for quiet chrome (export, calendar, scan, offer edit) — not conversion
-- Auth liquid-glass card on orbs — no rail until session; no demo-preview bypass
+- CSS frosted panes (`.glass-card` / `.hero-glass` / `.glass-rail` / `.glass-header` / `.glass-inset`): dark frost + lime edge + floating shadow — docs in [`docs/glass-card-css.md`](./docs/glass-card-css.md); neon Recharts (lime + peach)
+- `Button variant="glass"` for quiet chrome (export, calendar, scan, offer edit) — not conversion; primary is solid `#A3E635` + glow
+- Auth frosted glass card on ambient mesh — no rail until session; no demo-preview bypass
 - Offer cards click into a wide glass preview modal with a linked-candidates list; Edit/Delete stay independent
 - Candidates / Offers / Interviews open with a lime **DeskTotalsStrip** (unfiltered shared counts, `AnimatedNumber`)
 - Interview Calendar (`/calendar`, nav `05`) is month / week / day on `.card-surface`; today is a lime disc
@@ -291,26 +290,24 @@ Spacing rhythm is 8 / 12 / 16 / 20 / 24 / 32.
 
 ## Elevation & Depth
 
-Depth is liquid glass plus lime bloom, not Material elevation. Working panes are `.liquid-glass-host` micro-roots powered by `@ybouane/liquidglass` (Apple LiquidGlass skill). Each root refracts a neon `.td-liquid-atmosphere` sibling (lime / violet / peach orbs — not an opaque charcoal slab). Default desk optics (`DESK_GLASS`): blurAmount 0.5, refraction 0.3, chromAberration 0.022, edgeHighlight 0.05, specular 0.03, fresnel 0.42, cornerRadius 20, zRadius 12, tintStrength 0 — diffused frost, not chrome. Compact panes use `DESK_GLASS_COMPACT` (blurAmount 0.58, softer bend). Glass buttons use skill-inspired CSS frost (tint / rim / atmosphere) so WebGL slots stay with panes and modals. Light `.td-glass-tint` + `.td-glass-rim` keep labels readable. Concurrent WebGL roots are capped (`liquid-glass-runtime` slot pool). Forms stay opaque charcoal. Reduced motion / reduced transparency skip WebGL and leave frost or tint + rim.
+Depth is CSS frosted glass plus lime bloom, not Material elevation and not WebGL refraction on Overview. Working panes are `.glass-card` / `.card-surface` via `<GlassPanel>`: `rgba(12,12,16,0.6–0.75)` fill, `blur(28–40px) saturate(180%)`, `1px solid rgba(163,230,53,0.3)`, floating soft shadow, and a top-edge inner highlight. Nested wells use `.glass-inset`. Page ambient purple/lime glows live on `.bg-mesh` behind the floating panels. Vendored `@ybouane/liquidglass` remains in-tree for optional Modal experiments; Overview / auth / rail / KPIs are CSS-only so ambient shows through real `backdrop-filter`.
 
 ### Shadow Vocabulary
-- **Lime glow** (`0 0 28px rgb(198 244 50 / 0.35), 0 0 8px rgb(198 244 50 / 0.2)`): Primary CTA, BrandLogo, active pill, confirm lime.
+- **Lime glow** (`0 0 28px rgb(163 230 53 / 0.4), 0 0 10px rgb(163 230 53 / 0.22)`): Primary CTA, BrandLogo, active pill, confirm lime.
 - **Violet glow** (`0 0 28px rgb(124 58 237 / 0.4)`): Heritage CTA variant only.
 - **Cyan glow** (`0 0 28px rgb(34 211 238 / 0.35)`): Cyan CTA variant.
 - **Magenta glow** (`0 0 28px rgb(236 72 153 / 0.35)`): Magenta CTA variant.
-- **Card glow** (`inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(198 244 50 / 0.1), 0 12px 40px rgb(0 0 0 / 0.4)`): Auth / KPI `.card-glow`.
-- **Auth bloom** (`0 0 80px rgb(198 244 50 / 0.12)`): Login glass extra bloom.
-- **Hero lime** (`0 0 48px rgb(198 244 50 / 0.15)`): Dashboard command-center slab.
-- **Liquid-glass host** (`inset 0 1px 0 rgb(255 255 255 / 0.26), 0 0 0 1px rgb(198 244 50 / 0.2), 0 0 44px rgb(198 244 50 / 0.24), 0 22px 52px rgb(0 0 0 / 0.55)`): `<GlassPanel>` / `.liquid-glass-host` working panes. `.liquid-glass-host.card-glow` keeps lime bloom (`0 0 48px rgb(198 244 50 / 0.28)`).
-- **Glass button** (`0 8px 24px rgb(0 0 0 / 0.35)`): `Button variant="glass"` rest; hover lime/35 border.
-- **Focus (global)** (`outline: 2px solid #C6F432; outline-offset: 2px`).
+- **Glass card** (`inset 0 1px 0 rgb(255 255 255 / 0.16), 0 24px 56px rgb(0 0 0 / 0.55), 0 0 32px rgb(163 230 53 / 0.14)`): `<GlassPanel>` / `.glass-card` / `.card-surface`.
+- **Hero glass** (same frost + violet wash + lime edge): Dashboard command-center `.hero-glass`.
+- **Glass button**: CSS `.glass-card` capsule; hover lime/45 border.
+- **Focus (global)** (`outline: 2px solid #A3E635; outline-offset: 2px`).
 - **Focus (fields, leftover):** `ring-2 ring-violet/30` + `border-violet/70`. Search uses lime (`border-lime/50` + `ring-lime/20`).
 - **Badge** (`0 0 12px rgb(0 0 0 / 0.15)`): Soft rest under pills.
 
 ### Named Rules
-**The Glow-Is-Signal Rule.** Bloom belongs on conversion, brand mark, the stretchy pill, and charts. Rest forms use `.card-surface` only (inset highlight, no outer bloom). Dashboard KPIs may take `.card-glow` on glass.
+**The Glow-Is-Signal Rule.** Bloom belongs on conversion, brand mark, the stretchy pill, glass edges, and charts. Rest forms use `.card-surface` (frost + lime edge). Dashboard KPIs use the same `.glass-card` float.
 
-**The Glass Desk Rule.** Overview, auth, totals, and `Modal glass` are `<GlassPanel>` / `.liquid-glass-host` over `[data-td-glass-stage]`, driven by `@ybouane/liquidglass` WebGL on desktop and mobile. Frost (`.liquid-glass-host--frost`) is the fallback while WebGL loads, when the slot pool is full, or when a11y skips refraction. Do not flatten panes to opaque slabs. Do not restore Pattern C stage-copy layers or the old SVG backdrop-lens engine. Never put CSS `filter` on `PageTransition` or the modal overlay. Glass chrome buttons use `Button variant="glass"`. Honor `prefers-reduced-transparency` by skipping WebGL. Keep `tintStrength: 0` so Talent Desk stays lime-neon, not Apple cool-cyan.
+**The Glass Desk Rule.** Overview, auth, totals, rail, header, and glass chrome are CSS frosted glass (`.glass-card` / `.glass-rail` / `.glass-header` / `.hero-glass`) over `[data-td-glass-stage]` with `#08080a` + ambient purple/lime mesh. Do not flatten panes to opaque slabs. Do not restore the old flat charcoal card look. Never put CSS `filter` on `PageTransition` or the modal overlay. Glass chrome buttons use `Button variant="glass"` (CSS frost). Primary CTAs are solid `#A3E635` with soft glow.
 
 **The Overlay-On-Body Rule.** Modal and Drawer always `createPortal` to `document.body` at `z-[200]`. Page shells must not use CSS `filter` or a transform containing block. Overlay fill is `bg-black/75` without `backdrop-blur` (blur on the overlay was cutting the viewport in half). Framer `filter: blur` on the **dialog panel** during open/exit is the preview motion — keep it off the overlay and off `PageTransition`.
 

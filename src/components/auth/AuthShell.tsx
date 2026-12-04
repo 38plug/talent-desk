@@ -62,19 +62,7 @@ export function AuthShell({
         </motion.div>
 
         <motion.div variants={reduce ? undefined : fadeScale}>
-          <GlassPanel
-            className="card-glow relative overflow-hidden p-7 shadow-[0_0_48px_rgb(198_244_50/0.08)]"
-            optics={{
-              blurAmount: 0.52,
-              refraction: 0.32,
-              chromAberration: 0.022,
-              edgeHighlight: 0.05,
-              specular: 0.03,
-              fresnel: 0.4,
-              cornerRadius: 20,
-              zRadius: 12,
-            }}
-          >
+          <GlassPanel className="relative overflow-hidden p-7">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-lime/15 blur-3xl" />
             <div className="relative">{children}</div>
           </GlassPanel>

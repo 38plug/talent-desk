@@ -224,7 +224,7 @@ export function HeaderNotifications() {
       <button
         ref={buttonRef}
         type="button"
-        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/80 text-ink-muted transition hover:border-lime/35 hover:text-lime sm:h-10 sm:w-10"
+        className="glass-inset relative flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition hover:border-lime/40 hover:text-lime sm:h-10 sm:w-10"
         aria-label={unread ? `${unread} new notifications` : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -232,7 +232,7 @@ export function HeaderNotifications() {
       >
         <Bell className="h-4 w-4" />
         {unread > 0 ? (
-          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(198_244_50/0.55)]">
+          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(163_230_53/0.55)]">
             {unread > 9 ? '9+' : unread}
           </span>
         ) : null}

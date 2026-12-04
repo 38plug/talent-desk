@@ -57,7 +57,7 @@ Browser (Vite 8 + React 19 + React Router 7)
   ├─ Interview alerts    →  in-app toast (body portal z-220) + browser Notification
   ├─ Header activity     →  1s TanStack poll of `activities` (+ cloud realtime invalidate)
   ├─ Motion              →  framer-motion + GSAP slide-pill
-  ├─ Liquid glass        →  @ybouane/liquidglass WebGL micro-roots (desktop + mobile); .liquid-glass-host--frost fallback (leaf panes / chrome only)
+  ├─ Frosted glass       →  CSS .glass-card / .hero-glass / .glass-rail / .glass-header (dark frost + #A3E635 edge); GlassPanel is CSS-only on Overview
   └─ SFX                 →  Web Audio (muted by default)
 ```
 
@@ -167,7 +167,7 @@ No object storage. Header search does not query. Never put `service_role` in `VI
 ## File map
 
 ```
-src/index.css                          → @theme tokens + even mesh / liquid-glass-host / --frost compact / header-pad / page-pad / brand-logo / leftover .glass-panel / card / nav / table CSS
+src/index.css                          → @theme tokens (#08080a / #A3E635) + bg-mesh / .glass-card / .hero-glass / .glass-rail / .glass-header / header-pad / page-pad / brand-logo / nav / table CSS
 vendor/ybouane-liquidglass/            → @ybouane/liquidglass dist (Apple LiquidGlass skill)
 src/lib/liquid-glass-runtime.ts        → WebGL slot pool + init/destroy helpers
 .agents/skills/liquidglass/            → installed liquidglass skill (also .cursor/skills/)
