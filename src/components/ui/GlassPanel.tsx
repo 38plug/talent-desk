@@ -1,26 +1,27 @@
-import { useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
+import { useRef, type HTMLAttributes, type ReactNode } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import type { GlassConfig } from '@ybouane/liquidglass'
 import {
   DESK_GLASS,
+  DESK_GLASS_COMPACT,
   prefersReducedTransparency,
   useCompactGlassViewport,
+  useYbouaneGlass,
 } from '@/hooks/useLiquidGlass'
-import { createGlass, type CreateGlassOptions, type GlassController } from '@/lib/liquid-glass.js'
 import { cn } from '@/lib/utils'
 
 export type GlassPanelProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode
-  /** Override desk liquid-glass optics (desktop backdrop lens only). */
-  optics?: CreateGlassOptions
-  /** Skip refraction / frost liquid treatment. */
+  /** Override desk WebGL glass optics (@ybouane/liquidglass GlassConfig). */
+  optics?: Partial<GlassConfig>
+  /** Skip liquid / WebGL treatment. */
   liquid?: boolean
 }
 
 /**
- * Liquid glass panel.
- * - Desktop: `mode: 'backdrop'` lens (Chromium `backdrop-filter: url(#…)`; other engines CSS frost fallback)
- *   so real mesh/orbs show through — not an opaque Pattern C stage copy.
- * - Mobile / narrow touch: polished frost only — no rim ripples on small cards.
+ * Liquid glass panel via Apple LiquidGlass skill (`@ybouane/liquidglass`).
+ * Each panel is a micro-root: atmospheric Talent Desk mesh sibling + glass child
+ * (library requires glass as a direct child of its root). Desktop and mobile.
  * Keep off `PageTransition`.
  */
 export function GlassPanel({
@@ -30,80 +31,69 @@ export function GlassPanel({
   liquid = true,
   ...props
 }: GlassPanelProps) {
-  const hostRef = useRef<HTMLDivElement>(null)
-  const glassRef = useRef<GlassController | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const glassRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
   const compact = useCompactGlassViewport()
-  const useRefraction = liquid && !compact && !reduceMotion && !prefersReducedTransparency()
+  const useWebGL = Boolean(
+    liquid && !reduceMotion && !prefersReducedTransparency(),
+  )
 
-  const refraction = optics?.refraction ?? DESK_GLASS.refraction
-  const bezel = optics?.bezel ?? DESK_GLASS.bezel
-  const curvature = optics?.curvature ?? DESK_GLASS.curvature
-  const chroma = optics?.chroma ?? DESK_GLASS.chroma
-  const blur = optics?.blur ?? DESK_GLASS.blur
-  const specular = optics?.specular ?? DESK_GLASS.specular
-  const specularWidth = optics?.specularWidth ?? DESK_GLASS.specularWidth
-  const radius = optics?.radius ?? DESK_GLASS.radius
+  const config: Partial<GlassConfig> = {
+    ...(compact ? DESK_GLASS_COMPACT : DESK_GLASS),
+    ...optics,
+  }
 
-  useEffect(() => {
-    const host = hostRef.current
-    if (!host || !useRefraction) return
+  const live = useYbouaneGlass({
+    rootRef,
+    glassRef,
+    enabled: useWebGL,
+    config,
+  })
 
-    const glass = createGlass(host, {
-      mode: 'backdrop',
-      fit: true,
-      clip: true,
-      fallback: 'blur(28px) saturate(1.7)',
-      radius,
-      refraction,
-      bezel,
-      curvature,
-      chroma,
-      blur,
-      specular,
-      specularWidth,
-      lightAngle: -125,
-    })
-    glassRef.current = glass
-    glass.flush()
-
-    const ro = new ResizeObserver(() => glass.flush())
-    ro.observe(host)
-
-    return () => {
-      glass.destroy()
-      glassRef.current = null
-      ro.disconnect()
-    }
-  }, [
-    useRefraction,
-    radius,
-    refraction,
-    bezel,
-    curvature,
-    chroma,
-    blur,
-    specular,
-    specularWidth,
-  ])
+  const fillHeight = Boolean(className && /\bh-full\b/.test(className))
 
   return (
     <div
-      ref={hostRef}
+      ref={rootRef}
       className={cn(
-        'liquid-glass-host relative isolate overflow-hidden',
-        liquid && (compact || !useRefraction) && 'liquid-glass-host--frost',
-        className,
+        'liquid-glass-root relative isolate rounded-[20px]',
+        fillHeight && 'h-full',
       )}
-      {...props}
     >
       {liquid ? (
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]" aria-hidden>
-          <div className="td-glass-tint absolute inset-0 rounded-[inherit]" />
-          <div className="td-glass-rim absolute inset-0 rounded-[inherit]" />
+        <div
+          className="td-liquid-atmosphere pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+          aria-hidden
+        >
+          <div className="td-liquid-atmosphere__mesh" />
+          <div className="td-liquid-atmosphere__orb td-liquid-atmosphere__orb--lime" />
+          <div className="td-liquid-atmosphere__orb td-liquid-atmosphere__orb--violet" />
+          <div className="td-liquid-atmosphere__orb td-liquid-atmosphere__orb--peach" />
         </div>
       ) : null}
-      <div className="relative z-10">{children}</div>
+      <div
+        ref={glassRef}
+        data-glass="true"
+        className={cn(
+          'liquid-glass-host relative isolate w-full',
+          liquid && !live && 'liquid-glass-host--frost',
+          live && 'liquid-glass-host--webgl',
+          className,
+        )}
+        {...props}
+      >
+        {liquid ? (
+          <div
+            className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit]"
+            aria-hidden
+          >
+            <div className="td-glass-tint absolute inset-0 rounded-[inherit]" />
+            <div className="td-glass-rim absolute inset-0 rounded-[inherit]" />
+          </div>
+        ) : null}
+        <div className="relative z-10">{children}</div>
+      </div>
     </div>
   )
 }

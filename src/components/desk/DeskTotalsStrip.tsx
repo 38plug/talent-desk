@@ -56,7 +56,15 @@ export function DeskTotalsStrip() {
       className="relative overflow-hidden !p-4 sm:!px-5 sm:!py-4"
       aria-live="polite"
       aria-atomic="true"
-      optics={{ refraction: 24, bezel: 0.34, chroma: 0.06, specular: 0.4, blur: 2.8 }}
+      optics={{
+        blurAmount: 0.34,
+        refraction: 0.55,
+        chromAberration: 0.045,
+        edgeHighlight: 0.18,
+        specular: 0.14,
+        cornerRadius: 20,
+        zRadius: 18,
+      }}
     >
       <div className="relative z-10 grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
         {stats.map((stat) => (

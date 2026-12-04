@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "liquidglass": {
+      "commit": "86c92a3074d0d16826e5612dbd0fc3003fa5c3c0",
+      "computedHash": "b88c67edba58d9013543b00c21693719caee420c2faa739a6ea3e7bd5858e757",
+      "skillPath": "SKILL.md",
+      "source": "RmaNMetaverse/Apple-LiquidGlass-Skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,37 +1,83 @@
-import { useEffect, useState } from 'react'
-import type { CreateGlassOptions } from '@/lib/liquid-glass.js'
+import { useEffect, useRef, useState, type RefObject } from 'react'
+import { LiquidGlass, type GlassConfig } from '@ybouane/liquidglass'
+import {
+  destroyLiquidGlass,
+  initLiquidGlass,
+  supportsWebGLGlass,
+} from '@/lib/liquid-glass-runtime'
 
 /**
- * Desktop backdrop-lens optics — Chromium `backdrop-filter: url(#…)`;
- * other engines fall back to CSS frost. Soft rim bend, tiny chroma.
+ * Talent Desk WebGL glass — Apple LiquidGlass skill (@ybouane/liquidglass).
+ * Neon charcoal palette; no cool-cyan tintStrength (keeps lime brand).
+ * Preset A–inspired VisionOS frost, tuned for desk panes.
  */
-export const DESK_GLASS: CreateGlassOptions = {
-  fit: true,
-  clip: true,
-  radius: 20,
-  refraction: 24,
-  bezel: 0.34,
-  curvature: 4.4,
-  chroma: 0.06,
-  blur: 2.8,
-  specular: 0.4,
-  specularWidth: 1.15,
-  lightAngle: -125,
+export const DESK_GLASS: Partial<GlassConfig> = {
+  blurAmount: 0.32,
+  refraction: 0.52,
+  chromAberration: 0.045,
+  edgeHighlight: 0.16,
+  specular: 0.12,
+  fresnel: 0.9,
+  distortion: 0.008,
+  cornerRadius: 20,
+  zRadius: 18,
+  opacity: 1,
+  saturation: 0.12,
+  tintStrength: 0,
+  brightness: 0.02,
+  shadowOpacity: 0.28,
+  shadowSpread: 16,
+  shadowOffsetY: 4,
+  floating: false,
+  button: false,
+  bevelMode: 0,
 }
 
-/** Compact chrome — gentle rim only. */
-export const DESK_GLASS_BUTTON: CreateGlassOptions = {
-  fit: true,
-  clip: true,
-  radius: 12,
-  refraction: 10,
-  bezel: 0.45,
-  curvature: 3.5,
-  chroma: 0.04,
-  blur: 1.5,
-  specular: 0.32,
-  specularWidth: 1,
-  lightAngle: -125,
+/** Compact / mobile — heavier frost, gentler bend (no left-edge ripples). */
+export const DESK_GLASS_COMPACT: Partial<GlassConfig> = {
+  ...DESK_GLASS,
+  blurAmount: 0.42,
+  refraction: 0.38,
+  chromAberration: 0.03,
+  edgeHighlight: 0.14,
+  specular: 0.1,
+  zRadius: 14,
+  distortion: 0,
+}
+
+/** Glass chrome buttons — skill Preset C, lime-desk tuned. */
+export const DESK_GLASS_BUTTON: Partial<GlassConfig> = {
+  blurAmount: 0.18,
+  refraction: 0.48,
+  chromAberration: 0.04,
+  edgeHighlight: 0.22,
+  specular: 0.14,
+  fresnel: 0.85,
+  cornerRadius: 12,
+  zRadius: 12,
+  shadowOpacity: 0.22,
+  shadowSpread: 10,
+  shadowOffsetY: 2,
+  floating: false,
+  button: true,
+  bevelMode: 0,
+  tintStrength: 0,
+  saturation: 0.1,
+}
+
+/** Offer-preview / glass modal. */
+export const DESK_GLASS_MODAL: Partial<GlassConfig> = {
+  ...DESK_GLASS,
+  blurAmount: 0.36,
+  refraction: 0.48,
+  chromAberration: 0.04,
+  edgeHighlight: 0.14,
+  specular: 0.1,
+  cornerRadius: 20,
+  zRadius: 16,
+  shadowOpacity: 0.4,
+  shadowSpread: 24,
+  shadowOffsetY: 8,
 }
 
 export function prefersReducedTransparency(): boolean {
@@ -40,8 +86,7 @@ export function prefersReducedTransparency(): boolean {
 }
 
 /**
- * Phones / narrow touch viewports: skip feDisplacementMap.
- * Small cards make rim bend read as vertical ripples; frost is the clean mobile look.
+ * Phones / narrow touch viewports — softer optics; still WebGL when allowed.
  */
 export function isCompactGlassViewport(): boolean {
   if (typeof matchMedia !== 'function') return false
@@ -69,4 +114,92 @@ export function useCompactGlassViewport(): boolean {
   }, [])
 
   return compact
+}
+
+function configKey(config: Partial<GlassConfig>): string {
+  return JSON.stringify(config)
+}
+
+/**
+ * Mount @ybouane/liquidglass on a micro-root (atmosphere sibling + glass child).
+ * Returns whether WebGL glass is live (else CSS frost fallback).
+ */
+export function useYbouaneGlass(options: {
+  rootRef: RefObject<HTMLElement | null>
+  glassRef: RefObject<HTMLElement | null>
+  enabled: boolean
+  config: Partial<GlassConfig>
+  /** When true, init even if off-screen (modals). */
+  force?: boolean
+}): boolean {
+  const { rootRef, glassRef, enabled, config, force = false } = options
+  const [live, setLive] = useState(false)
+  const key = configKey(config)
+  const configRef = useRef(config)
+  configRef.current = config
+
+  useEffect(() => {
+    if (!enabled || !supportsWebGLGlass()) {
+      setLive(false)
+      return
+    }
+
+    const root = rootRef.current
+    const glass = glassRef.current
+    if (!root || !glass) return
+
+    let cancelled = false
+    let instance: LiquidGlass | null = null
+
+    const start = async () => {
+      if (cancelled || instance) return
+      const defaults = configRef.current
+      glass.dataset.config = JSON.stringify(defaults)
+      instance = await initLiquidGlass({
+        root,
+        glassElements: [glass],
+        defaults,
+      })
+      if (cancelled) {
+        destroyLiquidGlass(instance)
+        instance = null
+        return
+      }
+      setLive(Boolean(instance))
+    }
+
+    const stop = () => {
+      if (instance) {
+        destroyLiquidGlass(instance)
+        instance = null
+      }
+      setLive(false)
+    }
+
+    if (force) {
+      void start()
+      return () => {
+        cancelled = true
+        stop()
+      }
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting)
+        if (visible) void start()
+        else stop()
+      },
+      { rootMargin: '64px', threshold: 0.02 },
+    )
+    io.observe(root)
+
+    return () => {
+      cancelled = true
+      io.disconnect()
+      stop()
+    }
+  }, [enabled, key, force, rootRef, glassRef])
+
+  return live
 }

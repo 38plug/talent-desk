@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^7.0.9",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-query": "^5.108.4",
+    "@ybouane/liquidglass": "file:vendor/ybouane-liquidglass",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "framer-motion": "^14.14.0",

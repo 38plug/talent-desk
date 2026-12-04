@@ -1,11 +1,4 @@
-import { forwardRef, useEffect, useRef, type ButtonHTMLAttributes } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import {
-  DESK_GLASS_BUTTON,
-  prefersReducedTransparency,
-  useCompactGlassViewport,
-} from '@/hooks/useLiquidGlass'
-import { createGlass, type GlassController } from '@/lib/liquid-glass.js'
+import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { playSfx } from '@/lib/sfx'
 import { cn } from '@/lib/utils'
 
@@ -14,7 +7,7 @@ const variants = {
     'bg-lime text-canvas hover:bg-lime-glow shadow-[0_0_20px_rgb(198_244_50/0.35)] border-transparent',
   secondary:
     'bg-surface-raised text-ink border-border hover:border-border-strong hover:bg-surface-hover',
-  /** Liquid glass chrome — frost on mobile, backdrop lens on desktop. */
+  /** Liquid glass chrome — WebGL (@ybouane/liquidglass) + frost fallback. */
   glass:
     'liquid-glass-host relative isolate overflow-hidden border-white/12 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] hover:border-lime/35',
   ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-white/5 border-transparent',
@@ -31,19 +24,17 @@ const sizes = {
   icon: 'h-10 w-10 rounded-[12px] p-0',
 } as const
 
-const glassRadius: Record<keyof typeof sizes, number> = {
-  sm: 10,
-  md: 12,
-  lg: 12,
-  icon: 12,
-}
-
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: keyof typeof variants
   size?: keyof typeof sizes
   sfx?: boolean
 }
 
+/**
+ * Glass chrome uses skill-inspired frost (tint/rim/atmosphere) without a
+ * per-button WebGL root — small controls would exhaust the browser context cap.
+ * Panels / modals own the @ybouane/liquidglass WebGL slots.
+ */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -60,42 +51,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const localRef = useRef<HTMLButtonElement | null>(null)
-    const glassRef = useRef<GlassController | null>(null)
-    const reduceMotion = useReducedMotion()
-    const compact = useCompactGlassViewport()
     const liquid = variant === 'glass'
-    const useRefraction = liquid && !compact && !disabled && !reduceMotion && !prefersReducedTransparency()
-
-    useEffect(() => {
-      const host = localRef.current
-      if (!host || !useRefraction) return
-
-      const glass = createGlass(host, {
-        mode: 'backdrop',
-        ...DESK_GLASS_BUTTON,
-        radius: glassRadius[size],
-        fallback: 'blur(16px) saturate(1.5)',
-      })
-      glassRef.current = glass
-      glass.flush()
-      const ro = new ResizeObserver(() => glass.flush())
-      ro.observe(host)
-
-      return () => {
-        glass.destroy()
-        glassRef.current = null
-        ro.disconnect()
-      }
-    }, [useRefraction, size])
 
     return (
       <button
-        ref={(node) => {
-          localRef.current = node
-          if (typeof ref === 'function') ref(node)
-          else if (ref) ref.current = node
-        }}
+        ref={ref}
         type={type}
         disabled={disabled}
         className={cn(
@@ -103,7 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           'disabled:pointer-events-none disabled:opacity-45',
           variants[variant],
           sizes[size],
-          liquid && (compact || !useRefraction) && 'liquid-glass-host--frost',
+          liquid && 'liquid-glass-host--frost',
           className,
         )}
         onMouseEnter={(e) => {
@@ -118,7 +78,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {liquid ? (
           <>
-            <span className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]" aria-hidden>
+            <span
+              className="td-liquid-atmosphere pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+              aria-hidden
+            >
+              <span className="td-liquid-atmosphere__mesh" />
+              <span className="td-liquid-atmosphere__orb td-liquid-atmosphere__orb--lime" />
+            </span>
+            <span className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit]" aria-hidden>
               <span className="td-glass-tint absolute inset-0 rounded-[inherit]" />
               <span className="td-glass-rim absolute inset-0 rounded-[inherit]" />
             </span>
