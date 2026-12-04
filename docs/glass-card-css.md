@@ -56,22 +56,21 @@ page content (lime CTAs, body copy) cannot be read through the bar:
 
 ```css
 .glass-header {
-  background:
-    linear-gradient(rgb(8 8 12 / 0.78), rgb(8 8 12 / 0.78)),
-    rgb(12 12 16 / 0.55);
-  backdrop-filter: blur(52px) saturate(180%);
-  -webkit-backdrop-filter: blur(52px) saturate(180%);
+  background: rgb(8 8 12 / 0.9);
+  backdrop-filter: blur(64px) saturate(180%);
+  -webkit-backdrop-filter: blur(64px) saturate(180%);
 }
 ```
 
 `prefers-reduced-transparency: reduce` falls back to near-opaque
-`rgb(8 8 12 / 0.96)` with blur off.
+`rgb(8 8 12 / 0.98)` with blur off. Bright lime CTAs need ~0.9 fill —
+lower opacities still left readable shapes under the sticky bar.
 
 ## Do / Don’t
 
 - **Do** keep fills translucent so ambient purple/lime shows through
 - **Do** use strong lime edge glow (not hairline-only borders)
-- **Do** keep sticky `.glass-header` denser (~0.78 fill + 52px blur) than floating cards
+- **Do** keep sticky `.glass-header` denser (~0.9 fill + 64px blur) than floating cards
 - **Don’t** paint opaque `rgba(12,12,16,0.6+)` slabs on Overview cards
 - **Don’t** restore `hero-gradient-*` / `card-glow` dual paths
 - **Don’t** drop sticky header opacity back to ~0.45 — scrolled content bleeds through
