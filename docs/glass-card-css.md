@@ -49,9 +49,29 @@ Complete Overview rebuild (PR #41). Translucent frosted glass — not opaque dar
 }
 ```
 
+## Sticky header (`.glass-header`)
+
+Sticky AppShell chrome needs denser frost than floating cards so scrolled
+page content (lime CTAs, body copy) cannot be read through the bar:
+
+```css
+.glass-header {
+  background:
+    linear-gradient(rgb(8 8 12 / 0.78), rgb(8 8 12 / 0.78)),
+    rgb(12 12 16 / 0.55);
+  backdrop-filter: blur(52px) saturate(180%);
+  -webkit-backdrop-filter: blur(52px) saturate(180%);
+}
+```
+
+`prefers-reduced-transparency: reduce` falls back to near-opaque
+`rgb(8 8 12 / 0.96)` with blur off.
+
 ## Do / Don’t
 
 - **Do** keep fills translucent so ambient purple/lime shows through
 - **Do** use strong lime edge glow (not hairline-only borders)
-- **Don’t** paint opaque `rgba(12,12,16,0.6+)` slabs on Overview
+- **Do** keep sticky `.glass-header` denser (~0.78 fill + 52px blur) than floating cards
+- **Don’t** paint opaque `rgba(12,12,16,0.6+)` slabs on Overview cards
 - **Don’t** restore `hero-gradient-*` / `card-glow` dual paths
+- **Don’t** drop sticky header opacity back to ~0.45 — scrolled content bleeds through
