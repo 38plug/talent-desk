@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T17:59:00Z",
+  "generatedAt": "2026-12-04T01:55:00Z",
   "title": "Design System: Talent Desk",
   "extensions": {
     "colorMeta": {
       "canvas": {
         "role": "neutral",
-        "displayName": "Canvas",
-        "canonical": "#111111",
+        "displayName": "Deep Canvas",
+        "canonical": "#08080a",
         "tonalRamp": [
-          "#0A0A0A",
-          "#111111",
-          "#161616",
-          "#1A1A1A",
-          "#262626",
-          "#3F3F3F",
+          "#050506",
+          "#08080a",
+          "#0c0c10",
+          "#101014",
+          "#14141a",
+          "#1a1a22",
           "#64748B",
           "#F8FAFC"
         ]
@@ -22,14 +22,14 @@
       "canvas-raised": {
         "role": "neutral",
         "displayName": "Canvas Raised",
-        "canonical": "#161616",
+        "canonical": "#0c0c10",
         "tonalRamp": [
-          "#0A0A0A",
-          "#111111",
-          "#161616",
-          "#1A1A1A",
-          "#1F1F1F",
-          "#3F3F3F",
+          "#050506",
+          "#08080a",
+          "#0c0c10",
+          "#101014",
+          "#14141a",
+          "#1a1a22",
           "#64748B",
           "#94A3B8"
         ]
@@ -37,13 +37,13 @@
       "surface": {
         "role": "neutral",
         "displayName": "Surface",
-        "canonical": "#1A1A1A",
+        "canonical": "#101014",
         "tonalRamp": [
-          "#111111",
-          "#161616",
-          "#1A1A1A",
-          "#1F1F1F",
-          "#262626",
+          "#08080a",
+          "#0c0c10",
+          "#101014",
+          "#14141a",
+          "#1a1a22",
           "#3F3F3F",
           "#64748B",
           "#94A3B8"
@@ -52,13 +52,13 @@
       "surface-raised": {
         "role": "neutral",
         "displayName": "Surface Raised",
-        "canonical": "#1F1F1F",
+        "canonical": "#14141a",
         "tonalRamp": [
-          "#161616",
-          "#1A1A1A",
-          "#1F1F1F",
+          "#0c0c10",
+          "#101014",
+          "#14141a",
+          "#1a1a22",
           "#262626",
-          "#333333",
           "#525252",
           "#64748B",
           "#94A3B8"
@@ -67,7 +67,7 @@
       "surface-hover": {
         "role": "neutral",
         "displayName": "Surface Hover",
-        "canonical": "#262626",
+        "canonical": "#1a1a22",
         "tonalRamp": [
           "#161616",
           "#1A1A1A",
@@ -112,30 +112,30 @@
       "lime": {
         "role": "primary",
         "displayName": "Signal Lime",
-        "canonical": "#C6F432",
+        "canonical": "#A3E635",
         "tonalRamp": [
           "#3F4A0A",
           "#6B7A12",
-          "#8BC420",
-          "#C6F432",
+          "#84cc16",
+          "#A3E635",
+          "#BEF264",
           "#D9FF6A",
-          "#E8FF9A",
-          "#F3FFC8",
-          "#FBFFE8"
+          "#ECFCCB",
+          "#F7FEE7"
         ]
       },
       "lime-glow": {
         "role": "primary",
         "displayName": "Lime Glow",
-        "canonical": "#D9FF6A",
+        "canonical": "#BEF264",
         "tonalRamp": [
           "#6B7A12",
-          "#8BC420",
-          "#C6F432",
+          "#84cc16",
+          "#A3E635",
+          "#BEF264",
           "#D9FF6A",
           "#E8FF9A",
           "#F3FFC8",
-          "#F7FFDC",
           "#FBFFE8"
         ]
       },
@@ -333,6 +333,21 @@
           "#CBD5E1",
           "#E2E8F0"
         ]
+      },
+      "lime-bright": {
+        "role": "primary",
+        "displayName": "Bright Lime",
+        "canonical": "#A3FF12",
+        "tonalRamp": [
+          "#3F4A0A",
+          "#6B7A12",
+          "#A3E635",
+          "#A3FF12",
+          "#C8FF6A",
+          "#E0FF9A",
+          "#F3FFC8",
+          "#FBFFE8"
+        ]
       }
     },
     "typographyMeta": {
@@ -342,7 +357,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Sticky header page titles (Overview, Candidates, …)."
+        "purpose": "Sticky header page titles (Overview, Candidates, \u2026)."
       },
       "title": {
         "displayName": "Title",
@@ -354,7 +369,7 @@
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "CardSubtitle — text-sm supporting line under titles."
+        "purpose": "CardSubtitle \u2014 text-sm supporting line under titles."
       },
       "label": {
         "displayName": "Label",
@@ -362,13 +377,13 @@
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "JetBrains Mono tabular money, KPI numerals, nav indexes 01–07."
+        "purpose": "JetBrains Mono tabular money, KPI numerals, nav indexes 01\u201307."
       }
     },
     "shadows": [
       {
         "name": "glow-lime",
-        "value": "0 0 28px rgb(198 244 50 / 0.35), 0 0 8px rgb(198 244 50 / 0.2)",
+        "value": "0 0 28px rgb(163 230 53 / 0.35), 0 0 8px rgb(163 230 53 / 0.2)",
         "purpose": "Primary CTA, TD mark, active pill, confirm lime."
       },
       {
@@ -388,23 +403,23 @@
       },
       {
         "name": "card-glow",
-        "value": "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(198 244 50 / 0.1), 0 12px 40px rgb(0 0 0 / 0.4)",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(163 230 53 / 0.1), 0 12px 40px rgb(0 0 0 / 0.4)",
         "purpose": "Auth / KPI .card-glow."
       },
       {
         "name": "auth-bloom",
-        "value": "0 0 80px rgb(198 244 50 / 0.12)",
+        "value": "0 0 80px rgb(163 230 53 / 0.12)",
         "purpose": "Login glass extra bloom."
       },
       {
         "name": "hero-lime",
-        "value": "0 0 48px rgb(198 244 50 / 0.15)",
+        "value": "0 0 48px rgb(163 230 53 / 0.15)",
         "purpose": "Dashboard command-center slab."
       },
       {
         "name": "liquid-glass-host",
-        "value": "inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(198 244 50 / 0.05), 0 14px 36px rgb(0 0 0 / 0.42)",
-        "purpose": "GlassPanel host — desktop backdrop-lens transparent shell; compact adds --frost."
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(163 230 53 / 0.05), 0 14px 36px rgb(0 0 0 / 0.42)",
+        "purpose": "CSS .glass-card frost: translucent fill + blur(40px) + lime edge. Overview / auth / rail / header. Not WebGL."
       },
       {
         "name": "glass-button",
@@ -413,7 +428,7 @@
       },
       {
         "name": "focus-global",
-        "value": "2px solid #C6F432, offset 2px",
+        "value": "2px solid #A3E635, offset 2px",
         "purpose": "Global :focus-visible."
       },
       {
@@ -496,7 +511,7 @@
       {
         "name": "desk-glass-optics",
         "value": "radius 20 / refraction 24 / bezel 0.34 / curvature 4.4 / chroma 0.06 / blur 2.8 / specular 0.4 / specularWidth 1.15 / lightAngle -125",
-        "purpose": "DESK_GLASS default for desktop GlassPanel panes (mode:backdrop). Keep chroma ≤ 0.06 and specular ≈ 0.4. Compact viewports skip this and use --frost (blur 36px saturate 1.85)."
+        "purpose": "DESK_GLASS default for desktop GlassPanel panes (mode:backdrop). Keep chroma \u2264 0.06 and specular \u2248 0.4. Compact viewports skip this and use --frost (blur 36px saturate 1.85)."
       },
       {
         "name": "desk-glass-button-optics",
@@ -528,33 +543,33 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Lime conversion control — Enter Talent Desk, primary save.",
+      "description": "Lime conversion control \u2014 Enter Talent Desk, primary save.",
       "html": "<button class=\"ds-btn-primary\">Enter Talent Desk</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #111111; background: #C6F432; box-shadow: 0 0 20px rgb(198 244 50 / 0.35); cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease; } .ds-btn-primary:hover { background: #D9FF6A; } .ds-btn-primary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; pointer-events: none; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #08080a; background: #A3E635; box-shadow: 0 0 20px rgb(163 230 53 / 0.35); cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease; } .ds-btn-primary:hover { background: #BEF264; } .ds-btn-primary:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; pointer-events: none; }"
     },
     {
       "name": "Glass Button",
       "kind": "button",
       "refersTo": "button-glass",
-      "description": "Quiet chrome — CSV export, calendar Today, Scan offer. Desktop backdrop-lens; compact --frost. Not conversion.",
+      "description": "CSS .glass-card \u2014 translucent rgb(255 255 255 / 0.045), blur(40px) saturate(180%), lime edge 0.42, radius 1.75rem. GlassPanel ignores optics. WebGL only on Modal glass.",
       "html": "<button class=\"ds-btn-glass\">Export CSV</button>",
-      "css": ".ds-btn-glass { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; isolation: isolate; overflow: hidden; height: 40px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #F8FAFC; background: transparent; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); cursor: pointer; } .ds-btn-glass:hover { border-color: rgb(198 244 50 / 0.35); } .ds-btn-glass:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "css": ".ds-btn-glass { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; isolation: isolate; overflow: hidden; height: 40px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #F8FAFC; background: transparent; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); cursor: pointer; } .ds-btn-glass:hover { border-color: rgb(163 230 53 / 0.35); } .ds-btn-glass:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Lime Button",
       "kind": "button",
       "refersTo": "button-lime",
-      "description": "Lime alias — Join Talent Desk and Confirmed.",
+      "description": "Lime alias \u2014 Join Talent Desk and Confirmed.",
       "html": "<button class=\"ds-btn-lime\">Join Talent Desk</button>",
-      "css": ".ds-btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #111111; background: #C6F432; box-shadow: 0 0 28px rgb(198 244 50 / 0.35); cursor: pointer; transition: background 0.2s ease; } .ds-btn-lime:hover { background: #D9FF6A; } .ds-btn-lime:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "css": ".ds-btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #08080a; background: #A3E635; box-shadow: 0 0 28px rgb(163 230 53 / 0.35); cursor: pointer; transition: background 0.2s ease; } .ds-btn-lime:hover { background: #BEF264; } .ds-btn-lime:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Raised charcoal control — Download JSON export.",
+      "description": "Raised charcoal control \u2014 Download JSON export.",
       "html": "<button class=\"ds-btn-secondary\">Download JSON export</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #F8FAFC; background: #1F1F1F; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background: #262626; border-color: rgb(255 255 255 / 0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #F8FAFC; background: #14141a; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background: #1a1a22; border-color: rgb(255 255 255 / 0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Ghost Button",
@@ -562,13 +577,13 @@
       "refersTo": "button-ghost",
       "description": "Rail Sign out and quiet icon closes.",
       "html": "<button class=\"ds-btn-ghost\">Sign out</button>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #94A3B8; background: transparent; cursor: pointer; transition: color 0.2s ease, background 0.2s ease; } .ds-btn-ghost:hover { color: #F8FAFC; background: rgb(255 255 255 / 0.05); } .ds-btn-ghost:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; color: #94A3B8; background: transparent; cursor: pointer; transition: color 0.2s ease, background 0.2s ease; } .ds-btn-ghost:hover { color: #F8FAFC; background: rgb(255 255 255 / 0.05); } .ds-btn-ghost:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Field Input",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Auth and desk fields — strong 14% seam. Shipped focus is still violet; new fields should use lime.",
+      "description": "Auth and desk fields \u2014 strong 14% seam. Shipped focus is still violet; new fields should use lime.",
       "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" placeholder=\"you@desk.local\" /></label>",
       "css": ".ds-field { display: grid; gap: 6px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-field span { font-size: 12px; font-weight: 500; color: #94A3B8; } .ds-input { height: 40px; width: 100%; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.14); background: rgb(22 22 22 / 0.90); padding: 0 12px; font-size: 14px; color: #F8FAFC; outline: none; } .ds-input::placeholder { color: #64748B; } .ds-input:focus { border-color: rgb(124 58 237 / 0.70); box-shadow: 0 0 0 2px rgb(124 58 237 / 0.30); }"
     },
@@ -578,15 +593,15 @@
       "refersTo": "chip-pill",
       "description": "stageTone for pipeline. Confirmed is emerald; Declined by company is rose. marketTone: lime Forex / cyan Chinese. genderTone: cyan Male / magenta Female. Unset is a dim dash, not a muted chip.",
       "html": "<div><span class=\"ds-badge ds-badge-lime\">Forex</span><span class=\"ds-badge ds-badge-cyan\">Chinese</span><span class=\"ds-badge ds-badge-cyan\">Male</span><span class=\"ds-badge ds-badge-magenta\">Female</span><span class=\"ds-badge ds-badge-emerald\">Confirmed</span><span class=\"ds-badge ds-badge-rose\">Declined by company</span></div>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; margin-right: 6px; border-radius: 9999px; border: 1px solid; padding: 2px 10px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; box-shadow: 0 0 12px rgb(0 0 0 / 0.15); } .ds-badge-lime { background: rgb(198 244 50 / 0.15); color: #C6F432; border-color: rgb(198 244 50 / 0.30); } .ds-badge-cyan { background: rgb(34 211 238 / 0.15); color: #22D3EE; border-color: rgb(34 211 238 / 0.30); } .ds-badge-magenta { background: rgb(236 72 153 / 0.15); color: #F472B6; border-color: rgb(236 72 153 / 0.30); } .ds-badge-emerald { background: rgb(16 185 129 / 0.15); color: #10B981; border-color: rgb(16 185 129 / 0.30); } .ds-badge-rose { background: rgb(244 63 94 / 0.15); color: #F43F5E; border-color: rgb(244 63 94 / 0.30); }"
+      "css": ".ds-badge { display: inline-flex; align-items: center; margin-right: 6px; border-radius: 9999px; border: 1px solid; padding: 2px 10px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; box-shadow: 0 0 12px rgb(0 0 0 / 0.15); } .ds-badge-lime { background: rgb(163 230 53 / 0.15); color: #A3E635; border-color: rgb(163 230 53 / 0.30); } .ds-badge-cyan { background: rgb(34 211 238 / 0.15); color: #22D3EE; border-color: rgb(34 211 238 / 0.30); } .ds-badge-magenta { background: rgb(236 72 153 / 0.15); color: #F472B6; border-color: rgb(236 72 153 / 0.30); } .ds-badge-emerald { background: rgb(16 185 129 / 0.15); color: #10B981; border-color: rgb(16 185 129 / 0.30); } .ds-badge-rose { background: rgb(244 63 94 / 0.15); color: #F43F5E; border-color: rgb(244 63 94 / 0.30); }"
     },
     {
       "name": "Glass Panel",
       "kind": "card",
       "refersTo": "glass-panel",
-      "description": "Working pane — desktop backdrop-lens (transparent host, mode:backdrop, DESK_GLASS refraction 24 / chroma 0.06 / specular 0.4, tint + rim); compact --frost (blur 36px saturate 1.85, no feDisplacementMap). 20px radius, p-6 inner padding (Overview compact densifies to p-4 / KPI !p-3 / titles text-lg). CardTitle is text-xl. Never on PageTransition.",
+      "description": "CSS .glass-card \u2014 translucent rgb(255 255 255 / 0.045), blur(40px) saturate(180%), lime edge 0.42, radius 1.75rem. GlassPanel ignores optics. WebGL only on Modal glass.",
       "html": "<article class=\"ds-glass\"><h3>Total income</h3><p class=\"ds-card-value\">$18,400</p><p class=\"ds-card-meta\">Paid + Pending + Overdue</p></article>",
-      "css": ".ds-glass { position: relative; isolation: isolate; overflow: hidden; padding: 24px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.14); background: linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 38%, rgb(10 10 10 / 0.38)), linear-gradient(135deg, rgb(198 244 50 / 0.10), transparent 48%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 1px rgb(198 244 50 / 0.08), 0 18px 48px rgb(0 0 0 / 0.5); color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-glass h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; } .ds-card-value { margin: 8px 0 0; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-card-meta { margin: 4px 0 0; font-size: 15px; color: #94A3B8; }"
+      "css": ".ds-glass { position: relative; isolation: isolate; overflow: hidden; padding: 24px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.14); background: linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 38%, rgb(10 10 10 / 0.38)), linear-gradient(135deg, rgb(163 230 53 / 0.10), transparent 48%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 1px rgb(163 230 53 / 0.08), 0 18px 48px rgb(0 0 0 / 0.5); color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-glass h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; } .ds-card-value { margin: 8px 0 0; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-card-meta { margin: 4px 0 0; font-size: 15px; color: #94A3B8; }"
     },
     {
       "name": "Rail Nav",
@@ -594,15 +609,15 @@
       "refersTo": "nav-link-active",
       "description": "Collapsible 17rem rail. BrandLogo PNG lockup (sm, 44px). Lime pill follows hover or active; icons scale; collapsed labels are a glass tooltip.",
       "html": "<aside class=\"ds-rail\"><img class=\"ds-mark\" src=\"/brand/td-mark-128.png\" alt=\"Talent Desk\" /><p class=\"ds-kicker\">Desk</p><a class=\"ds-nav-link\" href=\"#\">01 Overview</a><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">02 Candidates</a></aside>",
-      "css": ".ds-rail { width: 17rem; padding: 16px 8px; background: rgb(22 22 22 / 0.95); border-right: 1px solid rgb(255 255 255 / 0.08); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-mark { display: block; width: 44px; height: 44px; margin: 0 12px 16px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 28px rgb(198 244 50 / 0.35); } .ds-kicker { margin: 0 12px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F4B183; } .ds-nav-link { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; padding: 10px 12px; border-radius: 14px; color: #94A3B8; font-size: 14px; font-weight: 500; text-decoration: none; } .ds-nav-link:hover { color: #F8FAFC; } .ds-nav-link-active { color: #111111; background: #C6F432; box-shadow: 0 0 28px rgb(198 244 50 / 0.35); }"
+      "css": ".ds-rail { width: 17rem; padding: 16px 8px; background: rgb(22 22 22 / 0.95); border-right: 1px solid rgb(255 255 255 / 0.08); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-mark { display: block; width: 44px; height: 44px; margin: 0 12px 16px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 28px rgb(163 230 53 / 0.35); } .ds-kicker { margin: 0 12px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F4B183; } .ds-nav-link { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; padding: 10px 12px; border-radius: 14px; color: #94A3B8; font-size: 14px; font-weight: 500; text-decoration: none; } .ds-nav-link:hover { color: #F8FAFC; } .ds-nav-link-active { color: #08080a; background: #A3E635; box-shadow: 0 0 28px rgb(163 230 53 / 0.35); }"
     },
     {
       "name": "Confirm Dialog",
       "kind": "custom",
       "refersTo": "panel-card",
-      "description": "Body-portaled modal — springSnappy blur-scale on opaque panels, overlay fade 0.2s bg-black/75 with no backdrop-blur. glass variant is liquid-glass-host (desktop backdrop-lens DESK_GLASS optics 16/0.26/0.05/0.32; compact --frost; no Framer filter on the panel).",
-      "html": "<div class=\"ds-overlay\"><div class=\"ds-dialog\"><header><h2>Delete candidate</h2><button type=\"button\" aria-label=\"Close\">×</button></header><div class=\"ds-dialog-body\"><p>Delete <strong>Ana K.</strong>? This removes the candidate and any linked interviews or earnings from this device. Offers stay.</p><div class=\"ds-dialog-actions\"><button class=\"ds-btn-cancel\" type=\"button\">Cancel</button><button class=\"ds-btn-danger\" type=\"button\">Delete</button></div></div></div></div>",
-      "css": ".ds-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; overflow-y: auto; background: rgb(0 0 0 / 0.75); padding: 24px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-dialog { width: 100%; max-width: 32rem; max-height: min(90vh, calc(100dvh - 2rem)); display: flex; flex-direction: column; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #1A1A1A; color: #F8FAFC; box-shadow: 0 25px 50px rgb(0 0 0 / 0.55); } .ds-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-bottom: 1px solid rgb(255 255 255 / 0.08); } .ds-dialog h2 { margin: 0; font-size: 20px; font-weight: 700; } .ds-dialog header button { border: 0; background: transparent; color: #94A3B8; font-size: 22px; cursor: pointer; } .ds-dialog-body { padding: 20px 24px 24px; overflow-y: auto; } .ds-dialog-body p { margin: 0; font-size: 14px; color: #94A3B8; line-height: 1.5; } .ds-dialog-body strong { color: #F8FAFC; } .ds-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; } .ds-btn-cancel { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); background: #1F1F1F; color: #F8FAFC; font-weight: 600; cursor: pointer; } .ds-btn-danger { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(244 63 94 / 0.30); background: rgb(244 63 94 / 0.15); color: #F43F5E; font-weight: 600; cursor: pointer; } .ds-btn-danger:hover { background: rgb(244 63 94 / 0.25); } .ds-btn-cancel:focus-visible, .ds-btn-danger:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "description": "Body-portaled modal \u2014 springSnappy blur-scale on opaque panels, overlay fade 0.2s bg-black/75 with no backdrop-blur. glass variant is liquid-glass-host (desktop backdrop-lens DESK_GLASS optics 16/0.26/0.05/0.32; compact --frost; no Framer filter on the panel).",
+      "html": "<div class=\"ds-overlay\"><div class=\"ds-dialog\"><header><h2>Delete candidate</h2><button type=\"button\" aria-label=\"Close\">\u00d7</button></header><div class=\"ds-dialog-body\"><p>Delete <strong>Ana K.</strong>? This removes the candidate and any linked interviews or earnings from this device. Offers stay.</p><div class=\"ds-dialog-actions\"><button class=\"ds-btn-cancel\" type=\"button\">Cancel</button><button class=\"ds-btn-danger\" type=\"button\">Delete</button></div></div></div></div>",
+      "css": ".ds-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; overflow-y: auto; background: rgb(0 0 0 / 0.75); padding: 24px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-dialog { width: 100%; max-width: 32rem; max-height: min(90vh, calc(100dvh - 2rem)); display: flex; flex-direction: column; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #101014; color: #F8FAFC; box-shadow: 0 25px 50px rgb(0 0 0 / 0.55); } .ds-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-bottom: 1px solid rgb(255 255 255 / 0.08); } .ds-dialog h2 { margin: 0; font-size: 20px; font-weight: 700; } .ds-dialog header button { border: 0; background: transparent; color: #94A3B8; font-size: 22px; cursor: pointer; } .ds-dialog-body { padding: 20px 24px 24px; overflow-y: auto; } .ds-dialog-body p { margin: 0; font-size: 14px; color: #94A3B8; line-height: 1.5; } .ds-dialog-body strong { color: #F8FAFC; } .ds-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; } .ds-btn-cancel { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); background: #14141a; color: #F8FAFC; font-weight: 600; cursor: pointer; } .ds-btn-danger { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(244 63 94 / 0.30); background: rgb(244 63 94 / 0.15); color: #F43F5E; font-weight: 600; cursor: pointer; } .ds-btn-danger:hover { background: rgb(244 63 94 / 0.25); } .ds-btn-cancel:focus-visible, .ds-btn-danger:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Offer Glass Preview",
@@ -610,7 +625,7 @@
       "refersTo": "glass-panel",
       "description": "Wide glass modal opened by clicking an offer card. Lists linked candidates (name, stage, market, Open to /candidates?id=). Card Edit/Delete are icon-only and stopPropagation.",
       "html": "<article class=\"ds-offer-card\"><p class=\"ds-kicker\">forex</p><h3>Senior closer</h3><p>Apex Desk</p><div class=\"ds-tiles\"><div><span>Provision</span><strong>$1,600</strong></div><div><span>Salary</span><strong>$4,200</strong></div></div></article>",
-      "css": ".ds-offer-card { padding: 16px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: linear-gradient(165deg, rgb(32 32 32 / 0.95), rgb(22 22 22 / 0.98) 55%), linear-gradient(135deg, rgb(198 244 50 / 0.04), transparent 40%); color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-offer-card:hover { border-color: rgb(198 244 50 / 0.25); box-shadow: 0 0 0 1px rgb(198 244 50 / 0.12); } .ds-offer-card:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; } .ds-kicker { margin: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B; } .ds-offer-card h3 { margin: 4px 0 0; font-size: 16px; font-weight: 700; } .ds-offer-card p { margin: 4px 0 0; font-size: 14px; color: #94A3B8; } .ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .ds-tiles div { border-radius: 12px; background: #161616; padding: 8px 12px; } .ds-tiles span { display: block; font-size: 11px; color: #64748B; } .ds-tiles strong { font-family: \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; }"
+      "css": ".ds-offer-card { padding: 16px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: linear-gradient(165deg, rgb(32 32 32 / 0.95), rgb(22 22 22 / 0.98) 55%), linear-gradient(135deg, rgb(163 230 53 / 0.04), transparent 40%); color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-offer-card:hover { border-color: rgb(163 230 53 / 0.25); box-shadow: 0 0 0 1px rgb(163 230 53 / 0.12); } .ds-offer-card:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; } .ds-kicker { margin: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B; } .ds-offer-card h3 { margin: 4px 0 0; font-size: 16px; font-weight: 700; } .ds-offer-card p { margin: 4px 0 0; font-size: 14px; color: #94A3B8; } .ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .ds-tiles div { border-radius: 12px; background: #0c0c10; padding: 8px 12px; } .ds-tiles span { display: block; font-size: 11px; color: #64748B; } .ds-tiles strong { font-family: \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Collapsed Nav Tooltip",
@@ -624,9 +639,9 @@
       "name": "Auth Card",
       "kind": "custom",
       "refersTo": "glass-panel",
-      "description": "Centered backdrop-lens GlassPanel login/register card on mesh + blurred orbs (data-td-glass-stage). BrandLogo size=md pulse above the wordmark.",
+      "description": "CSS .glass-card \u2014 translucent rgb(255 255 255 / 0.045), blur(40px) saturate(180%), lime edge 0.42, radius 1.75rem. GlassPanel ignores optics. WebGL only on Modal glass.",
       "html": "<div class=\"ds-auth\"><img class=\"ds-mark\" src=\"/brand/td-mark-256.png\" alt=\"Talent Desk\" /><h1>Talent Desk</h1><p>Forex Recruiting Command Center</p><form class=\"ds-auth-card\"><span class=\"ds-chip\">Talent Desk</span><button class=\"ds-btn-primary\">Enter Talent Desk</button></form></div>",
-      "css": ".ds-auth { max-width: 28rem; margin: 0 auto; text-align: center; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-auth .ds-mark { display: inline-block; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 28px rgb(198 244 50 / 0.35); } .ds-auth h1 { margin: 16px 0 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em; text-shadow: 0 0 18px rgb(198 244 50 / 0.45); } .ds-auth p { margin: 8px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: #F4B183; } .ds-auth-card { margin-top: 24px; padding: 28px; text-align: left; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.09); background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(20 20 20 / 0.78)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(198 244 50 / 0.1), 0 0 80px rgb(198 244 50 / 0.12); } .ds-chip { display: inline-flex; border-radius: 9999px; border: 1px solid rgb(198 244 50 / 0.35); background: rgb(198 244 50 / 0.15); color: #C6F432; padding: 2px 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-btn-primary { display: inline-flex; margin-top: 16px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-weight: 600; color: #111111; background: #C6F432; box-shadow: 0 0 20px rgb(198 244 50 / 0.35); }"
+      "css": ".ds-auth { max-width: 28rem; margin: 0 auto; text-align: center; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-auth .ds-mark { display: inline-block; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 28px rgb(163 230 53 / 0.35); } .ds-auth h1 { margin: 16px 0 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em; text-shadow: 0 0 18px rgb(163 230 53 / 0.45); } .ds-auth p { margin: 8px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: #F4B183; } .ds-auth-card { margin-top: 24px; padding: 28px; text-align: left; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.09); background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(20 20 20 / 0.78)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(163 230 53 / 0.1), 0 0 80px rgb(163 230 53 / 0.12); } .ds-chip { display: inline-flex; border-radius: 9999px; border: 1px solid rgb(163 230 53 / 0.35); background: rgb(163 230 53 / 0.15); color: #A3E635; padding: 2px 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-btn-primary { display: inline-flex; margin-top: 16px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; font-weight: 600; color: #08080a; background: #A3E635; box-shadow: 0 0 20px rgb(163 230 53 / 0.35); }"
     },
     {
       "name": "Admin Seats Console",
@@ -634,29 +649,29 @@
       "refersTo": "panel-card",
       "description": "Same lime-glass desk as the rest of the product. Four compact KPI tiles plus an accounts table with heritage role pills (owner magenta, admin lime, else violet) and a 12px role Select. Not a second theme.",
       "html": "<section class=\"ds-admin\"><article class=\"ds-kpi\"><span>Seats used</span><strong>1/4</strong></article><table class=\"ds-seats\"><thead><tr><th>Account</th><th>Role</th></tr></thead><tbody><tr><td>Owner</td><td><span class=\"ds-badge ds-badge-magenta\">owner</span></td></tr><tr><td>Desk admin</td><td><span class=\"ds-badge ds-badge-lime\">admin</span></td></tr></tbody></table></section>",
-      "css": ".ds-admin { font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-kpi { display: inline-block; margin-right: 12px; padding: 16px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #1A1A1A; } .ds-kpi span { display: block; font-size: 12px; color: #94A3B8; } .ds-kpi strong { font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 24px; font-variant-numeric: tabular-nums; } .ds-seats { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px; } .ds-seats th { text-align: left; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B; padding: 12px 16px; } .ds-seats td { padding: 12px 16px; border-top: 1px solid rgb(255 255 255 / 0.08); } .ds-badge { display: inline-flex; border-radius: 9999px; border: 1px solid; padding: 2px 10px; font-size: 11px; font-weight: 600; } .ds-badge-magenta { background: rgb(236 72 153 / 0.15); color: #EC4899; border-color: rgb(236 72 153 / 0.30); } .ds-badge-lime { background: rgb(198 244 50 / 0.15); color: #C6F432; border-color: rgb(198 244 50 / 0.30); }"
+      "css": ".ds-admin { font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-kpi { display: inline-block; margin-right: 12px; padding: 16px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #101014; } .ds-kpi span { display: block; font-size: 12px; color: #94A3B8; } .ds-kpi strong { font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 24px; font-variant-numeric: tabular-nums; } .ds-seats { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px; } .ds-seats th { text-align: left; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B; padding: 12px 16px; } .ds-seats td { padding: 12px 16px; border-top: 1px solid rgb(255 255 255 / 0.08); } .ds-badge { display: inline-flex; border-radius: 9999px; border: 1px solid; padding: 2px 10px; font-size: 11px; font-weight: 600; } .ds-badge-magenta { background: rgb(236 72 153 / 0.15); color: #EC4899; border-color: rgb(236 72 153 / 0.30); } .ds-badge-lime { background: rgb(163 230 53 / 0.15); color: #A3E635; border-color: rgb(163 230 53 / 0.30); }"
     },
     {
       "name": "Settings Cloud Sync",
       "kind": "card",
       "refersTo": "panel-card",
       "description": "Settings-only storage fact. Account Storage row plus a card-surface Cloud sync card with a secondary upload. Not a dashboard banner.",
-      "html": "<article class=\"ds-sync\"><h3>Cloud sync</h3><p>Every signed-in teammate sees the same candidates, offers, interviews, and earnings.</p><button class=\"ds-btn-secondary\" type=\"button\">Upload this browser’s local desk to cloud</button></article>",
-      "css": ".ds-sync { padding: 24px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #1A1A1A; color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-sync h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; } .ds-sync p { margin: 16px 0; font-size: 14px; color: #94A3B8; line-height: 1.5; } .ds-btn-secondary { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); font-size: 14px; font-weight: 600; color: #F8FAFC; background: #1F1F1F; cursor: pointer; } .ds-btn-secondary:hover { background: #262626; border-color: rgb(255 255 255 / 0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }"
+      "html": "<article class=\"ds-sync\"><h3>Cloud sync</h3><p>Every signed-in teammate sees the same candidates, offers, interviews, and earnings.</p><button class=\"ds-btn-secondary\" type=\"button\">Upload this browser\u2019s local desk to cloud</button></article>",
+      "css": ".ds-sync { padding: 24px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #101014; color: #F8FAFC; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-sync h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; } .ds-sync p { margin: 16px 0; font-size: 14px; color: #94A3B8; line-height: 1.5; } .ds-btn-secondary { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); font-size: 14px; font-weight: 600; color: #F8FAFC; background: #14141a; cursor: pointer; } .ds-btn-secondary:hover { background: #1a1a22; border-color: rgb(255 255 255 / 0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #A3E635; outline-offset: 2px; }"
     },
     {
       "name": "Desk Totals Strip",
       "kind": "custom",
       "refersTo": "glass-panel",
-      "description": "Unfiltered shared counts of candidates, offers, and interviews. Tops Candidates / Offers / Interviews. Lime labels + AnimatedNumber on backdrop-lens GlassPanel, not Overview KPI tiles.",
-      "html": "<div class=\"ds-totals\" aria-live=\"polite\"><div class=\"ds-tot\"><span class=\"ds-ico\">◎</span><div><p class=\"ds-lab\">Total candidates</p><p class=\"ds-num\">12</p><p class=\"ds-meta\">All desk rows · live shared total</p></div></div><div class=\"ds-tot\"><span class=\"ds-ico\">▣</span><div><p class=\"ds-lab\">Total offers</p><p class=\"ds-num\">4</p><p class=\"ds-meta\">All desk rows · live shared total</p></div></div><div class=\"ds-tot\"><span class=\"ds-ico\">◷</span><div><p class=\"ds-lab\">Total interviews</p><p class=\"ds-num\">7</p><p class=\"ds-meta\">All desk rows · live shared total</p></div></div></div>",
-      "css": ".ds-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 16px 20px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.09); background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(20 20 20 / 0.78)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(198 244 50 / 0.06), 0 18px 48px rgb(0 0 0 / 0.45); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-tot { display: flex; align-items: center; gap: 16px; padding: 0 20px; border-right: 1px solid rgb(255 255 255 / 0.08); } .ds-tot:last-child { border-right: 0; } .ds-ico { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 14px; background: rgb(198 244 50 / 0.15); color: #C6F432; box-shadow: 0 0 28px rgb(198 244 50 / 0.35); font-size: 16px; } .ds-lab { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C6F432; } .ds-num { margin: 2px 0 0; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 36px; font-weight: 800; letter-spacing: -0.025em; color: #C6F432; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgb(198 244 50 / 0.45); } .ds-meta { margin: 2px 0 0; font-size: 12px; color: #64748B; }"
+      "description": "CSS .glass-card \u2014 translucent rgb(255 255 255 / 0.045), blur(40px) saturate(180%), lime edge 0.42, radius 1.75rem. GlassPanel ignores optics. WebGL only on Modal glass.",
+      "html": "<div class=\"ds-totals\" aria-live=\"polite\"><div class=\"ds-tot\"><span class=\"ds-ico\">\u25ce</span><div><p class=\"ds-lab\">Total candidates</p><p class=\"ds-num\">12</p><p class=\"ds-meta\">All desk rows \u00b7 live shared total</p></div></div><div class=\"ds-tot\"><span class=\"ds-ico\">\u25a3</span><div><p class=\"ds-lab\">Total offers</p><p class=\"ds-num\">4</p><p class=\"ds-meta\">All desk rows \u00b7 live shared total</p></div></div><div class=\"ds-tot\"><span class=\"ds-ico\">\u25f7</span><div><p class=\"ds-lab\">Total interviews</p><p class=\"ds-num\">7</p><p class=\"ds-meta\">All desk rows \u00b7 live shared total</p></div></div></div>",
+      "css": ".ds-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 16px 20px; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.09); background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(20 20 20 / 0.78)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(163 230 53 / 0.06), 0 18px 48px rgb(0 0 0 / 0.45); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-tot { display: flex; align-items: center; gap: 16px; padding: 0 20px; border-right: 1px solid rgb(255 255 255 / 0.08); } .ds-tot:last-child { border-right: 0; } .ds-ico { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 14px; background: rgb(163 230 53 / 0.15); color: #A3E635; box-shadow: 0 0 28px rgb(163 230 53 / 0.35); font-size: 16px; } .ds-lab { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #A3E635; } .ds-num { margin: 2px 0 0; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 36px; font-weight: 800; letter-spacing: -0.025em; color: #A3E635; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgb(163 230 53 / 0.45); } .ds-meta { margin: 2px 0 0; font-size: 12px; color: #64748B; }"
     },
     {
       "name": "Header Clock",
       "kind": "custom",
       "refersTo": "nav-link",
-      "description": "Sticky header live clock — peach floating-label date over JetBrains Mono time, browser locale / local TZ, 1s tick. Hidden below sm.",
+      "description": "Sticky header live clock \u2014 peach floating-label date over JetBrains Mono time, browser locale / local TZ, 1s tick. Hidden below sm.",
       "html": "<time class=\"ds-clock\" datetime=\"2026-11-25T16:57:00Z\"><span class=\"ds-date\">Wed, Nov 25</span><span class=\"ds-time\">4:57:00 PM</span></time>",
       "css": ".ds-clock { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-date { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F4B183; } .ds-time { margin-top: 2px; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #F8FAFC; font-variant-numeric: tabular-nums; }"
     },
@@ -666,62 +681,55 @@
       "refersTo": "panel-card",
       "description": "Month/week/day calendar of scheduledAt. Lime today disc, lime event chips, pill-toggle view. Same card-surface desk, not a second look.",
       "html": "<section class=\"ds-cal\"><div class=\"ds-pills\"><button class=\"on\">month</button><button>week</button><button>day</button></div><article class=\"ds-day\"><span class=\"ds-today\">25</span><button class=\"ds-chip\">14:00 Ana K.</button></article></section>",
-      "css": ".ds-cal { font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-pills { display: inline-flex; margin-bottom: 16px; padding: 4px; border-radius: 9999px; background: #1A1A1A; border: 1px solid rgb(255 255 255 / 0.08); } .ds-pills button { border: 0; background: transparent; color: #94A3B8; padding: 6px 12px; border-radius: 9999px; font-size: 13px; font-weight: 600; text-transform: capitalize; cursor: pointer; } .ds-pills button.on { background: #C6F432; color: #111111; box-shadow: 0 0 20px rgb(198 244 50 / 0.35); } .ds-day { min-height: 7.5rem; padding: 6px; border: 1px solid rgb(255 255 255 / 0.08); background: #1A1A1A; border-radius: 0; } .ds-today { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 9999px; background: #C6F432; color: #111111; font-size: 12px; font-weight: 800; box-shadow: 0 0 20px rgb(198 244 50 / 0.35); } .ds-chip { display: block; width: 100%; margin-top: 6px; text-align: left; border-radius: 8px; border: 1px solid rgb(198 244 50 / 0.25); background: rgb(198 244 50 / 0.10); color: #C6F432; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; } .ds-chip:hover { border-color: rgb(198 244 50 / 0.50); background: rgb(198 244 50 / 0.20); }"
+      "css": ".ds-cal { font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-pills { display: inline-flex; margin-bottom: 16px; padding: 4px; border-radius: 9999px; background: #101014; border: 1px solid rgb(255 255 255 / 0.08); } .ds-pills button { border: 0; background: transparent; color: #94A3B8; padding: 6px 12px; border-radius: 9999px; font-size: 13px; font-weight: 600; text-transform: capitalize; cursor: pointer; } .ds-pills button.on { background: #A3E635; color: #08080a; box-shadow: 0 0 20px rgb(163 230 53 / 0.35); } .ds-day { min-height: 7.5rem; padding: 6px; border: 1px solid rgb(255 255 255 / 0.08); background: #101014; border-radius: 0; } .ds-today { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 9999px; background: #A3E635; color: #08080a; font-size: 12px; font-weight: 800; box-shadow: 0 0 20px rgb(163 230 53 / 0.35); } .ds-chip { display: block; width: 100%; margin-top: 6px; text-align: left; border-radius: 8px; border: 1px solid rgb(163 230 53 / 0.25); background: rgb(163 230 53 / 0.10); color: #A3E635; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; } .ds-chip:hover { border-color: rgb(163 230 53 / 0.50); background: rgb(163 230 53 / 0.20); }"
     },
     {
       "name": "Header Notifications",
       "kind": "nav",
       "refersTo": "chip-pill",
       "description": "Header bell for Added candidate/offer activity. 40px pill, lime unread badge. Dropdown portals to document.body at z-60 so header blur cannot clip it. 1s poll. Not interview reminders.",
-      "html": "<div class=\"ds-bell\"><button class=\"ds-bell-btn\" type=\"button\" aria-label=\"3 new notifications\">bell<span class=\"ds-badge\">3</span></button><div class=\"ds-drop\" role=\"dialog\"><p class=\"ds-kicker\">Notifications</p><a class=\"ds-row ds-new\" href=\"#\">Added candidate Ana K.<small>Candidate · Nov 25, 2:10 PM</small></a></div></div>",
-      "css": ".ds-bell { position: relative; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-bell-btn { position: relative; width: 40px; height: 40px; border-radius: 9999px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(26 26 26 / 0.80); color: #94A3B8; cursor: pointer; } .ds-bell-btn:hover { border-color: rgb(198 244 50 / 0.35); color: #C6F432; } .ds-badge { position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: #C6F432; color: #111111; font-size: 10px; font-weight: 700; box-shadow: 0 0 12px rgb(198 244 50 / 0.55); } .ds-drop { margin-top: 8px; width: 22rem; border-radius: 16px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(22 22 22 / 0.95); box-shadow: 0 16px 48px rgb(0 0 0 / 0.45); overflow: hidden; } .ds-kicker { margin: 0; padding: 10px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C6F432; border-bottom: 1px solid rgb(255 255 255 / 0.08); } .ds-row { display: block; padding: 10px 12px; color: #F8FAFC; text-decoration: none; font-size: 14px; font-weight: 600; } .ds-row small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: #64748B; } .ds-new { background: rgb(198 244 50 / 0.06); } .ds-row:hover { background: rgb(255 255 255 / 0.04); }"
+      "html": "<div class=\"ds-bell\"><button class=\"ds-bell-btn\" type=\"button\" aria-label=\"3 new notifications\">bell<span class=\"ds-badge\">3</span></button><div class=\"ds-drop\" role=\"dialog\"><p class=\"ds-kicker\">Notifications</p><a class=\"ds-row ds-new\" href=\"#\">Added candidate Ana K.<small>Candidate \u00b7 Nov 25, 2:10 PM</small></a></div></div>",
+      "css": ".ds-bell { position: relative; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; } .ds-bell-btn { position: relative; width: 40px; height: 40px; border-radius: 9999px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(26 26 26 / 0.80); color: #94A3B8; cursor: pointer; } .ds-bell-btn:hover { border-color: rgb(163 230 53 / 0.35); color: #A3E635; } .ds-badge { position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: #A3E635; color: #08080a; font-size: 10px; font-weight: 700; box-shadow: 0 0 12px rgb(163 230 53 / 0.55); } .ds-drop { margin-top: 8px; width: 22rem; border-radius: 16px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(22 22 22 / 0.95); box-shadow: 0 16px 48px rgb(0 0 0 / 0.45); overflow: hidden; } .ds-kicker { margin: 0; padding: 10px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #A3E635; border-bottom: 1px solid rgb(255 255 255 / 0.08); } .ds-row { display: block; padding: 10px 12px; color: #F8FAFC; text-decoration: none; font-size: 14px; font-weight: 600; } .ds-row small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: #64748B; } .ds-new { background: rgb(163 230 53 / 0.06); } .ds-row:hover { background: rgb(255 255 255 / 0.04); }"
     },
     {
       "name": "Interview Start Toast",
       "kind": "custom",
       "refersTo": "glass-panel",
       "description": "Body-portaled lime glass toast when an interview is about to start. z-220, 14s auto-dismiss. Companion to Settings Interview alerts card.",
-      "html": "<div class=\"ds-toast\" role=\"status\"><span class=\"ds-ico\">bell</span><div><p class=\"ds-kicker\">Interview starting</p><p class=\"ds-name\">Ana K.</p><p class=\"ds-meta\">Forex closer · Nov 25, 3:00 PM</p></div></div>",
-      "css": ".ds-toast { display: flex; gap: 12px; align-items: flex-start; width: 100%; max-width: 28rem; padding: 12px 16px; border-radius: 16px; border: 1px solid rgb(198 244 50 / 0.35); background: rgb(17 17 17 / 0.95); box-shadow: 0 0 32px rgb(198 244 50 / 0.18); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-ico { display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: rgb(198 244 50 / 0.15); color: #C6F432; font-size: 12px; } .ds-kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C6F432; } .ds-name { margin: 2px 0 0; font-size: 14px; font-weight: 700; } .ds-meta { margin: 0; font-size: 12px; color: #94A3B8; }"
+      "html": "<div class=\"ds-toast\" role=\"status\"><span class=\"ds-ico\">bell</span><div><p class=\"ds-kicker\">Interview starting</p><p class=\"ds-name\">Ana K.</p><p class=\"ds-meta\">Forex closer \u00b7 Nov 25, 3:00 PM</p></div></div>",
+      "css": ".ds-toast { display: flex; gap: 12px; align-items: flex-start; width: 100%; max-width: 28rem; padding: 12px 16px; border-radius: 16px; border: 1px solid rgb(163 230 53 / 0.35); background: rgb(17 17 17 / 0.95); box-shadow: 0 0 32px rgb(163 230 53 / 0.18); font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; } .ds-ico { display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: rgb(163 230 53 / 0.15); color: #A3E635; font-size: 12px; } .ds-kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #A3E635; } .ds-name { margin: 2px 0 0; font-size: 14px; font-weight: 700; } .ds-meta { margin: 0; font-size: 12px; color: #94A3B8; }"
     },
     {
       "name": "Telegram Chat",
       "kind": "custom",
       "refersTo": "panel-card",
       "description": "Personal MTProto chat on /telegram. Lime Chats/Groups tab strip, then three panes: dialogs, thread, candidate match. Not Telegram-blue chrome and not a bot.",
-      "html": "<section class=\"ds-tg\"><aside class=\"ds-pane\"><div class=\"ds-tabs\" role=\"tablist\"><button class=\"on\" type=\"button\">Chats 12</button><button type=\"button\">Groups 4</button></div><button class=\"ds-dlg on\" type=\"button\">Ana K.<small>@ana · see you at 3</small></button></aside><article class=\"ds-pane ds-thread\"><p class=\"ds-bubble in\">Hi</p><p class=\"ds-bubble out\">On my way</p></article></section>",
-      "css": ".ds-tg { display: grid; grid-template-columns: 220px 1fr; gap: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; min-height: 240px; } .ds-pane { border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #1A1A1A; overflow: hidden; } .ds-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px; padding: 4px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(17 17 17 / 0.60); } .ds-tabs button { border: 0; border-radius: 10px; padding: 6px 8px; background: transparent; color: #64748B; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-tabs button.on { background: rgb(198 244 50 / 0.20); color: #C6F432; } .ds-dlg { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; background: transparent; color: #F8FAFC; cursor: pointer; font-size: 14px; font-weight: 600; } .ds-dlg small { display: block; font-size: 12px; font-weight: 400; color: #64748B; } .ds-dlg.on { background: rgb(198 244 50 / 0.10); } .ds-thread { padding: 16px; display: flex; flex-direction: column; gap: 8px; } .ds-bubble { max-width: 85%; margin: 0; padding: 8px 12px; border-radius: 14px; font-size: 14px; } .ds-bubble.in { align-self: flex-start; border: 1px solid rgb(255 255 255 / 0.08); background: #161616; } .ds-bubble.out { align-self: flex-end; background: rgb(198 244 50 / 0.20); }"
+      "html": "<section class=\"ds-tg\"><aside class=\"ds-pane\"><div class=\"ds-tabs\" role=\"tablist\"><button class=\"on\" type=\"button\">Chats 12</button><button type=\"button\">Groups 4</button></div><button class=\"ds-dlg on\" type=\"button\">Ana K.<small>@ana \u00b7 see you at 3</small></button></aside><article class=\"ds-pane ds-thread\"><p class=\"ds-bubble in\">Hi</p><p class=\"ds-bubble out\">On my way</p></article></section>",
+      "css": ".ds-tg { display: grid; grid-template-columns: 220px 1fr; gap: 12px; font-family: \"Plus Jakarta Sans\", ui-sans-serif, sans-serif; color: #F8FAFC; min-height: 240px; } .ds-pane { border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); background: #101014; overflow: hidden; } .ds-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px; padding: 4px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(17 17 17 / 0.60); } .ds-tabs button { border: 0; border-radius: 10px; padding: 6px 8px; background: transparent; color: #64748B; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-tabs button.on { background: rgb(163 230 53 / 0.20); color: #A3E635; } .ds-dlg { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; background: transparent; color: #F8FAFC; cursor: pointer; font-size: 14px; font-weight: 600; } .ds-dlg small { display: block; font-size: 12px; font-weight: 400; color: #64748B; } .ds-dlg.on { background: rgb(163 230 53 / 0.10); } .ds-thread { padding: 16px; display: flex; flex-direction: column; gap: 8px; } .ds-bubble { max-width: 85%; margin: 0; padding: 8px 12px; border-radius: 14px; font-size: 14px; } .ds-bubble.in { align-self: flex-start; border: 1px solid rgb(255 255 255 / 0.08); background: #0c0c10; } .ds-bubble.out { align-self: flex-end; background: rgb(163 230 53 / 0.20); }"
     }
   ],
   "narrative": {
     "northStar": "The Lime Glass Desk",
-    "overview": "Talent Desk is a charcoal operating floor: `#111` canvas, lime conversion, peach kickers, and Plus Jakarta Sans as the only working face. It is an operate-mode Vite SPA on Vercel, not a marketing site and not a Next.js app. Persistence is hosted Supabase when VITE_SUPABASE_* is set, otherwise device-local localStorage; the visual world does not change between those modes. Auth is a centered glass card on a mesh of lime / peach / violet orbs, with a film-grain overlay, a sound toggle, and a 12px muted helper line that says whether cloud sync is on. Once inside, a collapsible raised rail plus a sticky glass header (peach date kicker + mono live time on sm+, lime notification bell) hold the desk; the working canvas is liquid-glass KPI heroes (GlassPanel over [data-td-glass-stage] — backdrop-lens on desktop, frost on mobile), a glowing DeskTotalsStrip on Candidates / Offers / Interviews, an Interview Calendar at /calendar, a personal Telegram chat at /telegram, glowing Recharts, and data tables — never a photo-led landing. Interview start alerts portal a lime toast to document.body (z-[220]) while the desk is open.\n\nThe room is signed by **BrandLogo** (`/brand/td-mark-*.png`, 44px rail / 64px auth, 14px radius) with a lime bloom. Lime is the conversion color (primary CTA, active nav pill, selection wash, scrollbar). Peach is the floating-label / estimated-series voice. Violet, cyan, and magenta remain as heritage signals on charts, KPI sparks, leftover field-focus, and candidate chips (cyan Chinese/Male, magenta Female) — they do not replace lime on conversion. Emerald / amber / rose are pipeline status only. Candidate market uses the same forex/chinese values as offers, shown as lime/cyan pills.\n\nDensity is operational. Dashboard panes use GlassPanel (desktop backdrop-lens mode:backdrop DESK_GLASS refraction 24 / specular 0.4; compact --frost blur(36px) saturate(1.85), 20px radius) with p-6 / sm:p-7 inner padding (Overview compact densifies to p-4 / KPI !p-3 / titles text-lg) so titles do not hug the frost. Working forms still sit on `.card-surface` (charcoal gradient + 4% lime wash, default `p-6`), including the Settings Cloud sync card and Interview alerts card. Motion is cinematic: GSAP stretchy slide-pill that follows **hover and active** (in-flight tweens killed so rapid hover never stacks), icon micro-scale, collapsed-rail glass tooltips, Framer **spring** page enter (opacity + y only — no CSS `filter` on the wrapper, so overlays stay viewport-fixed), spring stagger on the dashboard. Modals and drawers portal to `document.body` and open with a snappy blur-scale on the **dialog panel** (not the overlay). Offer cards open a wide glass preview that lists linked candidates. A slow lime orb pulses on the totals strip unless prefers-reduced-motion. UI SFX (thud / bass / pop) exist but are **muted by default**. `prefers-reduced-motion` collapses animations to 0.01ms and silences SFX. The world rejects light SaaS, Inter as the product face, sharp 2px chrome, and the previous violet-conversion neon desk.",
+    "overview": "Talent Desk is a deep glass command floor: #08080a canvas, token lime #A3E635 on edges/charts, bright lime #A3FF12 on the nav pill / BrandLogo / Overview CTA, peach kickers, and Plus Jakarta Sans. Operate-mode Vite SPA on Vercel. Auth is a centered CSS frost card on purple/lime mesh. Inside: fixed 16.5rem .glass-rail, sticky .glass-header, command-center Overview (.command-hero + .cc-card). GlassPanel and Button glass are CSS-only; Modal glass may use vendored @ybouane/liquidglass.",
     "keyCharacteristics": [
-      "Charcoal canvas (#111111) with an even lime / violet / peach orb mesh (centered, no left-edge hotspot, no hard stripes) and optional film grain on auth",
-      "Lime (#C6F432) as conversion; peach (#F4B183) as kicker and estimated series; heritage violet / cyan / magenta as chart sparks only",
-      "Soft 12–20px radii on controls and cards; pills for badges, search, and toggle chips",
+      "Deep canvas (#08080a) with large purple + lime ambient blobs (.bg-mesh) behind translucent glass",
+      "Token lime (#A3E635) as conversion fill + glass edge; bright lime (#A3FF12) as nav pill / BrandLogo / command-hero CTA; peach (#F4B183) as kicker",
+      "Glass cards 1.75rem (28px); command-hero / .cc-card 1rem (16px); pills for buttons",
       "Plus Jakarta Sans for all UI; JetBrains Mono only for money and counts (.tabular)",
-      "BrandLogo PNG lockup (/brand/td-mark-*.png) + glow as the brand mark (not a CSS lime square or three-stop gradient)",
-      "GSAP stretchy lime nav pill on hover + active + collapsible 17rem → 4.75rem rail with glass tooltips",
-      "Liquid-glass panes (GlassPanel over [data-td-glass-stage]): backdrop-lens refraction on desktop (mode:backdrop, chroma ≤ 0.06, specular ≈ 0.4), polished frost on mobile / narrow touch (blur 36px saturate 1.85); neon Recharts (lime + peach)",
-      "Button variant=glass for quiet chrome (export, calendar, scan, offer edit) — not conversion",
-      "Auth glass card on orbs — no rail until session; no demo-preview bypass",
-      "Offer cards click into a wide glass preview modal with a linked-candidates list; Edit/Delete stay independent",
-      "Candidate market chips: lime Forex / cyan Chinese; gender chips: cyan Male / magenta Female; unset is a dim dash",
-      "Admin seats console uses the same cards/table chrome; role pills are owner magenta / admin lime / else violet",
-      "Settings Account Storage row plus a .card-surface Cloud sync card (secondary upload) when hosted env is set — not a dashboard banner",
-      "Candidates / Offers / Interviews open with a lime DeskTotalsStrip (unfiltered shared counts, AnimatedNumber)",
-      "Interview Calendar (/calendar, nav 05) is month / week / day on .card-surface; today is a lime disc",
-      "Sticky header clock: peach .floating-label date + JetBrains Mono live time (sm+ only)",
-      "Header notification bell: 40px pill, lime unread badge, 16px glass dropdown portaled to document.body (z-60) of Added candidate/offer activity",
-      "Interview start toast: body-portaled lime glass bar (z-[220]), auto-dismiss 14s; Settings Interview alerts card",
-      "Personal Telegram (/telegram, nav 07): amber unofficial-client notice, card-surface login, then three-pane lime-glass chat with Chats/Groups tabs",
-      "Past interviews: lime Confirmed / rose Declined (size sm); Confirmed is emerald stageTone, Declined by company is rose"
+      "BrandLogo crisp SVG neon lockup (tdMarkPaths.ts, #A3FF12) + mark variant",
+      "GSAP stretchy #A3FF12 nav pill on hover + active; fixed 16.5rem .glass-rail (not collapsible)",
+      "CSS frosted panes (.glass-card / .glass-rail / .glass-header / .cc-card / .command-hero)",
+      "Button variant=glass is a CSS frost capsule; primary is solid lime + glow, rounded-full",
+      "Overview command-center IA; empty pipeline fills Pedro mock numbers on Overview only",
+      "Rail labels match the mock (routes unchanged): Recruitment Pipelines, Client Briefs, Talent Pool, Analytics, Reports",
+      "Overview header: Last 24 Hours + Refresh; HeaderClock unused",
+      "Candidates / Offers / Interviews open with lime DeskTotalsStrip",
+      "Personal Telegram at /telegram (nav 06 Talent Pool) with Chats / Groups tabs"
     ],
     "rules": [
       {
         "name": "The Lime Conversion Rule",
-        "body": "#C6F432 is the irreversible action: Enter Talent Desk, Join Talent Desk, Confirm, Open candidates, the stretchy nav pill. Peach, violet, cyan, and magenta may light charts and kickers — they do not replace the primary CTA on a working pane.",
+        "body": "#A3E635 is the irreversible action fill. #A3FF12 is the mock-match accent on the stretchy nav pill, BrandLogo, and Overview hero CTA. Peach, violet, cyan, and magenta may light charts and kickers \u2014 they do not replace the primary CTA.",
         "section": "colors"
       },
       {
@@ -736,7 +744,7 @@
       },
       {
         "name": "The Mesh-Is-Atmosphere Rule",
-        "body": ".bg-mesh is an even atmospheric wash of lime / violet / peach orbs (centered lime, no left-edge hotspot, no hard repeating stripes). It is ground lighting and the desktop backdrop-lens backdrop, not a fill token for cards. Dashboard panes stay on GlassPanel; forms stay on .card-surface.",
+        "body": ".bg-mesh is #08080a plus large purple / lime blobs. It is ground lighting that shows through translucent .glass-card / .cc-card, not a painted WebGL atmosphere.",
         "section": "colors"
       },
       {
@@ -746,12 +754,12 @@
       },
       {
         "name": "The Tracked Kicker Rule",
-        "body": "Eyebrows are 10px uppercase with 0.18–0.22em tracking in peach (.floating-label). Do not restore a magenta kicker or a lime square badge as the system eyebrow.",
+        "body": "Eyebrows are 10px uppercase with 0.18\u20130.22em tracking in peach (.floating-label). Do not restore a magenta kicker or a lime square badge as the system eyebrow.",
         "section": "typography"
       },
       {
         "name": "The Occupied Glass Rule",
-        "body": "Card titles are text-xl; subtitles 15–16px; empty-state copy 16–18px; chart ticks 14px #cbd5e1 (12px on compact Overview charts). Inner padding on glass panes is p-6 / sm:p-7; Overview compact densifies to p-4 / KPI !p-3 / titles text-lg. Do not drop supporting copy back to 11px gray on glass.",
+        "body": "Card titles are text-xl; subtitles 15\u201316px; empty-state copy 16\u201318px; chart ticks 14px #cbd5e1 (12px on compact Overview charts). Inner padding on glass panes is p-6 / sm:p-7; Overview compact densifies to p-4 / KPI !p-3 / titles text-lg. Do not drop supporting copy back to 11px gray on glass.",
         "section": "typography"
       },
       {
@@ -761,23 +769,23 @@
       },
       {
         "name": "The Glass Desk Rule",
-        "body": "Overview, auth, totals, and Modal glass are GlassPanel / .liquid-glass-host over [data-td-glass-stage]. Desktop uses backdrop-lens refraction (mode: 'backdrop', backdrop-filter: url(#…), chroma ≤ 0.06, specular ≈ 0.4, even orbs). Mobile / narrow touch uses polished frost (.liquid-glass-host--frost, blur 36px saturate 1.85) — no feDisplacementMap, so small cards don’t grow left-edge ripples. Do not flatten panes to opaque slabs. Do not restore Pattern C stage-copy layers. Never put filter: url(...) on PageTransition or the modal overlay. Glass chrome buttons use Button variant=\"glass\" (frost on compact, backdrop-lens on desktop). Honor prefers-reduced-transparency by skipping refraction. The leftover .glass-panel CSS class is not a live surface; live frost is --frost on compact only. Sidebar / auth mark is BrandLogo.",
+        "body": "Overview, auth, totals, rail, header, and glass chrome are CSS frosted glass (.glass-card / .glass-rail / .glass-header / .cc-card / .command-hero) over [data-td-glass-stage] with #08080a + ambient purple/lime mesh. Do not restore SVG mode:backdrop on Overview. Modal glass may use @ybouane/liquidglass. Primary CTAs are solid #A3E635 (Overview hero CTA is #A3FF12).",
         "section": "elevation"
       },
       {
         "name": "The Overlay-On-Body Rule",
-        "body": "Modal and Drawer always createPortal to document.body at z-[200]. HeaderNotifications dropdown also portals to document.body at z-60 so sticky header blur cannot clip it. Page shells must not use CSS filter or a transform containing block. Overlay fill is bg-black/75 without backdrop-blur (blur on the overlay was cutting the viewport in half). Framer filter: blur on the dialog panel during open/exit is the preview motion on opaque modals only — keep it off glass modals, the overlay, and PageTransition.",
+        "body": "Modal and Drawer always createPortal to document.body at z-[200]. HeaderNotifications dropdown also portals to document.body at z-60 so sticky header blur cannot clip it. Page shells must not use CSS filter or a transform containing block. Overlay fill is bg-black/75 without backdrop-blur (blur on the overlay was cutting the viewport in half). Framer filter: blur on the dialog panel during open/exit is the preview motion on opaque modals only \u2014 keep it off glass modals, the overlay, and PageTransition.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep canvas / canvas-raised / surface as the charcoal ground family and #C6F432 as the primary conversion color.",
+      "Do keep canvas / canvas-raised / surface as the charcoal ground family and #A3E635 as the primary conversion color.",
       "Do set titles in extra-bold Plus Jakarta Sans; money and indexes in JetBrains Mono (.tabular).",
-      "Do build the Overview from GlassPanel + .data-table; build Settings/forms from .card-surface.",
-      "Do keep liquid glass on leaf panes/buttons only (GlassPanel, Button variant=glass, Modal glass) via src/lib/liquid-glass.js. Desktop mode:backdrop; compact --frost. Never put filter:url on PageTransition or the modal overlay.",
-      "Do skip refraction on compact viewports and when prefers-reduced-motion or prefers-reduced-transparency match — frost or tint + rim only.",
-      "Do map pipeline and earning states through stageTone — emerald / cyan / violet / rose / amber.",
-      "Do keep BrandLogo (/brand/td-mark-*.png) + glow as the lockup; keep the stretchy lime nav pill.",
+      "Do build Overview from .command-hero + .cc-card; build Settings/forms from .card-surface.",
+      "Do keep liquid glass on leaf panes/buttons only (GlassPanel, Button variant=glass, Modal glass) via CSS .glass-card. Modal glass may use @ybouane/liquidglass. Never put filter:url on PageTransition or the modal overlay.",
+      "Do skip refraction on compact viewports and when prefers-reduced-motion or prefers-reduced-transparency match \u2014 frost or tint + rim only.",
+      "Do map pipeline and earning states through stageTone \u2014 emerald / cyan / violet / rose / amber.",
+      "Do keep BrandLogo SVG (tdMarkPaths.ts, #A3FF12) + glow as the lockup; keep the stretchy lime nav pill.",
       "Do honor prefers-reduced-motion (global 0.01ms, no SFX) and keep chrome transitions at 200ms unless a named motion token applies.",
       "Do keep auth as a centered glass card with orbs; do not put the rail on /login or /register.",
       "Do keep SFX muted by default; never auto-unmute.",
@@ -788,9 +796,9 @@
       "Do tag candidates with lime Forex / cyan Chinese market chips and cyan Male / magenta Female gender chips; leave unset as a dim dash, not a muted badge.",
       "Do keep Admin on .card-surface KPI tiles plus a !p-0 accounts table; role badges are owner magenta / admin lime / else violet.",
       "Do keep cloud vs local as a Settings fact (Storage row + Cloud sync card + secondary upload). Same lime-glass chrome in both modes.",
-      "Do put DeskTotalsStrip at the top of Candidates, Offers, and Interviews — unfiltered shared counts, lime on glass, AnimatedNumber.",
+      "Do put DeskTotalsStrip at the top of Candidates, Offers, and Interviews \u2014 unfiltered shared counts, lime on glass, AnimatedNumber.",
       "Do keep Interview Calendar as nav 05 (/calendar) with pill month/week/day, lime today disc, and lime event chips.",
-      "Do keep the header clock as peach date + mono time on sm+; do not hide it behind a badge.",
+      "Do keep Overview header as Last 24 Hours + Refresh; do not hide it behind a badge.",
       "Do keep table/card row actions icon-only (h-8 w-8) with aria-label + title; Schedule interview goes to /calendar?candidate=.",
       "Do list linked candidates inside the offer glass preview and deep-link with /candidates?id= (hold the param until the drawer closes).",
       "Do keep the header bell as a 40px lime-badge pill with a 16px glass dropdown of add-activity only, portaled to document.body at z-60.",
@@ -800,22 +808,22 @@
     ],
     "donts": [
       "Don't restore the violet-conversion Neon Signal Desk (#080A10 canvas, #7C3AED primary CTA, magenta inset nav bar, gradient TD mark).",
-      "Don't introduce Inter, Roboto, a serif display, or a light/cream canvas. The build is Plus Jakarta Sans on #111111.",
+      "Don't introduce Inter, Roboto, a serif display, or a light/cream canvas. The build is Plus Jakarta Sans on #08080a.",
       "Don't sharpen chrome to 2px rectangles or fill working cards with solid lime, violet, cyan, or magenta.",
-      "Don't replace BrandLogo with a CSS lime “TD” square or a gradient mark.",
+      "Don't replace BrandLogo with a CSS lime \u201cTD\u201d square or a gradient mark.",
       "Don't treat emerald / amber / rose as brand fills. Don't treat peach as a primary button fill. Don't treat Female's magenta chip as a conversion color.",
-      "Don't add a second product look for Admin or for cloud sync — both use the same cards, tables, and badges. Owner/admin/moderator role chips stay magenta/lime/violet heritage, not a new brand. Cloud is not a dashboard banner.",
+      "Don't add a second product look for Admin or for cloud sync \u2014 both use the same cards, tables, and badges. Owner/admin/moderator role chips stay magenta/lime/violet heritage, not a new brand. Cloud is not a dashboard banner.",
       "Don't put project refs, anon keys, or service-role values into design files.",
-      "Don't seed demo income or restore a demo-preview bypass on the login screen.",
-      "Don't put CSS filter, SVG filter:url, or backdrop-blur on PageTransition or the modal overlay — that was the half-viewport black cut. Dialog-panel Framer blur during open is allowed on opaque modals only; glass modals skip it.",
-      "Don't revive the leftover .glass-panel CSS class as a working pane — live glass is GlassPanel / .liquid-glass-host (frost via --frost on compact only).",
-      "Don't restore hard repeating-stripe mesh, a left-edge hotspot, Pattern C stage-copy layers, Pattern C refraction on compact viewports, or raise desktop chroma above 0.06 / specular much above 0.4 — that was the oily glare, opaque charcoal panes, and mobile rim ripples.",
+      "Don't seed demo income on pipeline pages or restore a demo-preview bypass on login. Overview empty mock fill is chrome only.",
+      "Don't put CSS filter, SVG filter:url, or backdrop-blur on PageTransition or the modal overlay \u2014 that was the half-viewport black cut. Dialog-panel Framer blur during open is allowed on opaque modals only; glass modals skip it.",
+      "Don't revive the leftover .glass-panel CSS class as a working pane \u2014 live frost is CSS .glass-card; WebGL only on Modal glass.",
+      "Don't restore hard repeating-stripe mesh, a left-edge hotspot, Pattern C stage-copy layers, Pattern C refraction on compact viewports, or raise desktop chroma above 0.06 / specular much above 0.4 \u2014 that was the oily glare, opaque charcoal panes, and mobile rim ripples.",
       "Don't use Button variant=glass as a conversion CTA. Conversion stays lime fill.",
-      "Don't let GSAP pill tweens stack on rapid hover. Don't use a native title tooltip for collapsed nav labels.",
+      "Don't let GSAP pill tweens stack on rapid hover. Don't restore a collapsible rail.",
       "Don't commit secrets, password hashes, or live account JSON into either design file.",
       "Don't restyle DeskTotalsStrip as Overview KPI tiles or add earnings into that strip.",
       "Don't drop Interview Calendar from the rail or merge it into the Interviews list.",
-      "Don't promote the offer-preview Open, interview-toast, or Telegram candidate cyan links into a second in-page link color — in-page links stay lime.",
+      "Don't promote the offer-preview Open, interview-toast, or Telegram candidate cyan links into a second in-page link color \u2014 in-page links stay lime.",
       "Don't put Telegram api_id / api_hash / session strings, project refs, or anon keys into design files.",
       "Don't restyle /telegram as Telegram-blue messenger chrome, drop the Chats/Groups split, or replace the user client with a bot token.",
       "Don't treat interview Confirmed as a cyan free-text badge or paint Declined in magenta.",

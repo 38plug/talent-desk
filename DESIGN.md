@@ -11,6 +11,7 @@ colors:
   border-strong: "rgb(255 255 255 / 0.14)"
   lime: "#A3E635"
   lime-glow: "#BEF264"
+  lime-bright: "#A3FF12"
   peach: "#F4B183"
   violet: "#7C3AED"
   violet-glow: "#A78BFA"
@@ -72,7 +73,8 @@ rounded:
   control: "12px"
   nav: "14px"
   mark: "18px"
-  card: "20px"
+  command: "16px"
+  card: "28px"
   pill: "9999px"
 spacing:
   xs: "8px"
@@ -82,80 +84,79 @@ spacing:
   xl: "24px"
   section: "32px"
   gutter: "32px"
-  rail: "17rem"
-  rail-collapsed: "4.75rem"
+  rail: "16.5rem"
 components:
   button-primary:
     backgroundColor: "{colors.lime}"
     textColor: "{colors.canvas}"
     typography: "{typography.title}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-primary-hover:
     backgroundColor: "{colors.lime-glow}"
     textColor: "{colors.canvas}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
   button-secondary:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "rgb(12 12 16 / 0.55)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.ink-muted}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-lime:
     backgroundColor: "{colors.lime}"
     textColor: "{colors.canvas}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-cyan:
     backgroundColor: "{colors.cyan}"
     textColor: "{colors.canvas}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-magenta:
     backgroundColor: "{colors.magenta}"
     textColor: "#FFFFFF"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   button-danger:
     backgroundColor: "rgb(244 63 94 / 0.15)"
     textColor: "{colors.rose}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   input-field:
-    backgroundColor: "rgb(22 22 22 / 0.90)"
+    backgroundColor: "rgb(12 12 16 / 0.90)"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
     padding: "0 12px"
     height: "40px"
   panel-card:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "rgb(255 255 255 / 0.045)"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
     padding: "24px"
   glass-panel:
-    backgroundColor: "transparent"
+    backgroundColor: "rgb(255 255 255 / 0.045)"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
     padding: "24px"
   button-glass:
-    backgroundColor: "transparent"
+    backgroundColor: "rgb(255 255 255 / 0.045)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "40px"
   chip-pill:
-    backgroundColor: "rgb(198 244 50 / 0.15)"
+    backgroundColor: "rgb(163 230 53 / 0.15)"
     textColor: "{colors.lime}"
     rounded: "{rounded.pill}"
     padding: "2px 10px"
@@ -165,7 +166,7 @@ components:
     rounded: "{rounded.nav}"
     padding: "10px 12px"
   nav-link-active:
-    backgroundColor: "{colors.lime}"
+    backgroundColor: "{colors.lime-bright}"
     textColor: "{colors.canvas}"
     rounded: "{rounded.nav}"
     padding: "10px 12px"
@@ -173,46 +174,47 @@ components:
 
 # Design System: Talent Desk
 
-> Visual SoT for the Vite + React 19 SPA on Vercel. Companion: [`.impeccable/design.json`](./.impeccable/design.json). Product/architecture: [`HANDOFF.md`](./HANDOFF.md), [`PRODUCT.md`](./PRODUCT.md). Settings UI still shows a leftover violet/cyan/magenta swatch card — this file wins.
+> Visual SoT for the Vite + React 19 SPA on Vercel. Companion: [`.impeccable/design.json`](./.impeccable/design.json). Product/architecture: [`HANDOFF.md`](./HANDOFF.md), [`PRODUCT.md`](./PRODUCT.md). Settings UI still shows a leftover violet/cyan/magenta swatch card — this file wins. Extracted from `main` `6cfaaaf3` (merge PR #41).
 
 ## Overview
 
 **Creative North Star: "The Lime Glass Desk"**
 
-Talent Desk is a deep glass operating floor: `#08080a` canvas, lime `#A3E635` conversion, peach kickers, and Plus Jakarta Sans as the only working face. It is an operate-mode Vite SPA on Vercel — not a marketing site and not a Next.js app. Persistence is hosted Supabase when `VITE_SUPABASE_*` is set, otherwise device-local `localStorage`; the visual world does not change between those modes. Auth is a centered frosted glass card on a mesh of purple / lime ambient glows, with a film-grain overlay, a sound toggle, and a 12px muted helper line that says whether cloud sync is on. Once inside, a collapsible `.glass-rail` plus a sticky `.glass-header` (peach date kicker + mono live time on `sm+`, lime notification bell, sound toggle) hold the desk; the working canvas is CSS frosted-glass KPI heroes (`<GlassPanel>` → `.glass-card`), a glowing **DeskTotalsStrip** on Candidates / Offers / Interviews, an Interview Calendar at `/calendar`, a personal Telegram chat at `/telegram`, glowing Recharts, and data tables — never a photo-led landing. Interview start alerts portal a lime toast to `document.body` (`z-[220]`) while the desk is open.
+Talent Desk is a deep glass command floor: `#08080a` canvas, token lime `#A3E635` on edges/charts, bright lime `#A3FF12` on the nav pill / BrandLogo / Overview CTA, peach kickers, and Plus Jakarta Sans as the only working face. It is an operate-mode Vite SPA on Vercel — not a marketing site and not a Next.js app. Persistence is hosted Supabase when `VITE_SUPABASE_*` is set, otherwise device-local `localStorage`; the visual world does not change between those modes. Auth is a centered frosted glass card (`<GlassPanel>` → `.glass-card`) on a mesh of purple / lime ambient glows, with a film-grain overlay, a sound toggle, and a 12px muted helper line that says whether cloud sync is on. Once inside, a **fixed** `16.5rem` `.glass-rail` plus a sticky `.glass-header` hold the desk. Overview chrome matches Pedro’s command-center mock: **Alex Morgan / Recruiting Director**, **System Status** pulse, **Last 24 Hours** + Refresh, and a forced bell badge. Other pages keep the peach `APP_NAME` kicker. Working surfaces are CSS frost (not WebGL) except optional `Modal glass` (offer preview). Candidates / Offers / Interviews still open with **DeskTotalsStrip**. Interview Calendar lives at `/calendar` (rail label **Client Briefs**). Personal Telegram lives at `/telegram` (rail label **Talent Pool**). Interview start alerts portal a lime toast to `document.body` (`z-[220]`) while the desk is open.
 
-The room is signed by `BrandLogo` crisp SVG neon lockup (inline TD paths + “Talent Desk” wordmark; mark SVG/PNG for favicon; rail `sm` / auth `lg`, lime drop-shadow + sheen). Lime `#A3E635` is the conversion color (primary CTA, active nav pill, selection wash, scrollbar, glass edge glow). Peach is the floating-label / estimated-series voice. Violet, cyan, and magenta remain as heritage signals on charts and KPI sparks — they do not replace lime on conversion. Emerald / amber / rose are pipeline status only.
+The room is signed by `BrandLogo` crisp SVG neon lockup (inline TD paths from `tdMarkPaths.ts` + “Talent Desk” wordmark at `currentColor` `#A3FF12`; mark SVG/PNG for favicon; rail `sm` / auth `lg`, lime drop-shadow + sheen). Token lime `#A3E635` is conversion fill, glass edge, selection wash, and scrollbar. Bright lime `#A3FF12` is the mock-match accent (pill, lockup, command-hero CTA). Peach is the floating-label voice. Violet, cyan, and magenta remain heritage signals on charts and chips — they do not replace lime on conversion. Emerald / amber / rose are pipeline status only.
 
-Density is operational and generous. Dashboard panes, the auth card, and DeskTotalsStrip use `<GlassPanel>` which renders CSS `.glass-card` only — dark frost `rgba(12,12,16,0.6–0.75)` + `blur(28–40px) saturate(180%)` + lime edge `rgba(163,230,53,0.3)` + floating shadow + top-edge inner highlight. WebGL micro-roots / painted atmosphere are retired on the Overview path so real page ambient shows through `backdrop-filter`. Tokens and snippets live in [`docs/glass-card-css.md`](./docs/glass-card-css.md). Inner padding is `p-5` / `sm:p-7` on working panes; KPI cards `p-4 sm:p-5`. Working forms still sit on `.card-surface` (= `.glass-card`). Motion is cinematic: GSAP stretchy slide-pill (hover + active), Framer spring page enter (opacity + y only — no CSS `filter` on the wrapper). Modals / drawers / header notifications portal to `document.body`. Offer cards open a wide glass preview. Chrome actions may use `Button variant="glass"` (CSS frost capsule). Primary buttons are solid lime, rounded-full, soft glow. SFX muted by default. Honor `prefers-reduced-motion`. Do not restore opaque charcoal slabs or the old flat card look.
+Density is operational. Overview is a **command-center stage** (`.command-hero` dotted-map plane + four `.cc-card` mid-row tiles + Live Hiring Snapshot + Recent Activity) — not the old 5-col KPI glass heroes. `<GlassPanel>` and `.card-surface` share `.glass-card`: translucent `rgb(255 255 255 / 0.045)` fill, `blur(40px) saturate(180%)`, lime edge `rgb(163 230 53 / 0.42)`, radius `1.75rem`, floating shadow. Command tiles use a tighter `1rem` radius and `blur(28px)`. Snippets live in [`docs/glass-card-css.md`](./docs/glass-card-css.md). WebGL `@ybouane/liquidglass` remains vendored; `GlassPanel` / `Button variant="glass"` / rail / header / auth are CSS-only so `.bg-mesh` shows through real `backdrop-filter`. Atmosphere siblings (`.td-liquid-atmosphere`, `.td-glass-tint`, `.td-glass-rim`) are `display: none`. Motion: GSAP stretchy `#A3FF12` nav pill (hover + active), Framer spring page enter (opacity + y only — no CSS `filter` on the wrapper). Modals / drawers / header notifications portal to `document.body`. Primary buttons are solid lime, **rounded-full**, soft glow. SFX muted by default. Honor `prefers-reduced-motion`. Do not restore opaque charcoal slabs, SVG backdrop-lens on Overview, or a collapsible 17rem rail.
 
 **Key Characteristics:**
-- Deep canvas (`#08080a`) with soft purple + lime ambient glows (`.bg-mesh`) behind floating glass
-- Lime (`#A3E635`) as conversion + glass edge glow; peach (`#F4B183`) as kicker and estimated series; heritage violet / cyan / magenta as chart sparks only
-- Soft 16–24px radii on glass cards; pills for badges, search, primary CTAs, and toggle chips
-- Plus Jakarta Sans for all UI; JetBrains Mono only for money, counts, and the header clock (`.tabular`)
-- `BrandLogo` crisp SVG neon lockup (`tdMarkPaths.ts`) + mark variant, with lime drop-shadow + sheen (not a CSS TD square, not a soft PNG upscale)
-- GSAP stretchy lime nav pill on hover + active + collapsible 17rem → 4.75rem rail with glass tooltips
-- CSS frosted panes (`.glass-card` / `.hero-glass` / `.glass-rail` / `.glass-header` / `.glass-inset`): dark frost + lime edge + floating shadow — docs in [`docs/glass-card-css.md`](./docs/glass-card-css.md); neon Recharts (lime + peach)
-- `Button variant="glass"` for quiet chrome (export, calendar, scan, offer edit) — not conversion; primary is solid `#A3E635` + glow
+- Deep canvas (`#08080a`) with large purple + lime ambient blobs (`.bg-mesh`) behind translucent glass
+- Token lime (`#A3E635`) as conversion fill + glass edge; bright lime (`#A3FF12`) as nav pill / BrandLogo / command-hero CTA; peach (`#F4B183`) as kicker; heritage violet / cyan / magenta as chart sparks only
+- Glass cards `1.75rem` (28px); command-hero / `.cc-card` `1rem` (16px); pills for buttons, badges, and toggle chips
+- Plus Jakarta Sans for all UI; JetBrains Mono only for money and counts (`.tabular`)
+- `BrandLogo` crisp SVG neon lockup (`tdMarkPaths.ts`) + mark variant, lime drop-shadow + sheen (not a CSS TD square, not a soft PNG upscale)
+- GSAP stretchy `#A3FF12` nav pill on hover + active; **fixed** `16.5rem` `.glass-rail` (not collapsible)
+- CSS frosted panes (`.glass-card` / `.hero-glass` / `.glass-rail` / `.glass-header` / `.glass-inset` / `.cc-card` / `.command-hero`) — docs in [`docs/glass-card-css.md`](./docs/glass-card-css.md)
+- `Button variant="glass"` is a CSS frost capsule; primary is solid lime + glow, rounded-full
 - Auth frosted glass card on ambient mesh — no rail until session; no demo-preview bypass
-- Offer cards click into a wide glass preview modal with a linked-candidates list; Edit/Delete stay independent
+- Overview command-center IA (hero KPIs, pipeline donut, top talent, health, activity, hiring snapshot). Empty pipeline **fills Pedro mock numbers** on Overview only; other pages stay honest zeros
+- Rail labels match the mock: Recruitment Pipelines (`/offers`), Client Briefs (`/calendar`), Talent Pool (`/telegram`), Analytics (`/earnings`), Reports (`/admin`) — routes unchanged
+- Overview header: Last 24 Hours + Refresh; other pages: peach `APP_NAME` kicker. HeaderClock exists unused
+- Header notification bell: 40px pill, lime unread badge (`forceBadge={3}` on Overview), body-portaled 16px glass dropdown
 - Candidates / Offers / Interviews open with a lime **DeskTotalsStrip** (unfiltered shared counts, `AnimatedNumber`)
-- Interview Calendar (`/calendar`, nav `05`) is month / week / day on `.card-surface`; today is a lime disc
-- Sticky header clock: peach `.floating-label` date + JetBrains Mono live time (`sm+` only)
-- Header notification bell: 40px pill, lime unread badge, body-portaled 16px glass dropdown of Added candidate/offer activity
-- Interview start toast: body-portaled lime glass bar (`z-[220]`), auto-dismiss 14s; Settings **Interview alerts** card + Interviews lime permission banner
-- Past interviews: lime **Confirmed** / rose **Declined** (`size="sm"`); Confirmed is emerald `stageTone`, Declined by company is rose
-- Personal Telegram (`/telegram`, nav `07`): amber unofficial-client notice, `.card-surface` login steps, then three-pane chat with lime **Chats / Groups** tab strip (dialogs / thread / candidate match)
-- Settings Account card shows a Storage row; cloud mode adds a `.card-surface` Cloud sync card with a secondary upload button — same desk chrome, not a second look
+- Interview Calendar (`/calendar`, nav `05` **Client Briefs**) is month / week / day; today is a lime disc
+- Interview start toast: body-portaled lime glass bar (`z-[220]`), auto-dismiss 14s
+- Personal Telegram (`/telegram`, nav `06` **Talent Pool**): amber unofficial-client notice, then three-pane chat with lime **Chats / Groups** tab strip
+- Settings Account card shows a Storage row; cloud mode adds a Cloud sync card — same desk chrome, not a second look
 
 ## Colors
 
 A lime-primary charcoal palette. Neutrals are warm-black, not cool navy.
 
 ### Primary
-- **Signal Lime** (`#C6F432`): Conversion. Primary CTA, “Join Talent Desk”, active nav pill, selection (`rgb(198 244 50 / 0.35)` on `#111`), scrollbar rest, in-page links, confirm buttons. Keep large fills rare — the lime hero CTA and the stretchy pill are the exceptions.
-- **Lime Glow** (`#D9FF6A`): Primary hover, gauge end-stop.
-- **Lime Bloom** (`0 0 28px rgb(198 244 50 / 0.35)`): Primary button rest, BrandLogo, active pill, dashboard lime CTA.
+- **Signal Lime** (`#A3E635`): Conversion fill. Primary CTA, “Join Talent Desk”, selection (`rgb(163 230 53 / 0.35)` on `#08080a`), scrollbar rest, in-page links, confirm buttons, glass edge. Keep large fills rare — the lime hero CTA and the stretchy pill are the exceptions.
+- **Bright Lime** (`#A3FF12`): Mock-match accent. Nav pill fill, `BrandLogo` `currentColor`, Overview “Command Center” kicker and “View Active Pipelines” CTA. Do not replace `#A3E635` on charts or glass borders.
+- **Lime Glow** (`#BEF264`): Primary hover.
+- **Lime Bloom** (`0 0 28px rgb(163 230 53 / 0.4), 0 0 10px rgb(163 230 53 / 0.22)`): Primary button rest, BrandLogo, confirm lime. Pill bloom uses `#A3FF12`.
 
 ### Secondary
 - **Peach** (`#F4B183`): `.floating-label` kickers (“Desk”, `APP_NAME`, auth tagline), estimated chart series (dashed), bar-chart end-stop, auth orb, gauge start-stop. Peach is voice, not conversion.
@@ -229,11 +231,11 @@ A lime-primary charcoal palette. Neutrals are warm-black, not cool navy.
 - **Rose** (`#F43F5E`): Overdue / Rejected / Closed / **Declined by company** / form errors. Status and danger buttons only.
 
 ### Neutral
-- **Canvas** (`#111111`): Page ground, `body` fill, lime-on-canvas text.
-- **Canvas Raised** (`#161616`): Rail, field wells (`bg-canvas-raised/90`).
-- **Surface** (`#1A1A1A`): Modal, some rest cards, chart tooltip fill.
-- **Surface Raised** (`#1F1F1F`): Secondary buttons.
-- **Surface Hover** (`#262626`): Secondary hover.
+- **Canvas** (`#08080a`): Page ground, `body` fill, lime-on-canvas text.
+- **Canvas Raised** (`#0c0c10`): Field wells, operator-chip ring.
+- **Surface** (`#101014`): Modal / tooltip fill when not on frost.
+- **Surface Raised** (`#14141a`): Secondary rest.
+- **Surface Hover** (`#1a1a22`): Secondary hover.
 - **Ink** (`#F8FAFC`): Primary text.
 - **Ink Muted** (`#94A3B8`): Supporting copy, inactive nav, chart ticks.
 - **Ink Dim** (`#64748B`): Placeholders, table headers, taglines.
@@ -241,13 +243,13 @@ A lime-primary charcoal palette. Neutrals are warm-black, not cool navy.
 - **Border Strong** (`rgb(255 255 255 / 0.14)`): Field rest stroke.
 
 ### Named Rules
-**The Lime Conversion Rule.** `#C6F432` is the irreversible action: Enter Talent Desk, Join Talent Desk, Confirm, Open candidates, the stretchy nav pill. Peach, violet, cyan, and magenta may light charts and kickers — they do not replace the primary CTA on a working pane.
+**The Lime Conversion Rule.** `#A3E635` is the irreversible action fill: Enter Talent Desk, Join Talent Desk, Confirm. `#A3FF12` is the mock-match accent on the stretchy nav pill, BrandLogo, and Overview hero CTA. Peach, violet, cyan, and magenta may light charts and kickers — they do not replace the primary CTA on a working pane.
 
 **The Status-Not-Brand Rule.** Emerald, amber, and rose map pipeline / earning / offer states through `stageTone`. Do not promote them into a four-color brand.
 
 **The Market-Chip Rule.** Candidate market uses the same values as offer categories (`forex` | `chinese`). Forex is lime (`marketTone`); Chinese is cyan. Unset is a dim em-dash, never a muted fake badge.
 
-**The Mesh-Is-Atmosphere Rule.** `.bg-mesh` is an even atmospheric wash of lime / violet / peach orbs (centered lime, no left-edge hotspot, no hard repeating stripes — those turned into oily glare / mobile rim streaks). It is ground lighting that shows **through** the desktop backdrop lens, not a fill token for cards and not a copied stage layer. Dashboard panes stay on `<GlassPanel>`; forms stay on `.card-surface`.
+**The Mesh-Is-Atmosphere Rule.** `.bg-mesh` is `#08080a` plus large purple / lime blobs (top-left violet, top-right lime, bottom corners). It is ground lighting that shows **through** translucent `.glass-card` / `.cc-card`, not a fill token for cards and not a painted WebGL atmosphere. Overview / auth / rail / KPIs stay CSS frost; forms stay on `.card-surface` (= `.glass-card`).
 
 ## Typography
 
@@ -275,13 +277,13 @@ A lime-primary charcoal palette. Neutrals are warm-black, not cool navy.
 
 ## Layout
 
-The authenticated product is a collapsible rail-plus-canvas command floor.
+The authenticated product is a **fixed** rail-plus-canvas command floor (not collapsible).
 
-- **Rail:** Fixed `17rem` expanded / `4.75rem` collapsed (`talent-desk.sidebar-collapsed`). `bg-canvas-raised/95` + `backdrop-blur-xl`, 1px right seam. Width transition `400ms` `cubic-bezier(0.16, 1, 0.3, 1)`. Brand lockup, peach “Desk” kicker, indexed nav with a GSAP lime slide-pill that tracks **hover or active** (`focusKey = hoveredKey ?? activeKey`). Icons scale `1.08` focused / `1.06` active. Collapsed rail shows a fixed glass tooltip 10px right of the row. Operator chip (lime/10 wash), ghost Sign out, collapse control. Below `lg` it slides off-canvas (`-translate-x-full`) behind a `bg-black/55` scrim.
-- **Header:** Sticky `.header-pad` (`bg-canvas/80` + blur, safe-area insets, `viewport-fit=cover`). Page title left; **HeaderClock** (peach date + mono time, `hidden sm:flex`), search (md+), **HeaderNotifications** (40px pill + lime badge; dropdown portals to `document.body` at `z-[60]`), sound toggle, lime-ring initials avatar right. Mobile hamburger is a 12px-radius bordered square. Do not crowd the clock next to the search well.
-- **Main:** `.page-pad` (1.25rem top, `max(1.5rem, env(safe-area-inset-*))` sides, home-indicator bottom). Vertical stack `space-y-4` / `sm:space-y-5`. Page content swaps through `PageTransition` (`springSoft` opacity + `y: 14` in; exit opacity + `y: -8` in 0.2s). **No CSS `filter` or scale on this wrapper**, so `position: fixed` overlays are not clipped.
-- **Auth:** Centered `BrandLogo size="lg" variant="lockup"` (pulse; wordmark is in the lockup), then `max-w-md` `<GlassPanel className="card-glow">` (optics: `DESK_GLASS` refraction 24 / bezel 0.34 / chroma 0.06 / specular 0.4 / blur 2.8) on `.bg-mesh` with `data-td-glass-stage` and three `.auth-orb` blobs (lime, peach, violet; `blur(48px)`). Film-grain overlay. Sound toggle top-right. No rail.
-- **Dashboard:** 5-col hero (`3 + 2`) at `lg`; 4 glass KPI cards in a **2-col** grid that becomes 4-col at `xl` (`!p-3` / `sm:!p-4`); then area + attention, donut + bar + estimated list (`p-4 sm:p-7`, titles `text-lg sm:text-xl`), recent table (`!p-0`). Compact charts are `h-48` / donut `h-40` (desktop `h-64` / `h-56`). Empty desk shows a lime/10 banner and zeros — never seeded demo income.
+- **Rail:** Sticky `16.5rem` (`.glass-rail`: `rgb(8 8 12 / 0.55)` + `blur(40px) saturate(180%)` + lime right seam). No collapse control; `talent-desk.sidebar-collapsed` is leftover. Brand lockup (`BrandLogo` `sm` lockup, no duplicate wordmark, no peach “Desk” kicker). Indexed nav with a GSAP `#A3FF12` slide-pill that tracks **hover or active** (`focusKey = hoveredKey ?? activeKey`). Icons scale `1.08` focused / `1.06` active. Candidates row may show a count pill (live length, else mock `248` on Overview). Footer: operator chip (Overview chrome = **Alex Morgan / Recruiting Director**) + **System Status / All Systems Operational** with `.status-pulse` SVG. Sign-out is the chip chevron (desktop) or a text button (mobile). Below `lg` the rail slides off-canvas (`-translate-x-full`) behind a `bg-black/55` scrim. Collapsed-rail tooltip CSS remains unused.
+- **Header:** Sticky `.glass-header.header-pad`. Title left — Overview adds subtitle “Real-time forex recruiting command center”; other pages keep peach `.floating-label` `APP_NAME`. Overview-only chrome: **Last 24 Hours** range (cosmetic) + **Refresh**. **HeaderNotifications** (40px pill + lime badge; Overview `forceBadge={3}` when unread is 0; dropdown portals to `document.body` at `z-[60]`). Lime-ring initials avatar. No HeaderClock, no header search, no desk SoundToggle (sound stays on auth). Mobile hamburger is a `.cc-card` square.
+- **Main:** `.page-pad` (1.5rem top, safe-area sides, home-indicator bottom). Overview uses `.overview-stage` (`gap: 1.25rem` / `sm: 1.35rem`). Page content swaps through `PageTransition` (`springSoft` opacity + `y: 14` in; exit opacity + `y: -8` in 0.2s). **No CSS `filter` or scale on this wrapper**, so `position: fixed` overlays are not clipped. Shell is `overflow-x-clip` so the sticky rail stays put.
+- **Auth:** Centered `BrandLogo size="lg" variant="lockup"` (pulse; wordmark is in the SVG), then `max-w-md` `<GlassPanel className="relative overflow-hidden p-7">` on `.bg-mesh` with `data-td-glass-stage` and three `.auth-orb` blobs (lime, peach, violet; `blur(48px)`). Film-grain overlay. Sound toggle top-right. No rail.
+- **Dashboard:** Command-center, not KPI heroes. `.command-hero` (dotted map, “Command Center” kicker, “Talent fuels performance…” headline, “View Active Pipelines” `#A3FF12` CTA, 4 hero KPIs). Mid-row `xl:grid-cols-4`: Pipeline Overview donut, Top Talent This Week, Pipeline Health (hardcoded 87% + area), Recruitment Activity. Bottom `lg:grid-cols-5`: Live Hiring Snapshot (London / Singapore / Manila mock theaters) + Recent Activity. Empty pipeline (`candidates === 0 && liveOffers === 0`) **fills mock KPIs / talent / activity** so the mock reads occupied; other pages do not seed demo income.
 - **Working tables:** `.data-table` full width, 14px body, 11px uppercase thead, 13.6×16px cells, hover lime-5%. Candidates table is `min-w-[1040px]` with Languages, Market, Gender, Location, and **icon-only** actions (Schedule / Edit / Delete — `h-8 w-8`, aria-label + title). Overview recent-candidates table shows Name / Market / Gender / Stage / Source / Telegram.
 - **Interview Calendar:** `/calendar` (nav index `05`). Toolbar is a `.pill-toggle` (month / week / day) + secondary prev/Today/next + extrabold heading + lime **Schedule**. Month grid is `.card-surface !p-0`, Monday-start, today a lime disc with glow; event chips are 8px lime/10 wells. Week/day is a 08–20 hour grid (`min-w-[640px]`). Empty hour cells schedule at that slot.
 - **Dialogs:** Modal and Drawer **portal to `document.body`** at `z-[200]`. Overlay is `bg-black/75` (no backdrop-blur) fading 0.2s. Dialog shell is `max-h-[min(90vh,calc(100dvh-2rem))]` with a sticky title bar and a scrollable body; wide forms use `max-w-2xl`. Opaque modals open with `springSnappy` on the panel: scale `0.94` → `1`, `blur(8px)` → `0`, `y: 12` → `0`. `glass` variant is a LiquidGlass root whose dim sibling is refracted (`DESK_GLASS_MODAL`, lime/25 seam, **no** Framer `filter` on the panel — offer preview). Drawer is a right `max-w-md` panel at `100dvh` sliding `x: 28` with a 6px blur. Body scroll is locked while either is open. Escape and overlay click close.
@@ -290,55 +292,56 @@ Spacing rhythm is 8 / 12 / 16 / 20 / 24 / 32.
 
 ## Elevation & Depth
 
-Depth is CSS frosted glass plus lime bloom, not Material elevation and not WebGL refraction on Overview. Working panes are `.glass-card` / `.card-surface` via `<GlassPanel>`: `rgba(12,12,16,0.6–0.75)` fill, `blur(28–40px) saturate(180%)`, `1px solid rgba(163,230,53,0.3)`, floating soft shadow, and a top-edge inner highlight. Nested wells use `.glass-inset`. Page ambient purple/lime glows live on `.bg-mesh` behind the floating panels. Vendored `@ybouane/liquidglass` remains in-tree for optional Modal experiments; Overview / auth / rail / KPIs are CSS-only so ambient shows through real `backdrop-filter`.
+Depth is CSS frosted glass plus lime bloom, not Material elevation and not WebGL refraction on Overview. Working panes are `.glass-card` / `.card-surface` via `<GlassPanel>`: translucent `rgb(255 255 255 / 0.045)` fill so `.bg-mesh` shows through, `blur(40px) saturate(180%)`, `1px solid rgb(163 230 53 / 0.42)`, multi-layer lime outer glow, and a top-edge inner highlight. Do **not** paint opaque `rgba(12,12,16,0.6+)` slabs on Overview. Nested wells use `.glass-inset`. Command tiles (`.command-hero` / `.cc-card`) are denser: `1rem` radius, `blur(28px)`, lime inner edge. Vendored `@ybouane/liquidglass` remains in-tree for `Modal glass` only; Overview / auth / rail / header / KPIs / `Button variant="glass"` are CSS-only. `.td-liquid-atmosphere` / `.td-glass-tint` / `.td-glass-rim` are hidden.
 
 ### Shadow Vocabulary
-- **Lime glow** (`0 0 28px rgb(163 230 53 / 0.4), 0 0 10px rgb(163 230 53 / 0.22)`): Primary CTA, BrandLogo, active pill, confirm lime.
+- **Lime glow** (`0 0 28px rgb(163 230 53 / 0.4), 0 0 10px rgb(163 230 53 / 0.22)`): Primary CTA, BrandLogo, confirm lime.
+- **Bright-pill glow** (`0 0 24px rgb(163 255 18 / 0.55), 0 0 8px rgb(163 230 53 / 0.4)`): Active/hover nav pill.
 - **Violet glow** (`0 0 28px rgb(124 58 237 / 0.4)`): Heritage CTA variant only.
 - **Cyan glow** (`0 0 28px rgb(34 211 238 / 0.35)`): Cyan CTA variant.
 - **Magenta glow** (`0 0 28px rgb(236 72 153 / 0.35)`): Magenta CTA variant.
-- **Glass card** (`inset 0 1px 0 rgb(255 255 255 / 0.16), 0 24px 56px rgb(0 0 0 / 0.55), 0 0 32px rgb(163 230 53 / 0.14)`): `<GlassPanel>` / `.glass-card` / `.card-surface`.
-- **Hero glass** (same frost + violet wash + lime edge): Dashboard command-center `.hero-glass`.
-- **Glass button**: CSS `.glass-card` capsule; hover lime/45 border.
+- **Glass card** (`inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px rgb(163 230 53 / 0.12), 0 0 48px rgb(163 230 53 / 0.28), 0 0 96px rgb(163 230 53 / 0.1), 0 32px 64px rgb(0 0 0 / 0.55)`): `<GlassPanel>` / `.glass-card` / `.card-surface`.
+- **Command card** (`inset 0 1px 0 rgb(163 230 53 / 0.22), 0 16px 40px rgb(0 0 0 / 0.45)`): `.cc-card` / `.command-hero`.
+- **Glass button**: CSS `.glass-card` capsule, `!rounded-full`; hover lime/45 border.
 - **Focus (global)** (`outline: 2px solid #A3E635; outline-offset: 2px`).
-- **Focus (fields, leftover):** `ring-2 ring-violet/30` + `border-violet/70`. Search uses lime (`border-lime/50` + `ring-lime/20`).
+- **Focus (fields, leftover):** `ring-2 ring-violet/30` + `border-violet/70`. New fields should follow lime.
 - **Badge** (`0 0 12px rgb(0 0 0 / 0.15)`): Soft rest under pills.
 
 ### Named Rules
-**The Glow-Is-Signal Rule.** Bloom belongs on conversion, brand mark, the stretchy pill, glass edges, and charts. Rest forms use `.card-surface` (frost + lime edge). Dashboard KPIs use the same `.glass-card` float.
+**The Glow-Is-Signal Rule.** Bloom belongs on conversion, brand mark, the stretchy pill, glass edges, and charts. Rest forms use `.card-surface` (same frost + lime edge as Overview). Command tiles use `.cc-card`, not a second elevation language.
 
-**The Glass Desk Rule.** Overview, auth, totals, rail, header, and glass chrome are CSS frosted glass (`.glass-card` / `.glass-rail` / `.glass-header` / `.hero-glass`) over `[data-td-glass-stage]` with `#08080a` + ambient purple/lime mesh. Do not flatten panes to opaque slabs. Do not restore the old flat charcoal card look. Never put CSS `filter` on `PageTransition` or the modal overlay. Glass chrome buttons use `Button variant="glass"` (CSS frost). Primary CTAs are solid `#A3E635` with soft glow.
+**The Glass Desk Rule.** Overview, auth, totals, rail, header, and glass chrome are CSS frosted glass (`.glass-card` / `.glass-rail` / `.glass-header` / `.cc-card` / `.command-hero`) over `[data-td-glass-stage]` with `#08080a` + ambient purple/lime mesh. Do not flatten panes to opaque slabs. Do not restore SVG `mode:backdrop` on Overview. Never put CSS `filter` on `PageTransition` or the modal overlay. Glass chrome buttons use `Button variant="glass"` (CSS frost, rounded-full). Primary CTAs are solid `#A3E635` (Overview hero CTA is `#A3FF12`).
 
-**The Overlay-On-Body Rule.** Modal and Drawer always `createPortal` to `document.body` at `z-[200]`. Page shells must not use CSS `filter` or a transform containing block. Overlay fill is `bg-black/75` without `backdrop-blur` (blur on the overlay was cutting the viewport in half). Framer `filter: blur` on the **dialog panel** during open/exit is the preview motion — keep it off the overlay and off `PageTransition`.
+**The Overlay-On-Body Rule.** Modal and Drawer always `createPortal` to `document.body` at `z-[200]`. Page shells must not use CSS `filter` or a transform containing block. Overlay fill is `bg-black/75` without `backdrop-blur`. Framer `filter: blur` on the **dialog panel** during open/exit is the preview motion on opaque modals — keep it off glass modals, the overlay, and `PageTransition`.
 
 ## Shapes
 
-The silhouette is softly rounded charcoal chrome — 12px controls, 20px slabs, full pills for status, a 14px-round clip on the nav pill.
+The silhouette is softly rounded charcoal chrome — full pills for buttons, 12px fields, 28px glass slabs, 16px command tiles, a 14px-round clip on the nav pill.
 
-- **Brand mark:** `BrandLogo` lockup height `sm` 36px (rail) / `lg` 80px (auth). Inline SVG vectors with lime drop-shadow + hover sheen; favicon uses `/favicon.svg` + `/brand/td-mark-*.png` — not a CSS lime square and not a soft raster upscale.
-- **Nav rows / slide pill:** 14px (`round 14px` clip-path).
-- **Buttons / fields / header menu:** 10–12px (`rounded-[10px]` sm, `12px` md/lg).
-- **Search / sound toggle / avatar:** full pill.
-- **Cards / modal / empty / dashboard heroes / glass:** 20px (`--radius-card`).
-- **Operator chip:** 18px, lime/25 border, lime/10 fill.
+- **Brand mark:** `BrandLogo` lockup height `sm` 36px (rail) / `lg` 80px (auth). Inline SVG vectors (`currentColor` `#A3FF12`) with lime drop-shadow + hover sheen; favicon uses `/favicon.svg` + `/brand/td-mark-*.png` — not a CSS lime square and not a soft raster upscale.
+- **Nav rows / slide pill:** 14px (`round 14px` clip-path). Pill fill `#A3FF12`.
+- **Buttons:** full pill (`rounded-full`) at every size.
+- **Fields:** 12px (`--radius-control`).
+- **Command tiles / hero:** 16px (`.command-hero` / `.cc-card`).
+- **Cards / modal / empty / glass:** 28px (`--radius-card` / `1.75rem`).
+- **Operator chip / System Status:** `.cc-card` 16px.
 - **Badges / pill toggles:** `9999px`. Active pill-toggle is solid lime on `#111`.
-- **Table:** no radius on rows; the wrapping glass card carries the 20px.
+- **Table:** no radius on rows; the wrapping glass card carries the 28px.
 
 Borders are 1px white at 8% rest, 14% on fields. Active filters and badges pick up a 30% tint of their tone.
 
 ## Components
 
 ### Buttons
-- **Shape:** 12px (10px at `sm`), height 40px (`h-8` sm / `h-11` lg), semibold, 8px icon gap, 200ms transition. Hover plays `pop`; click plays `tap` (when SFX unmuted).
-- **Primary:** Lime fill, canvas (`#111`) text, 20px lime bloom. Hover `#D9FF6A`. “Enter Talent Desk”.
+- **Shape:** Full pill (`rounded-full`) at every size, height 40px (`h-8` sm / `h-11` lg), semibold, 8px icon gap, 200ms transition. Hover plays `hover`; click plays `tap` (when SFX unmuted).
+- **Primary:** Lime `#A3E635` fill, canvas (`#08080a`) text, lime bloom. Hover `#BEF264`. “Enter Talent Desk”. Overview hero CTA uses `#A3FF12` (not this variant).
 - **Lime (alias):** Same fill; used for “Join Talent Desk” and “Confirmed”.
-- **Secondary:** Surface-raised, 1px border, hover `border-strong` + surface-hover.
-- **Ghost:** Transparent, muted text; hover ink + `white/5`. Sign out in the rail.
-- **Glass:** Transparent `.liquid-glass-host` capsule, ink text, white/12 border, 8px black rest shadow; hover lime/35 border. Desktop: WebGL `DESK_GLASS_BUTTON` (`button: true`). Compact: `.liquid-glass-host--frost`. Used for quiet chrome — CSV export, calendar Today/prev/next, Scan offer, Edit offer in the preview. Not conversion (that stays lime fill).
+- **Secondary:** `rgb(12 12 16 / 0.55)` frost, lime/22 border, hover lime/40.
+- **Ghost:** Transparent, muted text; hover ink + `white/5`.
+- **Glass:** CSS `.glass-card !rounded-full`, ink text, lime/28 border; hover lime/45. **No WebGL.** Used for quiet chrome — CSV export, calendar Today/prev/next, Scan offer, Edit offer in the preview. Not conversion (that stays lime fill).
 - **Cyan / Magenta:** Heritage signal fills. Magenta is **not** the register CTA anymore.
 - **Danger:** Rose veil 15% + rose text + rose/30 border. Used for **Delete** on the candidates table, detail drawer, and the named confirm modal, and for **Declined** on past interviews (`size="sm"`). Compact table actions are `h-8 px-2`.
 - **Disabled:** 45% opacity, no pointer.
-- **Motion shell:** `MotionButtonShell` scales 1.015 / 0.985 on hover/tap.
 
 ### Chips / Badges
 - Full pill, 11px semibold, 1px tinted border, 15% fill of the tone. Tones: **lime**, violet, cyan, magenta, emerald, amber, rose, muted. Soft rest shadow `0 0 12px rgb(0 0 0 / 0.15)`.
@@ -349,12 +352,12 @@ Borders are 1px white at 8% rest, 14% on fields. Active filters and badges pick 
 - Pill toggle (`.pill-toggle`): surface well; active item is solid lime + glow.
 
 ### Cards / Containers
-- **`Card`:** `.card-surface p-6` (settings, forms). Header is title left, actions right (`mb-5`).
-- **Dashboard panes:** `<GlassPanel>` (`.liquid-glass-host`) + optional `.card-glow` + `p-4 sm:p-7` (KPI cards `!p-3 sm:!p-4`). Recent-candidates table pane `!p-0`. Default `DESK_GLASS` optics. Compact Overview titles are `text-lg sm:text-xl`.
-- **Dashboard heroes:** `.hero-gradient-violet` is now a charcoal→violet-wash→green-black slab (`#1a1a1a → #2a1848 → #1a2a22`), not a solid violet fill. `.hero-gradient-cyan` is a lime slab (`#c6f432 → #a8d92a → #8bc420`) used as the live-desk companion only if reapplied — current live-desk pane is glass, not that gradient.
+- **`Card`:** `.glass-card.card-surface p-6` (settings, forms). Header is title left, actions right (`mb-5`).
+- **Dashboard panes:** Overview uses `.command-hero` + `.cc-card` (not `<GlassPanel>` KPI heroes). Auth, DeskTotalsStrip, and working forms use `<GlassPanel>` → `.glass-card` only (`optics` ignored).
+- **`.hero-glass` / `.hero-gradient-*`:** CSS still exists; live Overview does **not** use them. Do not restore those dual paths.
 - **Empty:** 20px dashed border, `bg-surface/40`, 64px vertical padding. Eyebrow is still violet-glow (leftover); prefer peach `.floating-label` on new empties.
-- **`CardEmpty`:** Dashed `rounded-[16px]` well, `min-h-[11rem]` / `sm:min-h-[12.5rem]`, `text-base` / `sm:text-lg` medium muted, centered. Used on Needs attention / Pipeline mix / Awaiting confirmation when those lists are empty.
-- **Empty-desk banner:** 16px, lime/10 fill, lime/30 border, 24px lime bloom. Honest zeros, not demo metrics.
+- **`CardEmpty`:** `.glass-inset` well, `min-h-[11rem]` / `sm:min-h-[12.5rem]`, `text-base` / `sm:text-lg` medium muted, centered.
+- **Empty Overview:** mock command-center fill (248 candidates, Elena Voss talent, London/Singapore/Manila hiring, 87% health) when `candidates === 0 && liveOffers === 0`. Do not treat that fill as live income. Other pages stay honest zeros.
 
 ### Inputs / Fields
 - **Style:** 12px radius, `border-border-strong`, `bg-canvas-raised/90`, 14px ink, dim placeholder. Height 40px.
@@ -363,12 +366,12 @@ Borders are 1px white at 8% rest, 14% on fields. Active filters and badges pick 
 - **Error:** Rose/30 panel, 14px radius, rose title.
 
 ### Navigation
-Rail: collapsible 17rem / 4.75rem, neon `BrandLogo` lockup (`sm`) — wordmark lives in the PNG, no duplicate text title. “Desk” kicker in peach. Rows are 14px radius; inactive muted; hover ink. The GSAP `.nav-pill` follows the **focused** row (hovered, else active). Active+focused text is canvas (`#111`); hover-only is ink. Lead 0.32s `power3.out`, trail 0.52s `power3.inOut`; other edges 0.38s. Rapid hover kills in-flight tweens. Icons (`.nav-item-icon`) opacity 0.72 rest → 1 focused, scale `1.08` focused / `1.06` active. Collapsed rail: labels `sr-only`; a `.nav-tooltip` glass chip (`10px` radius, 12px type, 70ms show / 180ms hide) sits `left: row.right + 10px`. Indexes are 10px mono dim (hidden when collapsed). Operator chip is a lime-tinted well. Collapse plays `thud`; nav click plays `bass`; nav hover plays `pop` (skipped on the already-active row). Mobile: hamburger + scrim.
+Rail: **fixed** `16.5rem` `.glass-rail`, neon `BrandLogo` lockup (`sm`) — wordmark lives in the SVG, no duplicate text title, no peach “Desk” kicker. Rows are 14px radius; inactive muted; hover ink. The GSAP `.nav-pill` (`#A3FF12`) follows the **focused** row (hovered, else active). Active+focused text is canvas (`#08080a`); hover-only is ink. Lead 0.32s `power3.out`, trail 0.52s `power3.inOut`. Rapid hover kills in-flight tweens. Icons (`.nav-item-icon`) opacity 0.72 rest → 1 focused, scale `1.08` focused / `1.06` active. Collapsed-tooltip CSS is leftover — the rail does not collapse. Operator chip + System Status sit at the foot. Nav click plays `bass`; nav hover plays `pop` (skipped on the already-active row). Mobile: hamburger + scrim.
 
-Header kicker is peach uppercase `APP_NAME`; title is the current nav label. Nav indexes: Overview `01` … Earnings `06`, Telegram `07` (`MessageCircle`), Settings `08`, Admin `09`. Interview Calendar is `05` (`CalendarDays`). Avatar is a 40px lime/20 disc with lime ring. HeaderClock sits between the title cluster and search; the notification bell sits between search and the sound toggle.
+Header title is the current nav label. Overview adds the command-center subtitle + Last 24 Hours / Refresh. Other pages keep peach uppercase `APP_NAME`. Nav labels (routes unchanged): Overview `01`, Candidates `02` (optional count badge), Recruitment Pipelines `03` (`/offers`), Interviews `04`, Client Briefs `05` (`/calendar`), Talent Pool `06` (`/telegram`), Analytics `07` (`/earnings`), Settings `08`, Reports `09` (`/admin`). Avatar is a lime/20 disc with lime ring. Bell sits before the avatar. HeaderClock / header search / desk SoundToggle are not mounted.
 
-### Signature: liquid glass (Apple LiquidGlass / @ybouane/liquidglass)
-`src/components/ui/GlassPanel.tsx` + `src/hooks/useLiquidGlass.ts` + `src/lib/liquid-glass-runtime.ts` + vendored `vendor/ybouane-liquidglass` (skill: `.agents/skills/liquidglass`). Host is `.liquid-glass-host` inside a `.liquid-glass-root` micro-root: neon `.td-liquid-atmosphere` sibling + `[data-glass]` child. `LiquidGlass.init()` injects a WebGL canvas; `.liquid-glass-host--webgl` clears CSS wash so refraction shows. Frost (`.liquid-glass-host--frost`) covers init / pool / a11y. Light `.td-glass-tint` + `.td-glass-rim` keep labels readable. Skip WebGL when `liquid={false}`, `prefers-reduced-motion`, or `prefers-reduced-transparency`. Compact softens optics and keeps glass buttons on frost. **Never** put filters on `PageTransition` or the modal overlay — leaf panes and chrome only.
+### Signature: CSS frost (live) + Apple LiquidGlass (modal only)
+Live Overview / auth / rail / header / DeskTotalsStrip / `Button variant="glass"` are **CSS** `.glass-card` (translucent fill + `blur(40px)` + lime edge). `<GlassPanel>` ignores `optics` / `liquid` and always renders `.glass-card`. `@ybouane/liquidglass` stays vendored (`vendor/ybouane-liquidglass`, skill under `.agents/skills/liquidglass`) and is mounted only by `Modal glass` via `useYbouaneGlass` (offer preview). Skip that WebGL when `prefers-reduced-motion` or `prefers-reduced-transparency`. Atmosphere siblings are `display: none`. **Never** put filters on `PageTransition` or the modal overlay. Do not restore SVG `mode:backdrop` on Overview.
 
 ### Signature: body-portaled dialog
 `Modal` / `Drawer` in `src/components/ui/Modal.tsx`. Portal to `document.body`. Opaque overlay `fixed inset-0 z-[200]` with `overflow-y-auto`, `bg-black/75`, `p-4 sm:p-6`, opacity fade 0.2s (`AnimatePresence`). Dialog: `rounded-[20px]`, `bg-surface` (or `.liquid-glass-host` + lime/25 when `glass` — WebGL root with dim sibling + `DESK_GLASS_MODAL`; frost fallback), `max-h-[min(90vh,calc(100dvh-2rem))]`, sticky `px-5 py-4` title bar, scrollable `px-5 py-5` body. Opaque modals open/exit with `springSnappy` on the panel. **Glass** modals keep scale/y but drop Framer `filter` so it does not fight WebGL / frost. Wide candidate form and offer preview are `max-w-2xl`. Confirm-delete is `max-w-lg` and names the candidate. Drawer scrim `bg-black/60`; panel `x: 28` + `blur(6px)` (drawer is opaque surface, not liquid glass). Body scroll lock compensates for scrollbar width. Reduced motion is opacity-only at 0.01s. Do not reintroduce overlay `backdrop-blur` or nest these inside `PageTransition`.
@@ -389,10 +392,10 @@ Account card adds a **Storage** definition (`sm:col-span-2`): “Hosted Supabase
 `OffersPage` cards are `.card-surface !p-4` in a 2/3-col grid. Click / Enter / Space opens a wide `Modal glass` titled “Offer preview”: title `text-xl`, provision/salary tiles, package lime badges, description well, **Candidates** list (rows whose `offerId` matches — name, stage chip, market chip, Open → `/candidates?id=`), Edit offer / Delete. Empty copy: “No candidates linked to this offer.” Card Edit and Delete are icon-only (`h-8 w-8`) and `stopPropagation`. Hover: lime/25 border + 12% lime ring. Do not make the card itself a modal.
 
 ### Signature: DeskTotalsStrip
-`src/components/desk/DeskTotalsStrip.tsx`. Tops Candidates, Offers, and Interviews. One `<GlassPanel className="!p-4">` (optics refraction 24 / bezel 0.34 / chroma 0.06 / specular 0.4 / blur 2.8) with three cells (Total candidates / Total offers / Total interviews): 14px lime/15 icon well + `glow-lime`, 11px lime tracked label, `text-3xl` / `sm:text-4xl` lime `AnimatedNumber`, 12px dim “All desk rows · live shared total”. Counts are **unfiltered** shared-desk lengths (not the page’s search/filter). A slow lime orb pulses unless `prefers-reduced-motion`. Do not restyle this as Overview KPI cards or add a fourth money cell.
+`src/components/desk/DeskTotalsStrip.tsx`. Tops Candidates, Offers, and Interviews. One `<GlassPanel className="!p-4">` (CSS `.glass-card`; `optics` ignored) with three cells (Total candidates / Total offers / Total interviews): 14px lime/15 icon well + `glow-lime`, 11px lime tracked label, `text-3xl` / `sm:text-4xl` lime `AnimatedNumber`, 12px dim “All desk rows · live shared total”. Counts are **unfiltered** shared-desk lengths (not the page’s search/filter). A slow lime orb pulses unless `prefers-reduced-motion`. Do not restyle this as Overview KPI cards or add a fourth money cell.
 
-### Signature: header clock
-`src/components/layout/HeaderClock.tsx`. Right of the page title, before search. Peach `.floating-label` date (`weekday short` + `month short` + day via `Intl`) over JetBrains Mono `text-sm` time with seconds, ticking every 1s. Browser locale + local timezone. Hidden below `sm`. Do not use a second conversion color or a pill chrome around the clock.
+### Signature: header clock (unused)
+`src/components/layout/HeaderClock.tsx` still exists but **AppShell does not mount it**. Overview header uses Last 24 Hours + Refresh instead. Do not document the clock as live chrome until it is wired back.
 
 ### Signature: header notification bell
 `src/components/layout/HeaderNotifications.tsx`. 40px rounded-full pill (`border-border bg-surface/80`, `h-9 w-9` on phones), Bell icon, hover lime. Unread count is a lime disc (`h-4`, `9+` cap, lime bloom). Dropdown **portals to `document.body`** at `z-[60]` (`rounded-[16px]` `bg-canvas-raised/95` blur) so header `backdrop-blur` cannot clip it; width clamps to the viewport minus `.header-pad` / notch insets. Lime tracked “Notifications” kicker, 20-row list of Added candidate / Added offer activity (new rows `bg-lime/[0.06]`). Polls `activities` every 1s (cloud realtime also invalidates). Watermark is per-browser. `pop` SFX when unread rises. Do not fold interview reminders into this menu.
@@ -404,7 +407,7 @@ Account card adds a **Storage** definition (`sm:col-span-2`): “Hosted Supabase
 Past-interview cards on `/interviews` (tab **past**, outcome undecided) show lime `size="sm"` **Confirmed** (`variant="lime"`, Check icon) and rose **Declined** (`variant="danger"`, X icon) beside the outcome badge. Confirmed maps `stageTone` emerald; Declined by company maps rose. Preview line is dim 12px “Est. commission {money}”. Do not restyle Confirmed as a cyan free-text chip or use magenta for decline.
 
 ### Signature: personal Telegram chat
-`TelegramPage` (`/telegram`, nav `07`). Login: amber unofficial-client notice, then `.card-surface !p-5` steps (api_id/hash, phone, code, 2FA). Ready: lime tracked “Telegram” kicker + secondary Disconnect; `lg` grid `300px / 1fr / 240px` of `.card-surface !p-0` panes. Dialog pane header is a 2-col **Chats / Groups** tab strip (`rounded-[12px]` well, selected `bg-lime/20 text-lime`, counts + `999+` unread pills). Active dialog is lime/10; unread is a lime/20 pill (`formatUnread`); outbound bubbles `bg-lime/20 rounded-[14px]`; inbound `bg-canvas-raised` + border. Candidate rail uses a lime kicker. Do not introduce Telegram-blue chrome or a bot-token login.
+`TelegramPage` (`/telegram`, nav `06` **Talent Pool**). Login: amber unofficial-client notice, then `.card-surface !p-5` steps (api_id/hash, phone, code, 2FA). Ready: lime tracked “Telegram” kicker + secondary Disconnect; `lg` grid `300px / 1fr / 240px` of `.card-surface !p-0` panes. Dialog pane header is a 2-col **Chats / Groups** tab strip (`rounded-[12px]` well, selected `bg-lime/20 text-lime`, counts + `999+` unread pills). Active dialog is lime/10; unread is a lime/20 pill (`formatUnread`); outbound bubbles `bg-lime/20 rounded-[14px]`; inbound `bg-canvas-raised` + border. Candidate rail uses a lime kicker. Do not introduce Telegram-blue chrome or a bot-token login.
 
 ### Signature: icon-only row actions
 Candidates table and offer cards: Schedule / Edit / Delete (and offer Edit / Delete) are `h-8 w-8 px-0` buttons with Lucide icons, `aria-label`, and `title`. Do not restore wordy “Edit” / “Delete” labels in the table. Schedule interview routes to `/calendar?candidate=` (query cleared after the modal opens).
@@ -419,10 +422,10 @@ Candidates table and offer cards: Schedule / Edit / Delete (and offer Edit / Del
 `Sparkline`, `NeonAreaChart`, `NeonBarChart`, `NeonDonut` in `src/components/ui/charts.tsx`. Lime + peach area (estimated series dashed), lime→peach bar gradient, donut palette lime/peach/violet/emerald/amber/rose. Axis ticks `12px` medium `#cbd5e1` (`14px` was overflowing compact panes). Tooltips: `#1A1A1A`, 12px radius, 14px type. Gauge ring on the live-desk pane is peach→lime with a lime drop-shadow (`h-28` / `sm:h-36`). Sparklines sit on KPI cards (`h-7 w-16` / `sm:h-12 sm:w-28`); they do not replace `BrandLogo`. Compact Overview densifies chart hosts to `h-48` (area/bar) and donut `h-40`.
 
 ### Signature: BrandLogo
-`src/components/brand/BrandLogo.tsx` + `tdMarkPaths.ts`. Crisp SVG lockup (vector TD + Plus Jakarta “Talent Desk”, `variant="lockup"`) and monogram (`variant="mark"`). Paths redrawn from Pedro’s neon lockup — not soft PNG upscales. Rail `sm` lockup; auth `lg` lockup with `pulse`. Lime CSS drop-shadow glow, hover lift + sheen. `index.html` uses `/favicon.svg` + `/favicon-32.png` + `/brand/td-mark-512.png` + apple-touch. Do not restore a CSS lime “TD” square, blurry raster lockup, or a duplicate text wordmark beside the lockup.
+`src/components/brand/BrandLogo.tsx` + `tdMarkPaths.ts`. Crisp SVG lockup (vector TD + Plus Jakarta “Talent Desk” at 36px / 600, `variant="lockup"`) and monogram (`variant="mark"`). `currentColor` is `#A3FF12`. Paths redrawn from Pedro’s neon lockup — not soft PNG upscales. Rail `sm` lockup; auth `lg` lockup with `pulse`. Lime CSS drop-shadow glow, hover lift + sheen. `index.html` uses `/favicon.svg` + `/favicon-32.png` + `/brand/td-mark-512.png` + apple-touch. Raster `public/brand/td-lockup-*.png` / `td-mark-*.png` exist as exports; the live UI is SVG. Do not restore a CSS lime “TD” square, blurry raster lockup, or a duplicate text wordmark beside the lockup.
 
 ### Auth card (signature)
-Centered `BrandLogo size="lg" variant="lockup"` (pulse; neon TD + Talent Desk), then `max-w-md` `<GlassPanel className="card-glow">` (optics refraction 24 / bezel 0.34 / chroma 0.06 / specular 0.4 / blur 2.8) on `.bg-mesh` `data-td-glass-stage` with three `.auth-orb` blobs (lime, peach, violet; `blur(48px)`, drifting via Framer). Film grain overlay. Login CTA is primary lime (“Enter Talent Desk”); register is `variant="lime"` (“Join Talent Desk”). A `text-xs text-ink-muted` helper states whether cloud sync is on. Links between them are lime. No “Preview Talent Desk UI”. Sound toggle is top-right on the shell.
+Centered `BrandLogo size="lg" variant="lockup"` (pulse; neon TD + Talent Desk), then `max-w-md` `<GlassPanel className="relative overflow-hidden p-7">` (CSS `.glass-card` only) on `.bg-mesh` `data-td-glass-stage` with three `.auth-orb` blobs (lime, peach, violet; `blur(48px)`, drifting via Framer). Film grain overlay. Login CTA is primary lime (“Enter Talent Desk”); register is `variant="lime"` (“Join Talent Desk”). A `text-xs text-ink-muted` helper states whether cloud sync is on. Links between them are lime. No “Preview Talent Desk UI”. Sound toggle is top-right on the shell.
 
 ### Motion + SFX
 - **Page:** `springSoft` (stiffness 260 / damping 26 / mass 0.85) opacity + `y: 14` → 0; exit opacity + `y: -8` in 0.2s `[0.4, 0, 1, 1]`. **No CSS `filter` on this wrapper.**
@@ -436,29 +439,29 @@ Centered `BrandLogo size="lg" variant="lockup"` (pulse; neon TD + Talent Desk), 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep canvas / canvas-raised / surface as the charcoal ground family and `#C6F432` as the primary conversion color.
+- **Do** keep canvas / canvas-raised / surface as the `#08080a` ground family, `#A3E635` as conversion fill, and `#A3FF12` as the mock-match pill / lockup / Overview CTA.
 - **Do** set titles in extra-bold Plus Jakarta Sans; money and indexes in JetBrains Mono (`.tabular`).
-- **Do** build the Overview from `<GlassPanel>` + `.data-table`; build Settings/forms from `.card-surface`.
-- **Do** keep liquid glass on leaf panes/buttons only (`GlassPanel`, `Button variant="glass"`, `Modal glass`) via `@ybouane/liquidglass` (Apple LiquidGlass skill). WebGL on desktop + mobile; CSS frost fallback. Never put CSS `filter` on `PageTransition` or the modal overlay.
-- **Do** skip WebGL when `prefers-reduced-motion` or `prefers-reduced-transparency` match — frost or tint + rim only. Soften compact button optics (frost).
+- **Do** build Overview from `.command-hero` + `.cc-card`; build Settings/forms from `.card-surface` (= `.glass-card`).
+- **Do** keep CSS frost on Overview / auth / rail / header / DeskTotalsStrip / `Button variant="glass"`. Keep `@ybouane/liquidglass` WebGL on `Modal glass` only. Never put CSS `filter` on `PageTransition` or the modal overlay.
+- **Do** skip Modal WebGL when `prefers-reduced-motion` or `prefers-reduced-transparency` match — frost fallback.
 - **Do** map pipeline and earning states through `stageTone` — emerald / cyan / violet / rose / amber.
-- **Do** keep `BrandLogo` crisp SVG neon lockup + lime glow; keep the stretchy lime nav pill.
+- **Do** keep `BrandLogo` crisp SVG neon lockup (`#A3FF12`) + lime glow; keep the stretchy `#A3FF12` nav pill on a **fixed** `16.5rem` rail.
 - **Do** honor `prefers-reduced-motion` (global 0.01ms, no SFX) and keep chrome transitions at 200ms unless a named motion token applies.
 - **Do** keep auth as a centered glass card with orbs; do not put the rail on `/login` or `/register`.
 - **Do** keep SFX muted by default; never auto-unmute.
 - **Do** portal Modal/Drawer to `document.body`. Keep glass pane padding at `p-6` / `sm:p-7` and `CardTitle` at `text-xl`.
 - **Do** confirm candidate delete in a modal that names the person; cascade interviews and earnings, leave offers.
-- **Do** slide the lime nav pill on hover and active, kill in-flight GSAP tweens, and show a glass tooltip when the rail is collapsed.
+- **Do** slide the `#A3FF12` nav pill on hover and active and kill in-flight GSAP tweens. Do not reintroduce a collapse control.
 - **Do** open offer cards into a wide `glass` preview modal; keep Edit/Delete `stopPropagation`.
 - **Do** tag candidates with lime Forex / cyan Chinese market chips and cyan Male / magenta Female gender chips; leave unset as a dim dash, not a muted badge.
 - **Do** keep Admin on `.card-surface` KPI tiles + a `!p-0` accounts table; role badges are owner magenta / admin lime / else violet.
 - **Do** keep cloud vs local as a Settings fact (Storage row + Cloud sync card + secondary upload). Same lime-glass chrome in both modes.
 - **Do** put **DeskTotalsStrip** at the top of Candidates, Offers, and Interviews — unfiltered shared counts, lime on glass, `AnimatedNumber`.
 - **Do** keep Interview Calendar as nav `05` (`/calendar`) with pill month/week/day, lime today disc, and lime event chips.
-- **Do** keep the header clock as peach date + mono time on `sm+`; do not hide it behind a badge.
+- **Do** keep Overview header chrome as Last 24 Hours + Refresh; keep peach `APP_NAME` kicker on other pages. Do not remount unused `HeaderClock` as if it were live.
 - **Do** keep the header bell as a 40px lime-badge pill with a **body-portaled** 16px glass dropdown of add-activity only.
 - **Do** portal the interview-start toast to `document.body` at `z-[220]` (lime glass, 14s dismiss). Keep alerts as a Settings card + Interviews permission banner.
-- **Do** keep Telegram as lime-glass three-pane chat on `/telegram` (nav `07`) with a lime **Chats / Groups** tab strip; login stays `.card-surface`, not a second product look.
+- **Do** keep Telegram as lime-glass three-pane chat on `/telegram` (nav `06` **Talent Pool**) with a lime **Chats / Groups** tab strip; login stays `.card-surface`, not a second product look.
 - **Do** keep past-interview **Confirmed** as lime `size="sm"` (emerald badge) and **Declined** as rose danger; map those outcomes through `stageTone`.
 - **Do** keep candidate STAGE chips honest with interview lifecycle (schedule → Interview cyan; Confirmed → Accepted cyan; Declined → Rejected rose) — do not invent a second stage vocabulary on the table.
 - **Do** keep table/card row actions icon-only (`h-8 w-8`) with aria-label + title; Schedule interview goes to `/calendar?candidate=`.
@@ -466,18 +469,18 @@ Centered `BrandLogo size="lg" variant="lockup"` (pulse; neon TD + Talent Desk), 
 
 ### Don't:
 - **Don't** restore the violet-conversion Neon Signal Desk (`#080A10` canvas, `#7C3AED` primary CTA, magenta inset nav bar, gradient TD mark).
-- **Don't** introduce Inter, Roboto, a serif display, or a light/cream canvas. The build is Plus Jakarta Sans on `#111111`.
+- **Don't** introduce Inter, Roboto, a serif display, or a light/cream canvas. The build is Plus Jakarta Sans on `#08080a`.
 - **Don't** sharpen chrome to 2px rectangles or fill working cards with solid lime, violet, cyan, or magenta.
 - **Don't** treat emerald / amber / rose as brand fills. Don't treat peach as a primary button fill. Don't treat Female's magenta chip as a conversion color.
 - **Don't** add a second product look for Admin or for cloud sync — both use the same cards, tables, and badges. Owner/admin/moderator role chips stay magenta/lime/violet heritage, not a new brand. Cloud is not a dashboard banner.
 - **Don't** put project refs, anon keys, or service-role values into design files.
-- **Don't** seed demo income or restore a demo-preview bypass on the login screen.
+- **Don't** seed demo income on Candidates / Offers / Earnings / login. Overview empty-state mock fill is command-center chrome only — not live money.
 - **Don't** put CSS `filter`, SVG `filter: url(...)`, or backdrop-blur on `PageTransition` or the modal overlay — that was the half-viewport black cut. Dialog-panel Framer blur during open is allowed on **opaque** modals only; `glass` modals skip it.
-- **Don't** revive the leftover `.glass-panel` CSS class as a working pane — live glass is `<GlassPanel>` / `.liquid-glass-host` (frost via `--frost` on compact only).
-- **Don't** restore hard repeating-stripe mesh, a left-edge hotspot, Pattern C stage-copy layers, Pattern C refraction on compact viewports, or raise desktop `chroma` above 0.06 / `specular` much above 0.4 — that was the oily glare, opaque charcoal panes, and mobile rim ripples.
+- **Don't** revive SVG `mode:backdrop` or WebGL micro-roots on Overview / auth / rail — live frost is CSS `.glass-card`. `.glass-panel` is aliased to the same frost; do not invent a second pane language.
+- **Don't** restore hard repeating-stripe mesh, a left-edge hotspot, Pattern C stage-copy layers, or opaque `rgba(12,12,16,0.6+)` slabs on Overview.
 - **Don't** replace `BrandLogo` with a CSS lime “TD” square or a gradient mark.
 - **Don't** use `Button variant="glass"` as a conversion CTA. Conversion stays lime fill.
-- **Don't** let GSAP pill tweens stack on rapid hover. Don't use a native `title` tooltip for collapsed nav labels.
+- **Don't** let GSAP pill tweens stack on rapid hover. Don't restore a collapsible rail or treat unused `.nav-tooltip` as live.
 - **Don't** commit secrets, password hashes, or live account JSON into either design file.
 - **Don't** restyle DeskTotalsStrip as Overview KPI tiles or add earnings into that strip.
 - **Don't** drop Interview Calendar from the rail or merge it into the Interviews list.
