@@ -72,20 +72,27 @@ export function genderLabel(gender: CandidateGender | null | undefined): string 
 export const OFFER_STATUSES = ['Live', 'Paused', 'Closed'] as const
 export type OfferStatus = (typeof OFFER_STATUSES)[number]
 
-export const NAV_ITEMS = [
+/** Labels match Pedro Overview mock; routes stay real Talent Desk pages. */
+export const NAV_ITEMS: Array<{
+  to: string
+  label: string
+  icon: string
+  index: string
+  badgeKey?: 'candidates'
+}> = [
   { to: '/', label: 'Overview', icon: 'LayoutDashboard', index: '01' },
-  { to: '/candidates', label: 'Candidates', icon: 'Users', index: '02' },
-  { to: '/offers', label: 'Offers', icon: 'Briefcase', index: '03' },
+  { to: '/candidates', label: 'Candidates', icon: 'Users', index: '02', badgeKey: 'candidates' },
+  { to: '/offers', label: 'Recruitment Pipelines', icon: 'Briefcase', index: '03' },
   { to: '/interviews', label: 'Interviews', icon: 'Calendar', index: '04' },
-  { to: '/calendar', label: 'Interview Calendar', icon: 'CalendarDays', index: '05' },
-  { to: '/earnings', label: 'Earnings', icon: 'Wallet', index: '06' },
-  { to: '/telegram', label: 'Telegram', icon: 'MessageCircle', index: '07' },
+  { to: '/calendar', label: 'Client Briefs', icon: 'CalendarDays', index: '05' },
+  { to: '/telegram', label: 'Talent Pool', icon: 'MessageCircle', index: '06' },
+  { to: '/earnings', label: 'Analytics', icon: 'Wallet', index: '07' },
   { to: '/settings', label: 'Settings', icon: 'Settings', index: '08' },
-] as const
+]
 
 export const ADMIN_NAV = {
   to: '/admin',
-  label: 'Admin',
+  label: 'Reports',
   icon: 'Shield',
   index: '09',
 } as const

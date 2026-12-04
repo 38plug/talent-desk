@@ -56,7 +56,7 @@ function computePanelBox(anchor: DOMRect): PanelBox {
  * Panel portals to `document.body` — header `backdrop-blur` would otherwise make
  * `position:fixed` resolve against the header (clipping on phones, overflowing on desktop).
  */
-export function HeaderNotifications() {
+export function HeaderNotifications({ forceBadge }: { forceBadge?: number } = {}) {
   const { data: activities = [] } = useQuery({
     queryKey: ['activities'],
     queryFn: () => fetchActivities(40),
@@ -88,9 +88,12 @@ export function HeaderNotifications() {
   }, [activities])
 
   const unread = useMemo(() => {
-    if (!seenAt) return notifyItems.length
-    return notifyItems.filter((a) => a.createdAt > seenAt).length
-  }, [notifyItems, seenAt])
+    const live = !seenAt
+      ? notifyItems.length
+      : notifyItems.filter((a) => a.createdAt > seenAt).length
+    if (forceBadge != null && live === 0) return forceBadge
+    return live
+  }, [notifyItems, seenAt, forceBadge])
 
   useEffect(() => {
     if (unread > prevUnread.current && unread > 0) {

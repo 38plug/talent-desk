@@ -292,12 +292,89 @@
   .overview-stage {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.25rem;
   }
   @media (min-width: 640px) {
     .overview-stage {
-      gap: 2rem;
+      gap: 1.35rem;
     }
+  }
+  /* COMMAND CENTER hero — dotted map plane + lime edge */
+  .command-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgb(163 230 53 / 0.45);
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgb(163 230 53 / 0.08), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 20%, rgb(124 58 237 / 0.12), transparent 50%),
+      rgb(10 12 14 / 0.72);
+    box-shadow:
+      inset 0 1px 0 rgb(163 230 53 / 0.35),
+      inset 1px 0 0 rgb(163 230 53 / 0.28),
+      0 0 40px rgb(163 230 53 / 0.18),
+      0 24px 48px rgb(0 0 0 / 0.5);
+  }
+  .command-hero__map {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(rgb(163 255 18 / 0.7) 1.1px, transparent 1.3px),
+      radial-gradient(rgb(163 230 53 / 0.25) 0.8px, transparent 1px);
+    background-size: 16px 16px, 32px 32px;
+    background-position: 0 0, 8px 8px;
+    mask-image: radial-gradient(ellipse 85% 90% at 70% 40%, #000 15%, transparent 72%);
+  }
+  .command-hero > *:not(.command-hero__map) {
+    position: relative;
+    z-index: 1;
+  }
+  .cc-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgb(163 230 53 / 0.28);
+    background: rgb(12 14 16 / 0.55);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgb(163 230 53 / 0.22),
+      inset 1px 0 0 rgb(163 230 53 / 0.12),
+      0 16px 40px rgb(0 0 0 / 0.45);
+  }
+  .status-pulse {
+    width: 64px;
+    height: 24px;
+  }
+  .status-pulse path {
+    fill: none;
+    stroke: #a3e635;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgb(163 230 53 / 0.8));
+  }
+  @keyframes status-pulse-draw {
+    0% {
+      stroke-dashoffset: 120;
+      opacity: 0.35;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0.85;
+    }
+  }
+  .status-pulse path {
+    stroke-dasharray: 120;
+    animation: status-pulse-draw 2.4s ease-in-out infinite;
   }
   .pill-toggle {
     border-radius: var(--radius-pill);
@@ -353,9 +430,12 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: var(--color-lime);
+    background: transparent;
+    border: 1.5px solid #a3ff12;
     border-radius: 14px;
-    box-shadow: var(--shadow-glow-lime);
+    box-shadow:
+      0 0 18px rgb(163 255 18 / 0.45),
+      inset 0 0 18px rgb(163 230 53 / 0.08);
     pointer-events: none;
     z-index: 0;
     will-change: clip-path;

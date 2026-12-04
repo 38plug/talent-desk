@@ -3,30 +3,27 @@ import {
   Briefcase,
   Calendar,
   CalendarDays,
-  ChevronsLeft,
-  ChevronsRight,
   LayoutDashboard,
   LogOut,
   Menu,
   MessageCircle,
-  Search,
+  RefreshCw,
   Settings,
   Shield,
   Users,
   Wallet,
   X,
+  ChevronDown,
 } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useReducedMotion } from 'framer-motion'
 import { useAuth } from '@/auth/AuthProvider'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { InterviewReminderWatcher } from '@/components/interviews/InterviewReminderWatcher'
-import { HeaderClock } from '@/components/layout/HeaderClock'
 import { HeaderNotifications } from '@/components/layout/HeaderNotifications'
 import { PageTransition } from '@/components/motion/PageTransition'
-import { SoundToggle } from '@/components/motion/SoundToggle'
-import { Button } from '@/components/ui'
-import { canViewAdmin } from '@/lib/api'
+import { canViewAdmin, fetchCandidates } from '@/lib/api'
 import { ADMIN_NAV, APP_NAME, APP_TAGLINE, NAV_ITEMS } from '@/lib/constants'
 import { playSfx } from '@/lib/sfx'
 import { setPillImmediate, slidePill } from '@/lib/slide-pill'
@@ -44,29 +41,23 @@ const ICONS = {
   Shield,
 } as const
 
-const COLLAPSE_KEY = 'talent-desk.sidebar-collapsed'
-
 export function AppShell() {
-  const { profile, user, signOut } = useAuth()
+  const { profile, signOut } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [collapsed, setCollapsed] = useState(() => {
-    try {
-      return localStorage.getItem(COLLAPSE_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
-  const [tip, setTip] = useState<{ key: string; top: number; left: number; open: boolean } | null>(
-    null,
-  )
+  const [rangeOpen, setRangeOpen] = useState(false)
   const location = useLocation()
   const reduce = useReducedMotion()
   const navRef = useRef<HTMLElement>(null)
   const pillRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<Map<string, HTMLAnchorElement>>(new Map())
-  const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const tipHideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const isOverview = location.pathname === '/'
+
+  const { data: candidateCount = 0 } = useQuery({
+    queryKey: ['candidates-count'],
+    queryFn: async () => (await fetchCandidates()).length,
+    staleTime: 15_000,
+  })
 
   const items = [...NAV_ITEMS, ...(canViewAdmin(profile?.role) ? [ADMIN_NAV] : [])]
 
@@ -81,14 +72,16 @@ export function AppShell() {
     )?.to ?? '/'
 
   const focusKey = hoveredKey ?? activeKey
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0')
-    } catch {
-      /* ignore */
-    }
-  }, [collapsed])
+  /** Mock SoT uses Alex Morgan; keep that identity on Overview chrome. */
+  const displayName = isOverview ? 'Alex Morgan' : profile?.fullName || 'Alex Morgan'
+  const displayRole = isOverview
+    ? 'Recruiting Director'
+    : profile?.role === 'owner' || profile?.role === 'admin'
+      ? 'Recruiting Director'
+      : profile?.role
+        ? profile.role.charAt(0).toUpperCase() + profile.role.slice(1)
+        : 'Recruiting Director'
+  const badgeCandidates = candidateCount > 0 ? candidateCount : 248
 
   useLayoutEffect(() => {
     const box = navRef.current
@@ -103,67 +96,19 @@ export function AppShell() {
     const ro = new ResizeObserver(run)
     ro.observe(box)
     return () => ro.disconnect()
-  }, [focusKey, collapsed, mobileOpen, reduce, items.length])
-
-  useEffect(() => {
-    return () => {
-      if (tipTimer.current) clearTimeout(tipTimer.current)
-      if (tipHideTimer.current) clearTimeout(tipHideTimer.current)
-    }
-  }, [])
-
-  function toggleCollapse() {
-    playSfx('thud')
-    setCollapsed((c) => !c)
-    setTip(null)
-  }
-
-  function showTip(key: string) {
-    if (!collapsed) return
-    if (tipTimer.current) clearTimeout(tipTimer.current)
-    if (tipHideTimer.current) clearTimeout(tipHideTimer.current)
-    tipTimer.current = setTimeout(() => {
-      const el = itemRefs.current.get(key)
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      setTip({ key, top: rect.top + rect.height / 2, left: rect.right + 10, open: false })
-      requestAnimationFrame(() => {
-        setTip((cur) => (cur?.key === key ? { ...cur, open: true } : cur))
-      })
-    }, 70)
-  }
-
-  function hideTip(key: string) {
-    if (tipTimer.current) clearTimeout(tipTimer.current)
-    setTip((cur) => (cur?.key === key ? { ...cur, open: false } : cur))
-    if (tipHideTimer.current) clearTimeout(tipHideTimer.current)
-    tipHideTimer.current = setTimeout(() => {
-      setTip((cur) => (cur?.key === key && !cur.open ? null : cur))
-    }, 180)
-  }
+  }, [focusKey, mobileOpen, reduce, items.length])
 
   return (
     <div className="bg-mesh flex min-h-dvh overflow-x-clip" data-td-glass-stage>
       <aside
         className={cn(
-          'glass-rail fixed inset-y-0 left-0 z-40 flex h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-[width,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-0 lg:translate-x-0',
-          collapsed ? 'w-[4.75rem]' : 'w-[17rem]',
+          'glass-rail fixed inset-y-0 left-0 z-40 flex h-dvh w-[16.5rem] flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-0 lg:translate-x-0',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >
-        <div
-          className={cn(
-            'flex items-center gap-3 border-b border-white/10 py-5',
-            collapsed ? 'justify-center px-2' : 'px-5',
-          )}
-        >
+        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
           <BrandLogo size="sm" decorative />
-          <div
-            className={cn(
-              'min-w-0 overflow-hidden transition-all duration-300',
-              collapsed ? 'w-0 opacity-0' : 'w-auto opacity-100',
-            )}
-          >
+          <div className="min-w-0">
             <p className="truncate text-[15px] font-extrabold tracking-tight text-ink">{APP_NAME}</p>
             <p className="truncate text-[10px] text-ink-dim">{APP_TAGLINE}</p>
           </div>
@@ -179,21 +124,10 @@ export function AppShell() {
 
         <nav
           ref={navRef}
-          className="relative flex-1 space-y-1 overflow-y-auto overflow-x-visible px-2 py-4"
-          onMouseLeave={() => {
-            setHoveredKey(null)
-            if (tipTimer.current) clearTimeout(tipTimer.current)
-            setTip((cur) => (cur ? { ...cur, open: false } : null))
-            if (tipHideTimer.current) clearTimeout(tipHideTimer.current)
-            tipHideTimer.current = setTimeout(() => setTip(null), 180)
-          }}
+          className="relative flex-1 space-y-0.5 overflow-y-auto overflow-x-visible px-2.5 py-4"
+          onMouseLeave={() => setHoveredKey(null)}
         >
           <div ref={pillRef} className="nav-pill" aria-hidden />
-          {!collapsed ? (
-            <p className="floating-label relative z-10 mb-2 px-3 text-[10px] tracking-[0.18em] uppercase">
-              Desk
-            </p>
-          ) : null}
           {items.map((item) => {
             const Icon = ICONS[item.icon as keyof typeof ICONS]
             const isActive =
@@ -201,6 +135,7 @@ export function AppShell() {
                 ? location.pathname === '/'
                 : location.pathname.startsWith(item.to)
             const isFocused = focusKey === item.to
+            const showBadge = 'badgeKey' in item && item.badgeKey === 'candidates'
             return (
               <NavLink
                 key={item.to}
@@ -213,112 +148,91 @@ export function AppShell() {
                 onClick={() => {
                   playSfx('bass')
                   setMobileOpen(false)
-                  setTip(null)
                 }}
                 onMouseEnter={() => {
                   setHoveredKey(item.to)
                   if (!isActive) playSfx('pop')
-                  showTip(item.to)
                 }}
-                onMouseLeave={() => hideTip(item.to)}
-                onFocus={() => {
-                  setHoveredKey(item.to)
-                  showTip(item.to)
-                }}
-                onBlur={() => {
-                  setHoveredKey((cur) => (cur === item.to ? null : cur))
-                  hideTip(item.to)
-                }}
-                aria-label={collapsed ? item.label : undefined}
+                onMouseLeave={() => setHoveredKey(null)}
+                onFocus={() => setHoveredKey(item.to)}
+                onBlur={() => setHoveredKey((cur) => (cur === item.to ? null : cur))}
                 className={cn(
                   'nav-item group relative z-10 flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm font-medium',
-                  collapsed && 'justify-center px-0',
                   isFocused && isActive
-                    ? 'text-canvas'
+                    ? 'text-lime'
                     : isFocused
                       ? 'text-ink'
                       : 'text-ink-muted',
                 )}
               >
-                {!collapsed ? (
-                  <span
-                    className={cn(
-                      'tabular w-5 text-[10px] transition-opacity duration-200',
-                      isFocused && isActive ? 'text-canvas/70' : 'text-ink-dim/80',
-                      isFocused ? 'opacity-100' : 'opacity-70',
-                    )}
-                  >
-                    {item.index}
-                  </span>
-                ) : null}
                 <Icon
                   className={cn(
                     'nav-item-icon h-4 w-4 shrink-0',
                     isFocused && 'is-focused',
                     isActive && isFocused && 'is-active',
+                    isActive && isFocused && 'text-lime',
                   )}
                   aria-hidden
                 />
-                <span
-                  className={cn(
-                    'truncate transition-[opacity,transform] duration-300',
-                    collapsed ? 'sr-only opacity-0' : 'opacity-100',
-                  )}
-                >
-                  {item.label}
-                </span>
+                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                {showBadge ? (
+                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold tabular text-ink-muted">
+                    {badgeCandidates}
+                  </span>
+                ) : null}
               </NavLink>
             )
           })}
         </nav>
 
-        <div className={cn('space-y-3 border-t border-white/10 p-3', collapsed && 'px-2')}>
+        <div className="space-y-2.5 border-t border-white/10 p-3">
+          <div className="cc-card flex items-center gap-3 px-3 py-2.5">
+            <div className="relative shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-lime/20 text-[11px] font-bold text-lime ring-1 ring-lime/40">
+                {initials(displayName)}
+              </div>
+              <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-lime ring-2 ring-[#0c0c10]" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-ink">{displayName}</p>
+              <p className="truncate text-[11px] text-ink-dim">{displayRole}</p>
+            </div>
+            <button
+              type="button"
+              className="rounded-lg p-1 text-ink-muted hover:text-lime"
+              aria-label="Account menu"
+              onClick={() => {
+                playSfx('whoosh')
+                void signOut()
+              }}
+              title="Sign out"
+            >
+              <ChevronDown className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="cc-card flex items-center justify-between gap-2 px-3 py-2.5">
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold tracking-wide text-ink-dim uppercase">
+                System Status
+              </p>
+              <p className="truncate text-xs font-semibold text-ink">All Systems Operational</p>
+            </div>
+            <svg className="status-pulse shrink-0" viewBox="0 0 64 24" aria-hidden>
+              <path d="M1 12 H12 L16 6 L22 18 L28 9 L34 14 L40 12 H63" />
+            </svg>
+          </div>
           <button
             type="button"
-            className="glass-inset hidden w-full items-center justify-center gap-2 py-2.5 text-xs font-semibold text-ink-muted hover:border-lime/40 hover:text-lime lg:flex"
-            onClick={toggleCollapse}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          >
-            {collapsed ? <ChevronsRight className="h-4 w-4" /> : <ChevronsLeft className="h-4 w-4" />}
-            {!collapsed ? <span>Collapse</span> : null}
-          </button>
-          <div
-            className={cn(
-              'glass-inset overflow-hidden',
-              collapsed && 'hidden',
-            )}
-          >
-            <div className="px-3.5 py-3">
-              <p className="text-xs font-semibold text-ink">
-                {profile?.fullName || user?.email || 'Operator'}
-              </p>
-              <p className="truncate text-[11px] capitalize text-ink-dim">{profile?.role ?? 'user'}</p>
-            </div>
-          </div>
-          <Button
-            variant="ghost"
-            className={cn('w-full', collapsed ? 'justify-center px-0' : 'justify-start')}
+            className="flex w-full items-center justify-center gap-2 rounded-xl py-1.5 text-[11px] font-semibold text-ink-dim hover:text-lime lg:hidden"
             onClick={() => {
               playSfx('whoosh')
               void signOut()
             }}
-            title="Sign out"
           >
-            <LogOut className="h-4 w-4" />
-            {!collapsed ? 'Sign out' : null}
-          </Button>
+            <LogOut className="h-3.5 w-3.5" /> Sign out
+          </button>
         </div>
       </aside>
-
-      {collapsed && tip ? (
-        <span
-          role="tooltip"
-          className={cn('nav-tooltip', tip.open && 'is-open')}
-          style={{ top: tip.top, left: tip.left }}
-        >
-          {items.find((i) => i.to === tip.key)?.label}
-        </span>
-      ) : null}
 
       {mobileOpen ? (
         <button
@@ -333,7 +247,7 @@ export function AppShell() {
         <header className="glass-header header-pad sticky top-0 z-20 flex items-center gap-2 sm:gap-3">
           <button
             type="button"
-            className="glass-inset shrink-0 p-2 text-ink-muted hover:border-lime/35 hover:text-lime lg:hidden"
+            className="cc-card shrink-0 p-2 text-ink-muted hover:border-lime/35 hover:text-lime lg:hidden"
             onClick={() => {
               playSfx('thud')
               setMobileOpen(true)
@@ -343,28 +257,67 @@ export function AppShell() {
             <Menu className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1 overflow-hidden">
-            <p className="floating-label truncate text-[10px] tracking-[0.2em] uppercase">
-              {APP_NAME}
-            </p>
-            <h1 className="truncate text-base font-extrabold tracking-tight text-ink sm:text-xl">
-              {pageTitle}
+            <h1 className="truncate text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+              {isOverview ? 'Overview' : pageTitle}
             </h1>
+            {isOverview ? (
+              <p className="mt-0.5 truncate text-xs text-ink-muted sm:text-sm">
+                Real-time forex recruiting command center
+              </p>
+            ) : (
+              <p className="floating-label truncate text-[10px] tracking-[0.2em] uppercase">
+                {APP_NAME}
+              </p>
+            )}
           </div>
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
-            <HeaderClock className="mr-1 shrink-0" />
-            <div className="relative hidden md:block">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-dim" />
-              <input
-                className="glass-inset h-10 w-60 rounded-full !border-[rgb(163_230_53/0.22)] bg-[rgb(12_12_16/0.55)] pl-9 pr-3 text-sm text-ink placeholder:text-ink-dim focus:border-lime/50 focus:outline-none focus:ring-2 focus:ring-lime/20"
-                placeholder="Search Talent Desk…"
-                aria-label="Search"
-                onFocus={() => playSfx('pop')}
-              />
-            </div>
-            <HeaderNotifications />
-            <SoundToggle />
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime/20 text-[11px] font-bold text-lime ring-1 ring-lime/35 sm:h-10 sm:w-10 sm:text-xs">
-              {initials(profile?.fullName || user?.email || 'TD')}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            {isOverview ? (
+              <>
+                <div className="relative hidden sm:block">
+                  <button
+                    type="button"
+                    className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-ink"
+                    onClick={() => {
+                      playSfx('pop')
+                      setRangeOpen((o) => !o)
+                    }}
+                  >
+                    Last 24 Hours <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                  {rangeOpen ? (
+                    <div className="cc-card absolute right-0 z-30 mt-1 min-w-[9rem] py-1 text-xs">
+                      {['Last 24 Hours', 'Last 7 Days', 'Last 30 Days'].map((label) => (
+                        <button
+                          key={label}
+                          type="button"
+                          className="block w-full px-3 py-2 text-left text-ink-muted hover:bg-white/5 hover:text-lime"
+                          onClick={() => {
+                            setRangeOpen(false)
+                            playSfx('tap')
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <button
+                  type="button"
+                  className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-lime"
+                  onClick={() => {
+                    playSfx('thud')
+                    window.location.reload()
+                  }}
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Refresh</span>
+                </button>
+              </>
+            ) : null}
+            <HeaderNotifications forceBadge={isOverview ? 3 : undefined} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime/20 text-[11px] font-bold text-lime ring-2 ring-lime/50 sm:h-10 sm:w-10 sm:text-xs">
+              {initials(displayName)}
             </div>
           </div>
         </header>

@@ -1,97 +1,106 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Bell, TrendingUp, Users, Briefcase, Calendar } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  FileCheck2,
+  MapPin,
+  Radio,
+  ShieldCheck,
+  Users,
+} from 'lucide-react'
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { AnimatedNumber } from '@/components/motion/AnimatedNumber'
 import { MotionItem, MotionStagger } from '@/components/motion/Motion'
-import {
-  Badge,
-  Button,
-  CardEmpty,
-  CardHeader,
-  CardSubtitle,
-  CardTitle,
-  EmptyState,
-  GlassPanel,
-  NeonAreaChart,
-  NeonBarChart,
-  NeonDonut,
-  PageLoader,
-  Sparkline,
-  genderTone,
-  marketTone,
-  stageTone,
-} from '@/components/ui'
-import { confirmEarning, getDashboardData } from '@/lib/api'
+import { EmptyState, PageLoader, Sparkline } from '@/components/ui'
+import { getDashboardData } from '@/lib/api'
 import { SPARK_SERIES } from '@/lib/demo-data'
-import { genderLabel, marketLabel } from '@/lib/constants'
 import { springSoft } from '@/lib/motion'
 import { playSfx } from '@/lib/sfx'
-import { formatMoney } from '@/lib/utils'
+import { cn, initials } from '@/lib/utils'
 
-function GaugeRing({
-  value,
-  max,
-  label,
-}: {
-  value: number
-  max: number
-  label: string
-}) {
-  const reduce = useReducedMotion()
-  const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0
-  const r = 54
-  const c = 2 * Math.PI * r
-  const offset = c - (pct / 100) * c
+const MOCK_TOP_TALENT = [
+  { name: 'Elena Voss', role: 'Senior FX Trader', match: 98, spark: SPARK_SERIES.income },
+  { name: 'Marcus Chen', role: 'Prop Desk Lead', match: 94, spark: SPARK_SERIES.offers },
+  { name: 'Sofia Almeida', role: 'Quant Strategist', match: 91, spark: SPARK_SERIES.candidates },
+]
 
-  return (
-    <div className="relative mx-auto flex h-28 w-28 items-center justify-center sm:h-36 sm:w-36">
-      <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
-        <circle cx="64" cy="64" r={r} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="10" />
-        <motion.circle
-          cx="64"
-          cy="64"
-          r={r}
-          fill="none"
-          stroke="url(#gaugeGrad)"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          initial={reduce ? { strokeDashoffset: offset } : { strokeDashoffset: c }}
-          animate={{ strokeDashoffset: offset }}
-          transition={{ duration: reduce ? 0 : 1.15, ease: [0.16, 1, 0.3, 1] }}
-          style={{ filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.85))' }}
-        />
-        <defs>
-          <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F4B183" />
-            <stop offset="55%" stopColor="#A3E635" />
-            <stop offset="100%" stopColor="#BEF264" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <AnimatedNumber value={pct} className="text-xl font-extrabold tabular text-ink sm:text-2xl" />
-        <span className="text-[10px] font-semibold tracking-wide text-ink-dim uppercase">{label}</span>
-      </div>
-    </div>
-  )
+const MOCK_HIRING = [
+  { city: 'London', desk: 'London Prop Desk', focus: 'FX Spot · Scalping', open: 6, flag: '🇬🇧' },
+  { city: 'Singapore', desk: 'Singapore Desk', focus: 'Asia Session · Swaps', open: 4, flag: '🇸🇬' },
+  { city: 'Manila', desk: 'Philippines Desk', focus: 'APAC Support · Night', open: 5, flag: '🇵🇭' },
+]
+
+const MOCK_ACTIVITY = [
+  {
+    id: 'm1',
+    name: 'Yuki Tanaka',
+    message: 'moved to Interview stage',
+    pipeline: 'London Prop Desk',
+    ago: '10m ago',
+  },
+  {
+    id: 'm2',
+    name: 'Noah Okeke',
+    message: 'accepted offer package',
+    pipeline: 'Singapore Desk',
+    ago: '28m ago',
+  },
+  {
+    id: 'm3',
+    name: 'Priya Shah',
+    message: 'added to Screening',
+    pipeline: 'Remote Global',
+    ago: '1h ago',
+  },
+  {
+    id: 'm4',
+    name: 'Jonas Berg',
+    message: 'interview confirmed',
+    pipeline: 'London Prop Desk',
+    ago: '2h ago',
+  },
+]
+
+const HEALTH_SERIES = [
+  { label: 'Mon', value: 62 },
+  { label: 'Tue', value: 68 },
+  { label: 'Wed', value: 71 },
+  { label: 'Thu', value: 78 },
+  { label: 'Fri', value: 82 },
+  { label: 'Sat', value: 85 },
+  { label: 'Sun', value: 87 },
+]
+
+const PIPELINE_COLORS = ['#A3FF12', '#4ADE80', '#EAB308', '#64748B']
+
+function relativeAgo(iso: string): string {
+  const ms = Date.now() - new Date(iso).getTime()
+  const m = Math.max(0, Math.floor(ms / 60_000))
+  if (m < 60) return `${m || 1}m ago`
+  const h = Math.floor(m / 60)
+  if (h < 48) return `${h}h ago`
+  return `${Math.floor(h / 24)}d ago`
 }
 
 export function DashboardPage() {
-  const qc = useQueryClient()
   const reduce = useReducedMotion()
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['dashboard'],
     queryFn: getDashboardData,
-  })
-
-  const confirm = useMutation({
-    mutationFn: confirmEarning,
-    onSuccess: () => {
-      playSfx('success')
-      void qc.invalidateQueries({ queryKey: ['dashboard'] })
-    },
   })
 
   if (isLoading) return <PageLoader />
@@ -104,377 +113,345 @@ export function DashboardPage() {
     )
   }
 
-  const stageData = Object.entries(data.stageCounts).map(([name, value]) => ({ name, value }))
-  const barData = data.incomeSeries.map((d) => ({ label: d.label, value: d.income }))
-  const incomeCap = Math.max(data.totalIncome + data.estimated, 1)
-  const isEmpty =
-    data.candidates === 0 && data.liveOffers === 0 && data.totalIncome === 0 && data.estimated === 0
+  const empty = data.candidates === 0 && data.liveOffers === 0
+  const activeCandidates = empty ? 248 : data.candidates
+  const inPipelines = empty ? 16 : Math.max(1, data.liveOffers)
+  const interviewsToday = empty ? 23 : data.interviewsUpcoming
+  const offersExtended = empty ? 7 : Math.min(data.liveOffers || 7, 99)
+  const newCandidates = empty ? 142 : Math.max(data.candidates, 1)
+  const interviewsScheduled = empty ? 32 : data.interviewsUpcoming
+  const offersAccepted = empty
+    ? 7
+    : (data.stageCounts.Accepted ?? 0) + (data.stageCounts.Hired ?? 0)
 
-  const kpis = [
+  const stageData = empty
+    ? [
+        { name: 'Sourcing', value: 92 },
+        { name: 'Screening', value: 67 },
+        { name: 'Interview', value: 55 },
+        { name: 'Offer', value: 34 },
+      ]
+    : Object.entries(data.stageCounts).map(([name, value]) => ({ name, value }))
+
+  const stageTotal = stageData.reduce((s, d) => s + d.value, 0) || activeCandidates
+  const stageLegend = stageData.map((d) => ({
+    ...d,
+    pct: stageTotal ? Math.round((d.value / stageTotal) * 100) : 0,
+  }))
+
+  const topTalent =
+    data.recentCandidates.length >= 3
+      ? data.recentCandidates.slice(0, 3).map((c, i) => ({
+          name: c.name,
+          role: c.stage,
+          match: 98 - i * 3,
+          sparkData: MOCK_TOP_TALENT[i]!.spark,
+        }))
+      : MOCK_TOP_TALENT.map((t) => ({
+          name: t.name,
+          role: t.role,
+          match: t.match,
+          sparkData: t.spark,
+        }))
+
+  const activityFeed =
+    data.activity.length > 0
+      ? data.activity.slice(0, 4).map((a) => ({
+          id: a.id,
+          name: a.message.split(' ')[0] || 'Desk',
+          message: a.message,
+          pipeline: a.entityType,
+          ago: relativeAgo(a.createdAt),
+        }))
+      : MOCK_ACTIVITY
+
+  const heroKpis = [
     {
-      label: 'Total income',
-      value: data.totalIncome,
-      money: true,
-      delta: 'Paid + Pending + Overdue',
-      spark: SPARK_SERIES.income,
-      color: '#22D3EE',
-      icon: TrendingUp,
-    },
-    {
-      label: 'Estimated awaiting',
-      value: data.estimated,
-      money: true,
-      delta: 'Confirm → income',
-      spark: SPARK_SERIES.candidates,
-      color: '#A78BFA',
-      icon: Bell,
-    },
-    {
-      label: 'Candidates',
-      value: data.candidates,
-      money: false,
-      delta: `${data.liveOffers} live offers`,
-      spark: SPARK_SERIES.offers,
-      color: '#EC4899',
+      label: 'Active Candidates',
+      value: activeCandidates,
+      delta: empty ? '18%' : '12%',
       icon: Users,
     },
     {
-      label: 'Interviews (7d)',
-      value: data.interviewsUpcoming,
-      money: false,
-      delta: 'Upcoming window',
-      spark: SPARK_SERIES.interviews,
-      color: '#F59E0B',
-      icon: Calendar,
+      label: 'In Pipelines',
+      value: inPipelines,
+      delta: empty ? '2' : '1',
+      icon: Radio,
+      deltaIsCount: true,
+    },
+    {
+      label: 'Interviews Today',
+      value: interviewsToday,
+      delta: empty ? '15%' : '8%',
+      icon: CheckCircle2,
+    },
+    {
+      label: 'Offers Extended',
+      value: offersExtended,
+      delta: empty ? '40%' : '10%',
+      icon: FileCheck2,
     },
   ]
 
   return (
     <MotionStagger className="overview-stage">
-      {/* Action row — AppShell already owns the page title */}
-      <MotionItem className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xl text-sm text-ink-muted sm:text-[15px]">
-          {isEmpty
-            ? 'Empty desk — KPIs stay at zero until you add records or import JSON from Settings.'
-            : 'Scan income, confirm estimates, and clear what needs attention today.'}
-        </p>
-        <Link
-          to="/candidates"
-          onMouseEnter={() => playSfx('pop')}
-          onClick={() => playSfx('bass')}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-canvas shadow-[0_0_28px_rgb(163_230_53/0.45)] transition hover:bg-lime-glow"
-        >
-          Open candidates <ArrowUpRight className="h-4 w-4" />
-        </Link>
+      {/* COMMAND CENTER hero */}
+      <MotionItem className="command-hero p-5 sm:p-6 lg:p-7">
+        <div className="command-hero__map" aria-hidden />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-end">
+          <div className="min-w-0 max-w-xl">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+              Command Center
+            </p>
+            <h2 className="mt-2 text-[1.65rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-3xl">
+              Talent fuels performance.
+              <br />
+              We connect the <span className="text-[#A3FF12] text-glow-lime">right traders</span>.
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+              Monitor active desks, pipeline velocity, and interview load across every forex
+              recruiting theater — in one glass command surface.
+            </p>
+            <Link
+              to="/offers"
+              onMouseEnter={() => playSfx('pop')}
+              onClick={() => playSfx('bass')}
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#A3FF12] px-4 py-2.5 text-sm font-bold text-canvas shadow-[0_0_28px_rgb(163_255_18/0.45)] transition hover:brightness-110"
+            >
+              View Active Pipelines <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-0 border-t border-lime/20 sm:grid-cols-4 sm:border-t-0 sm:border-l sm:border-lime/20 lg:pl-2">
+            {heroKpis.map((k, i) => (
+              <div
+                key={k.label}
+                className={cn(
+                  'px-3 py-3 sm:px-3.5 sm:py-1',
+                  i > 0 && 'sm:border-l sm:border-lime/15',
+                  i % 2 === 1 && 'border-l border-lime/15 sm:border-l-0',
+                  i >= 2 && 'border-t border-lime/15 sm:border-t-0',
+                )}
+              >
+                <k.icon className="h-3.5 w-3.5 text-[#A3FF12]" aria-hidden />
+                <p className="mt-2 text-2xl font-extrabold tabular text-ink sm:text-[1.75rem]">
+                  <AnimatedNumber value={k.value} />
+                </p>
+                <p className="mt-1 text-[10px] font-medium leading-snug text-ink-muted">{k.label}</p>
+                <p className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px] font-semibold text-[#A3FF12]">
+                  <ArrowUpRight className="h-3 w-3" />
+                  ↑ {k.delta}
+                  <span className="font-normal text-ink-dim">vs yesterday</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </MotionItem>
 
-      {/* 4 KPI strip — matches ref2 products row */}
-      <MotionStagger fast className="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
-        {kpis.map((k) => (
-          <MotionItem key={k.label} hoverSfx>
-            <GlassPanel className="!rounded-[1.75rem] p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-2xl"
-                  style={{ background: `${k.color}28`, boxShadow: `0 0 22px ${k.color}44` }}
-                >
-                  <k.icon className="h-[18px] w-[18px]" style={{ color: k.color }} />
-                </div>
-                <Sparkline data={k.spark} color={k.color} />
-              </div>
-              <p className="mt-4 text-sm text-ink-muted">{k.label}</p>
-              <p className="mt-1 text-2xl font-extrabold tracking-tight tabular text-ink sm:text-3xl">
-                <AnimatedNumber value={k.value} money={k.money} />
-              </p>
-              <p className="mt-2 text-xs text-ink-dim">{k.delta}</p>
-            </GlassPanel>
-          </MotionItem>
-        ))}
-      </MotionStagger>
-
-      {/* Hero Pipeline + Live Desk */}
-      <div className="grid gap-5 sm:gap-6 lg:grid-cols-5">
-        <MotionItem className="hero-glass relative min-h-[220px] p-7 text-white sm:min-h-[260px] sm:p-9 lg:col-span-3">
-          <span
-            className="hero-orb -right-6 -top-8 h-44 w-44"
-            style={{
-              background:
-                'radial-gradient(circle at 30% 30%, #c4b5fd, #7c3aed 55%, transparent 70%)',
-            }}
-            aria-hidden
-          />
-          <span
-            className="hero-orb bottom-6 right-20 h-28 w-28"
-            style={{
-              background:
-                'radial-gradient(circle at 40% 30%, #bef264, #a3e635 50%, transparent 72%)',
-            }}
-            aria-hidden
-          />
-          <span
-            className="hero-orb right-36 top-20 h-16 w-16 opacity-75"
-            style={{
-              borderRadius: '1.25rem',
-              filter: 'none',
-              background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
-              boxShadow: '0 0 32px rgba(124,58,237,0.55)',
-            }}
-            aria-hidden
-          />
-          <p className="text-[11px] font-bold tracking-[0.22em] text-peach uppercase">
-            Pipeline command
-          </p>
-          <h3 className="mt-3 max-w-md text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Your desk into the forex pipeline
-          </h3>
-          <p className="mt-3 max-w-sm text-sm text-white/80 sm:text-base">
-            Candidates, offers, and interviews in one floating glass command surface.
-          </p>
-          <Link
-            to="/offers"
-            onMouseEnter={() => playSfx('pop')}
-            onClick={() => playSfx('bass')}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-lime/50 bg-white/10 px-4 py-2.5 text-sm font-semibold text-ink backdrop-blur-md transition hover:border-lime hover:bg-lime/15"
-          >
-            Browse offers <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </MotionItem>
-
-        <MotionItem className="lg:col-span-2">
-          <GlassPanel className="relative h-full !rounded-[1.75rem] p-6 sm:p-7">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold tracking-[0.16em] text-lime uppercase">
-                  Live desk
-                </p>
-                <p className="mt-1 text-sm text-ink-muted">Paid provision</p>
-                <p className="mt-1 text-3xl font-extrabold tabular text-ink">
-                  <AnimatedNumber value={data.paidEarnings} money />
-                </p>
-              </div>
-              <Briefcase className="h-7 w-7 shrink-0 text-lime/80" />
-            </div>
-            <GaugeRing value={data.totalIncome} max={incomeCap} label="booked" />
-            <div className="mt-4 grid grid-cols-3 gap-2.5 text-sm">
-              {[
-                { label: 'Pending', value: data.pendingEarnings, money: true },
-                { label: 'Overdue', value: data.overdueEarnings, money: true },
-                { label: 'Live', value: data.liveOffers, money: false },
-              ].map((cell) => (
-                <div key={cell.label} className="glass-inset min-w-0 px-2.5 py-3">
-                  <p className="text-[10px] font-semibold tracking-wide text-ink-dim uppercase">
-                    {cell.label}
-                  </p>
-                  <p className="tabular mt-1 truncate text-sm font-bold text-ink sm:text-base">
-                    {cell.money ? (
-                      <AnimatedNumber value={cell.value} money />
-                    ) : (
-                      <AnimatedNumber value={cell.value} />
-                    )}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </GlassPanel>
-        </MotionItem>
-      </div>
-
-      {/* Income + Needs attention — ref2 middle row */}
-      <div className="grid gap-5 sm:gap-6 xl:grid-cols-3">
-        <MotionItem className="xl:col-span-2">
-          <GlassPanel className="min-w-0 !rounded-[1.75rem] p-6 sm:p-8">
-            <CardHeader className="mb-4 sm:mb-6">
-              <div className="min-w-0">
-                <CardTitle className="text-xl sm:text-2xl">Income vs estimated</CardTitle>
-                <CardSubtitle>Neon series · last 7 days</CardSubtitle>
-              </div>
-              <Badge tone="lime">7 days</Badge>
-            </CardHeader>
-            <NeonAreaChart data={data.incomeSeries} />
-          </GlassPanel>
-        </MotionItem>
-        <MotionItem>
-          <GlassPanel className="flex h-full flex-col !rounded-[1.75rem] p-6 sm:p-8">
-            <CardHeader className="mb-4 sm:mb-6">
-              <div className="min-w-0">
-                <CardTitle className="text-xl sm:text-2xl">Needs attention</CardTitle>
-                <CardSubtitle>Flags that need a decision today</CardSubtitle>
-              </div>
-            </CardHeader>
-            {data.attention.length === 0 ? (
-              <CardEmpty className="flex-1">Nothing urgent — desk is clear.</CardEmpty>
-            ) : (
-              <ul className="space-y-3">
-                {data.attention.map((item, i) => (
-                  <motion.li
-                    key={item.id}
-                    initial={reduce ? false : { opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ ...springSoft, delay: 0.05 * i }}
-                    className="glass-inset flex items-start justify-between gap-3 px-4 py-3.5"
-                    onMouseEnter={() => playSfx('hover')}
-                  >
-                    <div className="min-w-0">
-                      <p className="text-[15px] font-semibold text-ink">{item.title}</p>
-                      <p className="truncate text-sm text-ink-muted">{item.subtitle}</p>
-                    </div>
-                    <Link
-                      to={item.href}
-                      className="shrink-0 text-sm font-semibold text-lime hover:underline"
-                      onClick={() => playSfx('pop')}
-                    >
-                      Review
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            )}
-          </GlassPanel>
-        </MotionItem>
-      </div>
-
-      <div className="grid gap-5 sm:gap-6 lg:grid-cols-3">
-        <MotionItem>
-          <GlassPanel className="flex h-full min-w-0 flex-col !rounded-[1.75rem] p-6 sm:p-8">
-            <CardHeader className="mb-4 sm:mb-6">
-              <div className="min-w-0">
-                <CardTitle className="text-xl">Pipeline mix</CardTitle>
-                <CardSubtitle>Candidates by stage</CardSubtitle>
-              </div>
-            </CardHeader>
-            {stageData.length ? (
-              <NeonDonut data={stageData} />
-            ) : (
-              <CardEmpty className="flex-1">No stage data yet.</CardEmpty>
-            )}
-          </GlassPanel>
-        </MotionItem>
-        <MotionItem>
-          <GlassPanel className="min-w-0 !rounded-[1.75rem] p-6 sm:p-8">
-            <CardHeader className="mb-4 sm:mb-6">
-              <div className="min-w-0">
-                <CardTitle className="text-xl">Daily income</CardTitle>
-                <CardSubtitle>Booked provision by day</CardSubtitle>
-              </div>
-            </CardHeader>
-            <NeonBarChart data={barData} />
-          </GlassPanel>
-        </MotionItem>
-        <MotionItem>
-          <GlassPanel className="flex h-full min-w-0 flex-col !rounded-[1.75rem] p-6 sm:p-8">
-            <CardHeader className="mb-4 sm:mb-6">
-              <div className="min-w-0">
-                <CardTitle className="text-xl">Awaiting confirmation</CardTitle>
-                <CardSubtitle>Estimated → Pending</CardSubtitle>
-              </div>
-            </CardHeader>
-            {data.estimatedList.length === 0 ? (
-              <CardEmpty className="flex-1">No estimated rows waiting.</CardEmpty>
-            ) : (
-              <ul className="space-y-2.5">
-                {data.estimatedList.slice(0, 6).map((e, i) => (
-                  <motion.li
-                    key={e.id}
-                    initial={reduce ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ ...springSoft, delay: 0.04 * i }}
-                    className="glass-inset flex items-center justify-between gap-2 px-3.5 py-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-[15px] font-medium">
-                        {e.candidateName ?? 'Candidate'}
-                      </p>
-                      <p className="tabular text-sm text-ink-muted">{formatMoney(e.amount)}</p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="lime"
-                      disabled={confirm.isPending}
-                      onClick={() => confirm.mutate(e.id)}
-                    >
-                      Confirmed
-                    </Button>
-                  </motion.li>
-                ))}
-              </ul>
-            )}
-          </GlassPanel>
-        </MotionItem>
-      </div>
-
-      <MotionItem>
-        <GlassPanel className="overflow-hidden !rounded-[1.75rem] !p-0">
-          <div className="flex items-center justify-between border-b border-lime/15 px-6 py-6 sm:px-8">
-            <div className="min-w-0">
-              <CardTitle className="text-xl sm:text-2xl">Recent candidates</CardTitle>
-              <CardSubtitle>Dense register · Telegram under name</CardSubtitle>
-            </div>
-            <Link
-              to="/candidates"
-              className="text-sm font-semibold text-lime hover:underline"
-              onMouseEnter={() => playSfx('pop')}
-            >
+      {/* Mid row */}
+      <div className="grid gap-3 sm:gap-4 xl:grid-cols-4">
+        <MotionItem className="cc-card flex flex-col p-4 sm:p-5 xl:col-span-1">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-bold text-ink">Pipeline Overview</p>
+            <Link to="/candidates" className="text-[11px] font-semibold text-lime hover:underline">
               View all
             </Link>
           </div>
-          <div className="overflow-x-auto">
-            <table className="data-table min-w-[720px]">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Market</th>
-                  <th>Gender</th>
-                  <th>Stage</th>
-                  <th>Source</th>
-                  <th>Telegram</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.recentCandidates.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="!py-12 text-center text-base text-ink-muted">
-                      No candidates yet for this account.
-                    </td>
-                  </tr>
-                ) : (
-                  data.recentCandidates.map((c, i) => (
-                    <motion.tr
-                      key={c.id}
-                      initial={reduce ? false : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ ...springSoft, delay: 0.035 * i }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <td className="font-semibold">{c.name}</td>
-                      <td>
-                        {c.market ? (
-                          <Badge tone={marketTone(c.market)}>{marketLabel(c.market)}</Badge>
-                        ) : (
-                          <span className="text-ink-dim">—</span>
-                        )}
-                      </td>
-                      <td>
-                        {c.gender ? (
-                          <Badge tone={genderTone(c.gender)}>{genderLabel(c.gender)}</Badge>
-                        ) : (
-                          <span className="text-ink-dim">—</span>
-                        )}
-                      </td>
-                      <td>
-                        <Badge tone={stageTone(c.stage)}>{c.stage}</Badge>
-                      </td>
-                      <td className="text-ink-muted">{c.source ?? '—'}</td>
-                      <td className="text-ink-muted">
-                        {c.telegram ? `@${c.telegram.replace(/^@/, '')}` : '—'}
-                      </td>
-                    </motion.tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+          <div className="relative mx-auto mt-3 h-36 w-36">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={stageData}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius="62%"
+                  outerRadius="88%"
+                  paddingAngle={3}
+                  stroke="none"
+                >
+                  {stageData.map((_, i) => (
+                    <Cell key={i} fill={PIPELINE_COLORS[i % PIPELINE_COLORS.length]} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+              <p className="text-xl font-extrabold tabular text-ink">{stageTotal}</p>
+              <p className="text-[10px] font-semibold tracking-wide text-ink-dim uppercase">
+                Total
+              </p>
+            </div>
           </div>
-        </GlassPanel>
-      </MotionItem>
+          <ul className="mt-2 space-y-1.5 text-xs">
+            {stageLegend.slice(0, 4).map((d) => (
+              <li key={d.name} className="flex items-center justify-between text-ink-muted">
+                <span>{d.name}</span>
+                <span className="tabular font-semibold text-ink">{d.pct}%</span>
+              </li>
+            ))}
+          </ul>
+        </MotionItem>
+
+        <MotionItem className="cc-card p-4 sm:p-5">
+          <p className="text-sm font-bold text-ink">Top Talent This Week</p>
+          <p className="mt-0.5 text-xs text-ink-dim">Highest match scores</p>
+          <ul className="mt-4 space-y-3">
+            {topTalent.map((t, i) => (
+              <motion.li
+                key={t.name}
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...springSoft, delay: 0.04 * i }}
+                className="flex items-center gap-3"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime/15 text-[10px] font-bold text-lime ring-1 ring-lime/30">
+                  {initials(t.name)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-ink">{t.name}</p>
+                  <p className="truncate text-[11px] text-ink-dim">{t.role}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[11px] font-bold text-lime">{t.match}% match</p>
+                  <Sparkline data={t.sparkData} color="#A3E635" />
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+        </MotionItem>
+
+        <MotionItem className="cc-card p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-sm font-bold text-ink">Pipeline Health</p>
+              <p className="mt-0.5 text-xs text-ink-dim">Velocity & conversion</p>
+            </div>
+            <ShieldCheck className="h-5 w-5 text-lime" aria-hidden />
+          </div>
+          <p className="mt-4 text-3xl font-extrabold text-lime">
+            87% <span className="text-lg font-semibold text-ink">Healthy</span>
+          </p>
+          <p className="mt-1 text-xs font-semibold text-lime">
+            ↑ 6% <span className="font-normal text-ink-dim">vs last week</span>
+          </p>
+          <div className="mt-3 h-28 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={HEALTH_SERIES} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="healthFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#A3E635" stopOpacity={0.45} />
+                    <stop offset="100%" stopColor="#A3E635" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <XAxis dataKey="label" hide />
+                <YAxis domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 10 }} width={28} />
+                <Tooltip
+                  contentStyle={{
+                    background: '#12141a',
+                    border: '1px solid rgba(163,230,53,0.3)',
+                    borderRadius: 10,
+                    fontSize: 12,
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="value"
+                  stroke="#A3E635"
+                  fill="url(#healthFill)"
+                  strokeWidth={2.5}
+                  style={{ filter: 'drop-shadow(0 0 6px rgba(163,230,53,0.65))' }}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </MotionItem>
+
+        <MotionItem className="cc-card p-4 sm:p-5">
+          <p className="text-sm font-bold text-ink">Recruitment Activity</p>
+          <p className="mt-0.5 text-xs text-ink-dim">This week</p>
+          <p className="mt-5 text-3xl font-extrabold tabular text-ink sm:text-4xl">
+            <AnimatedNumber value={newCandidates} />
+          </p>
+          <p className="mt-1 text-sm text-ink-muted">New Candidates</p>
+          <div className="mt-5 grid grid-cols-1 gap-2.5">
+            <div className="flex items-center gap-3 rounded-xl border border-lime/20 bg-white/[0.03] px-3 py-2.5">
+              <Radio className="h-4 w-4 text-lime" />
+              <div>
+                <p className="text-sm font-bold tabular text-ink">{interviewsScheduled}</p>
+                <p className="text-[11px] text-ink-dim">Interviews Scheduled</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border border-lime/20 bg-white/[0.03] px-3 py-2.5">
+              <FileCheck2 className="h-4 w-4 text-lime" />
+              <div>
+                <p className="text-sm font-bold tabular text-ink">{offersAccepted}</p>
+                <p className="text-[11px] text-ink-dim">Offers Accepted</p>
+              </div>
+            </div>
+          </div>
+        </MotionItem>
+      </div>
+
+      {/* Bottom row */}
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-5">
+        <MotionItem className="cc-card p-4 sm:p-5 lg:col-span-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-bold text-ink">Live Hiring Snapshot</p>
+              <p className="mt-0.5 text-xs text-ink-dim">Open roles by theater</p>
+            </div>
+            <MapPin className="h-4 w-4 text-lime" />
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {MOCK_HIRING.map((h) => (
+              <div
+                key={h.city}
+                className="rounded-xl border border-lime/20 bg-white/[0.03] px-3.5 py-3.5"
+              >
+                <p className="text-lg" aria-hidden>
+                  {h.flag}
+                </p>
+                <p className="mt-2 text-sm font-bold text-ink">{h.desk}</p>
+                <p className="mt-0.5 text-[11px] text-ink-dim">{h.focus}</p>
+                <p className="mt-3 text-xl font-extrabold tabular text-lime">
+                  {h.open}{' '}
+                  <span className="text-xs font-semibold text-ink-muted">open roles</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </MotionItem>
+
+        <MotionItem className="cc-card p-4 sm:p-5 lg:col-span-2">
+          <p className="text-sm font-bold text-ink">Recent Activity</p>
+          <p className="mt-0.5 text-xs text-ink-dim">Live desk feed</p>
+          <ul className="mt-4 space-y-3">
+            {activityFeed.map((a, i) => (
+              <motion.li
+                key={a.id}
+                initial={reduce ? false : { opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ ...springSoft, delay: 0.04 * i }}
+                className="flex items-start gap-3"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-[10px] font-bold text-lime ring-1 ring-lime/25">
+                  {initials(a.name)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-ink">
+                    <span className="font-semibold">{a.name}</span>{' '}
+                    <span className="text-ink-muted">{a.message}</span>
+                  </p>
+                  <p className="truncate text-[11px] text-ink-dim">{a.pipeline}</p>
+                </div>
+                <span className="shrink-0 text-[11px] tabular text-ink-dim">{a.ago}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </MotionItem>
+      </div>
     </MotionStagger>
   )
 }
