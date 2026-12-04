@@ -167,7 +167,7 @@ No object storage. Header search does not query. Never put `service_role` in `VI
 ## File map
 
 ```
-src/index.css                          → @theme tokens (#08080a / #A3E635 / lime-glow #BEF264) + bg-mesh / .glass-card / .command-hero / .cc-card / .glass-rail / .glass-header / header-pad / page-pad / brand-logo / nav-pill (#A3FF12) / table CSS
+src/index.css                          → @theme tokens (#08080a / #A3E635 / lime-glow #BEF264) + bg-mesh / .glass-card / .command-hero / .cc-card / .glass-rail / .glass-header / header-pad / page-pad / brand-logo / nav-pill (#A3FF12 + selected glow / press) / table CSS
 docs/glass-card-css.md                 → canonical frost snippets
 vendor/ybouane-liquidglass/            → @ybouane/liquidglass dist (Apple LiquidGlass skill; live on Modal glass only)
 src/lib/liquid-glass-runtime.ts        → WebGL slot pool + init/destroy helpers (Modal glass)
@@ -218,7 +218,7 @@ src/lib/types.ts
 src/lib/demo-data.ts                   → SPARK_SERIES shapes only (not KPI values)
 src/lib/parse-offer.ts
 src/lib/motion.ts                      → springSoft, springSnappy, fadeUp, fadeScale, stagger
-src/lib/slide-pill.ts                  → GSAP stretchy lime pill (hover+active, killTweens)
+src/lib/slide-pill.ts                  → GSAP stretchy lime pill via left/top/w/h (hover+active glow, killTweens)
 src/lib/sfx.ts                         → Web Audio, muted by default
 src/lib/utils.ts                       → cn, money, telegram handles
 docs/local-data.md                     → localStorage keys + export JSON + candidate fields + shared-desk note
@@ -235,7 +235,9 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 
 | Token | Where |
 | --- | --- |
-| GSAP slide-pill (lead 0.32s `power3.out`, trail 0.52s `power3.inOut`, killTweens) | Rail hovered or active item |
+| GSAP slide-pill (lead 0.28s `power2.out`, trail 0.42s `power2.inOut`, killTweens) | Rail hovered or active item |
+| `.nav-pill.is-selected` breathing neon glow / `.is-hover` soft bloom | Active route vs hover preview |
+| `.nav-item` press scale `0.965` (`:active` / `.is-pressed`) | Nav click feedback |
 | `.nav-item-icon` scale 1.08 / 1.06 | Focused / active nav icon |
 | `.nav-tooltip` 70ms in / 180ms out | Leftover CSS — rail is not collapsible |
 | Page `springSoft` y:14 in / y:-8 0.2s out (no CSS filter on wrapper) | `PageTransition` |
@@ -288,7 +290,7 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 11. **Vercel is a SPA, not an SSR host.** Keep `vercel.json` rewrites to `index.html`.
 12. **Overlays live on `document.body`.** Modal / Drawer at `z-[200]`. HeaderNotifications dropdown portals to `document.body` at `z-60` (do not clip it under the sticky header). Do not put CSS `filter` on `PageTransition`. Do not put `backdrop-blur` on the modal overlay. Framer blur on the **dialog panel** during open is the preview motion (opaque modals only; glass modals skip it).
 13. **Candidate delete is named + cascading.** Confirm modal must show the name. Cascade interviews and earnings; never delete the linked offer. Profile fields migrate; do not wipe older rows.
-14. **Nav pill follows hover and active.** Kill in-flight GSAP tweens. Pill fill is `#A3FF12`. Do not restore a collapse control.
+14. **Nav pill follows hover and active.** Kill in-flight GSAP tweens. Pill fill is lime around `#A3FF12` with selected breathing glow + press scale. Clear hover only when the pointer leaves the whole `<nav>` (not each row). Do not restore a collapse control.
 15. **Offer cards open a glass preview.** Edit/Delete on the card must `stopPropagation`. Preview uses `Modal` `wide` + `glass`.
 16. **Candidate market and gender are optional single-selects.** Values are `forex`/`chinese` and `male`/`female` (or null). Chips: lime Forex, cyan Chinese, cyan Male, magenta Female. Unset is a dim dash. Migrate unknown/missing to null; do not wipe older rows. Do not invent extra market or gender options.
 17. **Full desk is shared on this device.** Every signed-in role lists and mutates the same candidates / offers / interviews / earnings / activities. `userId` is creator attribution only (Admin per-seat counts). Do not restore `forUser` scoping. Deleting a seat must not wipe pipeline rows. Owner stays Protected; `MANAGEABLE_ROLES` never includes `owner`.

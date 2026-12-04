@@ -21,13 +21,13 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 - Pipeline: Screening → Interview → Offer → Accepted → Hired / Rejected.
 - Offers: Live / Paused / Closed; categories `forex` | `chinese`.
 - Auth is email/password. With hosted Supabase env set: shared cloud Auth + desk. Without: browser `localStorage` (PBKDF2) fallback.
-- Empty desk shows honest zeros on pipeline pages — never seeded demo KPIs as live money. Overview may fill Pedro’s command-center mock when the pipeline is empty.
+- Empty desk shows honest zeros on every page including Overview — never seeded demo KPIs, mock talent, or forced chrome badges.
 
 ## Capabilities
 
 | Module | What it does |
 |--------|----------------|
-| Overview | Command-center stage (hero KPIs, pipeline donut, top talent, health, hiring snapshot, activity). Empty pipeline fills mock chrome; not live income |
+| Overview | Command-center stage (hero KPIs, pipeline donut, top talent, health, hiring snapshot, activity). Empty pipeline stays at zeros with empty-desk banner |
 | Candidates | CRUD table + drawer; languages / market / gender; filters; schedule → calendar; named delete (cascades interviews + earnings); stage reconciles from latest interview on load |
 | Offers | Card grid with glass preview (linked candidates by `offerId`); OCR scan (tesseract.js); MyMemory translate; provision + Telegram |
 | Interviews | Upcoming / past lists; schedule against candidate / optional offer; past **Confirmed** (Estimated commission + Accepted) / **Declined** (Rejected); start alerts (~1 min before) |

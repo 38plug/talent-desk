@@ -45,6 +45,7 @@ export function AppShell() {
   const { profile, signOut } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
+  const [pressedKey, setPressedKey] = useState<string | null>(null)
   const [rangeOpen, setRangeOpen] = useState(false)
   const location = useLocation()
   const reduce = useReducedMotion()
@@ -118,10 +119,18 @@ export function AppShell() {
 
         <nav
           ref={navRef}
-          className="relative flex-1 space-y-0.5 overflow-y-auto overflow-x-visible px-2.5 py-4"
+          className="relative flex-1 space-y-0.5 overflow-y-auto px-3 py-4 [overflow-x:visible]"
           onMouseLeave={() => setHoveredKey(null)}
         >
-          <div ref={pillRef} className="nav-pill" aria-hidden />
+          <div
+            className={cn(
+              'nav-pill-glow',
+              focusKey === activeKey ? 'is-selected' : 'is-hover',
+            )}
+            aria-hidden
+          >
+            <div ref={pillRef} className="nav-pill" />
+          </div>
           {items.map((item) => {
             const Icon = ICONS[item.icon as keyof typeof ICONS]
             const isActive =
@@ -141,22 +150,36 @@ export function AppShell() {
                 }}
                 onClick={() => {
                   playSfx('bass')
+                  setPressedKey(null)
                   setMobileOpen(false)
                 }}
                 onMouseEnter={() => {
                   setHoveredKey(item.to)
                   if (!isActive) playSfx('pop')
                 }}
-                onMouseLeave={() => setHoveredKey(null)}
+                onPointerDown={(e) => {
+                  setPressedKey(item.to)
+                  try {
+                    e.currentTarget.setPointerCapture(e.pointerId)
+                  } catch {
+                    /* capture unsupported — :active CSS still covers press */
+                  }
+                }}
+                onPointerUp={() => setPressedKey((cur) => (cur === item.to ? null : cur))}
+                onPointerCancel={() => setPressedKey((cur) => (cur === item.to ? null : cur))}
+                onLostPointerCapture={() =>
+                  setPressedKey((cur) => (cur === item.to ? null : cur))
+                }
                 onFocus={() => setHoveredKey(item.to)}
-                onBlur={() => setHoveredKey((cur) => (cur === item.to ? null : cur))}
+                onBlur={() => {
+                  setHoveredKey((cur) => (cur === item.to ? null : cur))
+                  setPressedKey((cur) => (cur === item.to ? null : cur))
+                }}
                 className={cn(
                   'nav-item group relative z-10 flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm font-medium',
-                  isFocused && isActive
-                    ? 'text-canvas'
-                    : isFocused
-                      ? 'text-ink'
-                      : 'text-ink-muted',
+                  /* Focused rows sit on the lime pill — white label/icon per desk polish. */
+                  isFocused ? 'text-ink' : 'text-ink-muted',
+                  pressedKey === item.to && 'is-pressed',
                 )}
               >
                 <Icon
@@ -169,7 +192,7 @@ export function AppShell() {
                 />
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
                 {showBadge && badgeCandidates > 0 ? (
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold tabular text-ink-muted">
+                  <span className={cn('nav-item-badge', isFocused && 'is-on-pill')}>
                     {badgeCandidates}
                   </span>
                 ) : null}
