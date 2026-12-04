@@ -15,15 +15,17 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-[20px] border border-dashed border-border bg-surface/40 px-6 py-16 text-center',
+        'cc-card flex flex-col items-center justify-center border-dashed px-6 py-14 text-center sm:py-16',
         className,
       )}
     >
-      <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-violet-glow">
+      <p className="mb-1 text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
         {APP_NAME}
       </p>
-      <h3 className="text-lg font-bold text-ink">{title}</h3>
-      {description ? <p className="mt-2 max-w-sm text-sm text-ink-muted">{description}</p> : null}
+      <h3 className="text-lg font-extrabold tracking-tight text-ink">{title}</h3>
+      {description ? (
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">{description}</p>
+      ) : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   )
@@ -33,7 +35,7 @@ export function Spinner({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'h-8 w-8 animate-spin rounded-full border-2 border-violet/30 border-t-cyan',
+        'h-8 w-8 animate-spin rounded-full border-2 border-lime/25 border-t-lime',
         className,
       )}
       role="status"

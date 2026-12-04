@@ -14,6 +14,7 @@ import {
   Textarea,
   stageTone,
 } from '@/components/ui'
+import { CommandHero, DeskToolbar, PageStage } from '@/components/desk/PageChrome'
 import { DeskTotalsStrip } from '@/components/desk/DeskTotalsStrip'
 import {
   deleteInterview,
@@ -172,11 +173,26 @@ export function InterviewsPage() {
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-5">
+    <PageStage>
+      <CommandHero
+        kicker="Interviews"
+        title={
+          <>
+            Schedule & <span className="text-[#A3FF12] text-glow-lime">decide</span>
+          </>
+        }
+        description="Upcoming slots, past decisions, and Confirmed / Declined outcomes. Commission estimates stay tied to real offers."
+        action={
+          <Button onClick={() => setOpen(true)}>
+            <Plus className="h-4 w-4" /> Schedule
+          </Button>
+        }
+      />
+
       <DeskTotalsStrip />
 
       {showNotifPrompt ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-[16px] border border-lime/30 bg-lime/10 px-4 py-3 text-sm text-ink">
+        <div className="cc-card flex flex-wrap items-center gap-3 border-lime/35 px-4 py-3 text-sm text-ink">
           <Bell className="h-4 w-4 shrink-0 text-lime" aria-hidden />
           <p className="min-w-0 flex-1 text-ink-muted">
             Allow system notifications so computer and phone browsers can alert you when an interview
@@ -198,7 +214,7 @@ export function InterviewsPage() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <DeskToolbar>
         <div className="pill-toggle inline-flex">
           {(['upcoming' as const, 'past' as const]).map((t) => (
             <button
@@ -214,14 +230,11 @@ export function InterviewsPage() {
         </div>
         <Link
           to="/calendar"
-          className="ml-auto inline-flex h-10 items-center gap-2 rounded-[12px] border border-border px-3 text-sm font-semibold text-ink-muted hover:border-lime/40 hover:text-lime"
+          className="ml-auto inline-flex h-10 items-center gap-2 rounded-[12px] border border-lime/25 px-3 text-sm font-semibold text-ink-muted hover:border-lime/40 hover:text-lime"
         >
           <CalendarDays className="h-4 w-4" /> Calendar
         </Link>
-        <Button onClick={() => setOpen(true)}>
-          <Plus className="h-4 w-4" /> Schedule
-        </Button>
-      </div>
+      </DeskToolbar>
 
       {actionError ? <p className="text-sm text-rose">{actionError}</p> : null}
 
@@ -249,7 +262,7 @@ export function InterviewsPage() {
             const showDecide = tab === 'past' && !decided
 
             return (
-              <li key={i.id} className="card-surface flex flex-wrap items-center gap-3 !p-4">
+              <li key={i.id} className="cc-card flex flex-wrap items-center gap-3 !p-4">
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{cand?.name ?? 'Candidate'}</p>
                   <p className="text-sm text-ink-muted">{offer?.title ?? 'No offer linked'}</p>
@@ -377,6 +390,6 @@ export function InterviewsPage() {
           </div>
         </form>
       </Modal>
-    </div>
+    </PageStage>
   )
 }

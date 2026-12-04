@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { LogOut, MessageCircle, Search, Send, UserPlus, Users } from 'lucide-react'
+import { CommandHero, PageStage } from '@/components/desk/PageChrome'
 import { Button, EmptyState, Input, Label, PageLoader } from '@/components/ui'
 import { fetchCandidates } from '@/lib/api'
 import { NewMessage } from 'teleproto/events'
@@ -442,8 +443,17 @@ export function TelegramPage() {
 
   if (step !== 'ready') {
     return (
-      <div className="mx-auto max-w-lg space-y-5">
-        <div className="rounded-[16px] border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-ink-muted">
+      <PageStage className="mx-auto max-w-lg">
+        <CommandHero
+          kicker="Talent Pool"
+          title={
+            <>
+              Personal <span className="text-[#A3FF12] text-glow-lime">Telegram</span>
+            </>
+          }
+          description="MTProto user client — not a bot. Session stays in this browser; credentials are never committed."
+        />
+        <div className="cc-card border-amber/40 px-4 py-3 text-sm text-ink-muted">
           Personal Telegram login uses Telegram’s client API (not a bot). Session stays in this
           browser. Unofficial clients can risk account limits — use your own api_id / api_hash from{' '}
           <a
@@ -458,7 +468,7 @@ export function TelegramPage() {
         </div>
 
         {step === 'creds' ? (
-          <form className="card-surface space-y-3 !p-5" onSubmit={onSaveCreds}>
+          <form className="cc-card space-y-3 !p-5" onSubmit={onSaveCreds}>
             <h2 className="text-lg font-bold text-ink">Connect Telegram API</h2>
             <p className="text-sm text-ink-muted">
               Create an application under API development tools, then paste api_id and api_hash. You
@@ -490,7 +500,7 @@ export function TelegramPage() {
         ) : null}
 
         {step === 'phone' ? (
-          <form className="card-surface space-y-3 !p-5" onSubmit={submitPhone}>
+          <form className="cc-card space-y-3 !p-5" onSubmit={submitPhone}>
             <h2 className="text-lg font-bold text-ink">Phone number</h2>
             <p className="text-sm text-ink-muted">International format, e.g. +855…</p>
             <Input
@@ -508,7 +518,7 @@ export function TelegramPage() {
         ) : null}
 
         {step === 'code' ? (
-          <form className="card-surface space-y-3 !p-5" onSubmit={submitCode}>
+          <form className="cc-card space-y-3 !p-5" onSubmit={submitCode}>
             <h2 className="text-lg font-bold text-ink">Login code</h2>
             <p className="text-sm text-ink-muted">
               Check Telegram on your other devices (app code) or SMS.
@@ -522,7 +532,7 @@ export function TelegramPage() {
         ) : null}
 
         {step === 'password' ? (
-          <form className="card-surface space-y-3 !p-5" onSubmit={submitPassword}>
+          <form className="cc-card space-y-3 !p-5" onSubmit={submitPassword}>
             <h2 className="text-lg font-bold text-ink">Two-step password</h2>
             <Input
               type="password"
@@ -536,15 +546,17 @@ export function TelegramPage() {
             </Button>
           </form>
         ) : null}
-      </div>
+      </PageStage>
     )
   }
 
   return (
-    <div className="flex h-[calc(100vh-8.5rem)] min-h-[420px] flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-3">
+    <PageStage className="flex h-[calc(100vh-8.5rem)] min-h-[420px] flex-col gap-3">
+      <div className="cc-card flex flex-wrap items-center gap-3 p-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-lime uppercase">Telegram</p>
+          <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+            Talent Pool
+          </p>
           <p className="truncate text-sm text-ink-muted">{meLabel ?? 'Connected'}</p>
         </div>
         <Button
@@ -562,7 +574,7 @@ export function TelegramPage() {
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[300px_minmax(0,1fr)_240px]">
         {/* Dialogs */}
-        <aside className="card-surface flex min-h-0 flex-col !p-0">
+        <aside className="cc-card flex min-h-0 flex-col !p-0">
           <div className="space-y-2 border-b border-border p-3">
             <div
               role="tablist"
@@ -660,7 +672,7 @@ export function TelegramPage() {
         </aside>
 
         {/* Messages */}
-        <section className="card-surface flex min-h-0 flex-col !p-0">
+        <section className="cc-card flex min-h-0 flex-col !p-0">
           {active ? (
             <>
               <header className="border-b border-border px-4 py-3">
@@ -736,7 +748,7 @@ export function TelegramPage() {
         </section>
 
         {/* Candidate side panel */}
-        <aside className="card-surface hidden min-h-0 flex-col gap-3 !p-4 lg:flex">
+        <aside className="cc-card hidden min-h-0 flex-col gap-3 !p-4 lg:flex">
           <p className="text-[11px] font-semibold tracking-[0.16em] text-lime uppercase">
             Candidate
           </p>
@@ -773,6 +785,6 @@ export function TelegramPage() {
           )}
         </aside>
       </div>
-    </div>
+    </PageStage>
   )
 }

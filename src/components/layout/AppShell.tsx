@@ -72,16 +72,14 @@ export function AppShell() {
     )?.to ?? '/'
 
   const focusKey = hoveredKey ?? activeKey
-  /** Mock SoT uses Alex Morgan; keep that identity on Overview chrome. */
-  const displayName = isOverview ? 'Alex Morgan' : profile?.fullName || 'Alex Morgan'
-  const displayRole = isOverview
-    ? 'Recruiting Director'
-    : profile?.role === 'owner' || profile?.role === 'admin'
+  const displayName = profile?.fullName?.trim() || profile?.email || 'Operator'
+  const displayRole =
+    profile?.role === 'owner' || profile?.role === 'admin'
       ? 'Recruiting Director'
       : profile?.role
         ? profile.role.charAt(0).toUpperCase() + profile.role.slice(1)
-        : 'Recruiting Director'
-  const badgeCandidates = candidateCount > 0 ? candidateCount : 248
+        : 'Recruiter'
+  const badgeCandidates = candidateCount
 
   useLayoutEffect(() => {
     const box = navRef.current
@@ -170,7 +168,7 @@ export function AppShell() {
                   aria-hidden
                 />
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                {showBadge ? (
+                {showBadge && badgeCandidates > 0 ? (
                   <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold tabular text-ink-muted">
                     {badgeCandidates}
                   </span>
@@ -252,65 +250,62 @@ export function AppShell() {
             <Menu className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1 overflow-hidden">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#A3FF12] uppercase">
+              {APP_NAME}
+            </p>
             <h1 className="truncate text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
               {isOverview ? 'Overview' : pageTitle}
             </h1>
-            {isOverview ? (
-              <p className="mt-0.5 truncate text-xs text-ink-muted sm:text-sm">
-                Real-time forex recruiting command center
-              </p>
-            ) : (
-              <p className="floating-label truncate text-[10px] tracking-[0.2em] uppercase">
-                {APP_NAME}
-              </p>
-            )}
+            <p className="mt-0.5 truncate text-xs text-ink-muted sm:text-sm">
+              {isOverview
+                ? 'Real-time forex recruiting command center'
+                : 'Shared desk · live glass command surface'}
+            </p>
           </div>
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             {isOverview ? (
-              <>
-                <div className="relative hidden sm:block">
-                  <button
-                    type="button"
-                    className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-ink"
-                    onClick={() => {
-                      playSfx('pop')
-                      setRangeOpen((o) => !o)
-                    }}
-                  >
-                    Last 24 Hours <ChevronDown className="h-3.5 w-3.5" />
-                  </button>
-                  {rangeOpen ? (
-                    <div className="cc-card absolute right-0 z-30 mt-1 min-w-[9rem] py-1 text-xs">
-                      {['Last 24 Hours', 'Last 7 Days', 'Last 30 Days'].map((label) => (
-                        <button
-                          key={label}
-                          type="button"
-                          className="block w-full px-3 py-2 text-left text-ink-muted hover:bg-white/5 hover:text-lime"
-                          onClick={() => {
-                            setRangeOpen(false)
-                            playSfx('tap')
-                          }}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
+              <div className="relative hidden sm:block">
                 <button
                   type="button"
-                  className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-lime"
+                  className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-ink"
                   onClick={() => {
-                    playSfx('thud')
-                    window.location.reload()
+                    playSfx('pop')
+                    setRangeOpen((o) => !o)
                   }}
                 >
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Refresh</span>
+                  Last 24 Hours <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-              </>
+                {rangeOpen ? (
+                  <div className="cc-card absolute right-0 z-30 mt-1 min-w-[9rem] py-1 text-xs">
+                    {['Last 24 Hours', 'Last 7 Days', 'Last 30 Days'].map((label) => (
+                      <button
+                        key={label}
+                        type="button"
+                        className="block w-full px-3 py-2 text-left text-ink-muted hover:bg-white/5 hover:text-lime"
+                        onClick={() => {
+                          setRangeOpen(false)
+                          playSfx('tap')
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             ) : null}
-            <HeaderNotifications forceBadge={isOverview ? 3 : undefined} />
+            <button
+              type="button"
+              className="cc-card flex h-9 items-center gap-1.5 px-3 text-xs font-semibold text-ink-muted hover:text-lime"
+              onClick={() => {
+                playSfx('thud')
+                window.location.reload()
+              }}
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Refresh</span>
+            </button>
+            <HeaderNotifications />
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime/20 text-[11px] font-bold text-lime ring-2 ring-lime/50 sm:h-10 sm:w-10 sm:text-xs">
               {initials(displayName)}
             </div>

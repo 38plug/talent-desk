@@ -57,9 +57,14 @@ export function RegisterPage() {
         animate="show"
       >
         <motion.div variants={reduce ? undefined : fadeUp}>
-          <h2 className="text-lg font-bold">Create account</h2>
-          <p className="floating-label mt-1 text-xs">
-            Limited desk — max {MAX_ACCOUNTS} seats · {APP_NAME}
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-extrabold tracking-tight">Create account</h2>
+            <span className="rounded-full border border-lime/40 bg-[#A3FF12]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#A3FF12] uppercase">
+              {APP_NAME}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-ink-muted">
+            Limited desk — max {MAX_ACCOUNTS} seats. Empty pipeline until you add real rows.
           </p>
         </motion.div>
         <motion.div variants={reduce ? undefined : fadeUp}>

@@ -60,7 +60,7 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 3. History is never lost: stage changes write activity; candidate delete is named and cascading (offers stay).
 4. Dense information stays scannable under time pressure.
 5. Account scarcity is deliberate; do not hide the four-seat cap.
-6. Empty desks stay empty of live money — no fake demo income. Overview mock fill is chrome only.
+6. Empty desks stay empty — no fake demo income, mock talent, or forced chrome badges on any page.
 7. Interview decisions and schedule keep STAGE honest without manual retagging.
 
 ## Accessibility

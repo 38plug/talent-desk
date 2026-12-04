@@ -23,6 +23,7 @@ import {
   ScheduleInterviewModal,
   type ScheduleInterviewSeed,
 } from '@/components/interviews/ScheduleInterviewModal'
+import { CommandHero, DeskToolbar, PageStage } from '@/components/desk/PageChrome'
 import { Badge, Button, PageLoader } from '@/components/ui'
 import { fetchCandidates, fetchInterviews, fetchOffers } from '@/lib/api'
 import { localDayAtHour } from '@/lib/datetime'
@@ -115,8 +116,23 @@ export function InterviewCalendarPage() {
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <PageStage>
+      <CommandHero
+        kicker="Client Briefs"
+        title={
+          <>
+            Interview <span className="text-[#A3FF12] text-glow-lime">calendar</span>
+          </>
+        }
+        description="Month, week, and day views of real scheduledAt slots. Empty calendar means nothing booked yet."
+        action={
+          <Button onClick={() => openCreate(cursor)}>
+            <Plus className="h-4 w-4" /> Schedule
+          </Button>
+        }
+      />
+
+      <DeskToolbar>
         <div className="pill-toggle inline-flex">
           {(['month', 'week', 'day'] as const).map((t) => (
             <button
@@ -156,13 +172,10 @@ export function InterviewCalendarPage() {
           </Button>
         </div>
         <h2 className="text-lg font-extrabold tracking-tight text-ink sm:text-xl">{heading}</h2>
-        <Button className="ml-auto" onClick={() => openCreate(cursor)}>
-          <Plus className="h-4 w-4" /> Schedule
-        </Button>
-      </div>
+      </DeskToolbar>
 
       {view === 'month' ? (
-        <div className="card-surface overflow-hidden !p-0">
+        <div className="cc-card overflow-hidden !p-0">
           <div className="grid grid-cols-7 border-b border-border bg-white/[0.02] text-center text-[10px] font-bold tracking-[0.14em] text-ink-dim uppercase">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
               <div key={d} className="px-2 py-2.5">
@@ -288,7 +301,7 @@ export function InterviewCalendarPage() {
         }}
         seed={seed}
       />
-    </div>
+    </PageStage>
   )
 }
 
@@ -310,7 +323,7 @@ function WeekOrDayGrid({
   single?: boolean
 }) {
   return (
-    <div className="card-surface overflow-x-auto !p-0">
+    <div className="cc-card overflow-x-auto !p-0">
       <div
         className="grid min-w-[640px]"
         style={{ gridTemplateColumns: single ? '4rem 1fr' : `4rem repeat(${days.length}, minmax(0, 1fr))` }}

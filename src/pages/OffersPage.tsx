@@ -17,6 +17,7 @@ import {
   stageTone,
 } from '@/components/ui'
 import { useAuth } from '@/auth/AuthProvider'
+import { CommandHero, DeskToolbar, PageStage } from '@/components/desk/PageChrome'
 import { DeskTotalsStrip } from '@/components/desk/DeskTotalsStrip'
 import {
   canManagePipeline,
@@ -186,10 +187,38 @@ export function OffersPage() {
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-5">
+    <PageStage>
+      <CommandHero
+        kicker="Recruitment Pipelines"
+        title={
+          <>
+            Live <span className="text-[#A3FF12] text-glow-lime">offer desks</span>
+          </>
+        }
+        description="Forex and Chinese packages on glass cards. Scan a screenshot or post manually — nothing is seeded."
+        action={
+          canEdit ? (
+            <>
+              <Button variant="glass" onClick={() => setScanOpen(true)}>
+                <ScanLine className="h-4 w-4" /> Scan offer
+              </Button>
+              <Button
+                onClick={() => {
+                  setEditId(undefined)
+                  setForm(blank())
+                  setFormOpen(true)
+                }}
+              >
+                <Plus className="h-4 w-4" /> Post offer
+              </Button>
+            </>
+          ) : undefined
+        }
+      />
+
       <DeskTotalsStrip />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <DeskToolbar>
         <Select
           className="w-40"
           value={filter}
@@ -199,25 +228,7 @@ export function OffersPage() {
           <option value="forex">Forex</option>
           <option value="chinese">Chinese</option>
         </Select>
-        {canEdit ? (
-          <div className="ml-auto flex gap-2">
-            <Button variant="glass" onClick={() => setScanOpen(true)}>
-              <ScanLine className="h-4 w-4" /> Scan offer
-            </Button>
-            <Button
-              onClick={() => {
-                setEditId(undefined)
-                setForm(blank())
-                setFormOpen(true)
-              }}
-            >
-              <Plus className="h-4 w-4" /> Post offer
-            </Button>
-          </div>
-        ) : (
-          <div className="ml-auto" />
-        )}
-      </div>
+      </DeskToolbar>
 
       {filtered.length === 0 ? (
         <EmptyState
@@ -239,7 +250,7 @@ export function OffersPage() {
               role="button"
               tabIndex={0}
               aria-label={`Preview offer ${o.title}`}
-              className="card-surface flex cursor-pointer flex-col gap-3 !p-4 transition-[border-color,box-shadow] hover:border-lime/25 hover:shadow-[0_0_0_1px_rgb(198_244_50/0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+              className="cc-card flex cursor-pointer flex-col gap-3 !p-4 transition-[border-color,box-shadow] hover:border-lime/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
               onClick={() => setPreviewOffer(o)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -372,7 +383,7 @@ export function OffersPage() {
           ) : null}
         </div>
       </Modal>
-    </div>
+    </PageStage>
   )
 }
 

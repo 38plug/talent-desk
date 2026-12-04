@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Check, Download, Plus, Trash2 } from 'lucide-react'
+import { CommandHero, DeskToolbar, MetricTile, PageStage } from '@/components/desk/PageChrome'
 import {
   Badge,
   Button,
@@ -138,24 +139,30 @@ export function EarningsPage() {
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {(
-          [
-            ['Awaiting (Estimated)', totals.estimated, 'violet'],
-            ['Pending income', totals.pending, 'cyan'],
-            ['Paid', totals.paid, 'emerald'],
-            ['Overdue', totals.overdue, 'rose'],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="card-surface !p-4">
-            <p className="text-xs text-ink-muted">{label}</p>
-            <p className="mt-1 text-2xl font-bold tabular">{formatMoney(value)}</p>
-          </div>
-        ))}
-      </div>
+    <PageStage>
+      <CommandHero
+        kicker="Analytics"
+        title={
+          <>
+            Provision <span className="text-[#A3FF12] text-glow-lime">ledger</span>
+          </>
+        }
+        description="Estimated → Pending → Paid on the shared desk. Empty ledger stays at zero — no demo rows."
+        action={
+          <Button onClick={() => setOpen(true)}>
+            <Plus className="h-4 w-4" /> Add earning
+          </Button>
+        }
+      >
+        <div className="grid grid-cols-2 gap-2">
+          <MetricTile label="Estimated" value={formatMoney(totals.estimated)} />
+          <MetricTile label="Pending" value={formatMoney(totals.pending)} />
+          <MetricTile label="Paid" value={formatMoney(totals.paid)} />
+          <MetricTile label="Overdue" value={formatMoney(totals.overdue)} />
+        </div>
+      </CommandHero>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <DeskToolbar>
         <Select
           className="w-44"
           value={statusFilter}
@@ -171,10 +178,7 @@ export function EarningsPage() {
         <Button variant="glass" onClick={exportCsv}>
           <Download className="h-4 w-4" /> Export CSV
         </Button>
-        <Button className="ml-auto" onClick={() => setOpen(true)}>
-          <Plus className="h-4 w-4" /> Add earning
-        </Button>
-      </div>
+      </DeskToolbar>
 
       {filtered.length === 0 ? (
         <EmptyState
@@ -187,7 +191,7 @@ export function EarningsPage() {
           }
         />
       ) : (
-        <div className="card-surface overflow-hidden !p-0">
+        <div className="cc-card overflow-hidden !p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="bg-white/[0.02] text-xs uppercase tracking-wide text-ink-dim">
@@ -342,6 +346,6 @@ export function EarningsPage() {
           </div>
         </form>
       </Modal>
-    </div>
+    </PageStage>
   )
 }

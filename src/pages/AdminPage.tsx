@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { CommandHero, MetricTile, PageStage } from '@/components/desk/PageChrome'
 import {
   Badge,
   Button,
@@ -134,31 +135,34 @@ export function AdminPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="!p-4">
-          <p className="text-xs text-ink-muted">Seats used</p>
-          <p className="text-2xl font-bold tabular">
-            {data.seatsUsed}/{data.seatsMax || MAX_ACCOUNTS}
-          </p>
-          <p className="text-xs text-ink-dim">Owner excluded from cap</p>
-        </Card>
-        <Card className="!p-4">
-          <p className="text-xs text-ink-muted">Accounts</p>
-          <p className="text-2xl font-bold tabular">{data.accounts}</p>
-        </Card>
-        <Card className="!p-4">
-          <p className="text-xs text-ink-muted">Pipeline rows</p>
-          <p className="text-2xl font-bold tabular">
-            {data.candidates}c · {data.offers}o · {data.interviews}i
-          </p>
-        </Card>
-        <Card className="!p-4">
-          <p className="text-xs text-ink-muted">Estimated (aggregate)</p>
-          <p className="text-2xl font-bold tabular">${data.estimated}</p>
-          <p className="text-xs text-ink-dim">Shared desk aggregate</p>
-        </Card>
-      </div>
+    <PageStage>
+      <CommandHero
+        kicker="Reports"
+        title={
+          <>
+            Seats & <span className="text-[#A3FF12] text-glow-lime">access</span>
+          </>
+        }
+        description="Real registered accounts only. Cap is four non-owner seats — nothing is invented for demo."
+      >
+        <div className="grid grid-cols-2 gap-2">
+          <MetricTile
+            label="Seats used"
+            value={`${data.seatsUsed}/${data.seatsMax || MAX_ACCOUNTS}`}
+            hint="Owner excluded from cap"
+          />
+          <MetricTile label="Accounts" value={data.accounts} />
+          <MetricTile
+            label="Pipeline"
+            value={`${data.candidates}c · ${data.offers}o · ${data.interviews}i`}
+          />
+          <MetricTile
+            label="Estimated"
+            value={`$${data.estimated}`}
+            hint="Shared desk aggregate"
+          />
+        </div>
+      </CommandHero>
 
       {actionError ? (
         <div className="rounded-xl border border-rose/30 bg-rose/10 px-3 py-2 text-sm text-rose">
@@ -417,6 +421,6 @@ export function AdminPage() {
           </div>
         </form>
       </Modal>
-    </div>
+    </PageStage>
   )
 }
