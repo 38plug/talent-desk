@@ -1,8 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { APP_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import {
+  TD_LOCKUP_VIEWBOX,
+  TD_MARK_HEIGHT,
+  TD_MARK_VIEWBOX,
+  TD_MARK_WIDTH,
+  TD_PATH_D,
+  TD_PATH_T,
+} from '@/components/brand/tdMarkPaths'
 
-/** Height-driven sizes — lockup is wide; mark stays square. */
 const LOCKUP_SIZES = {
   sm: { className: 'h-9 w-auto', height: 36 },
   md: { className: 'h-14 w-auto', height: 56 },
@@ -25,9 +32,18 @@ type BrandLogoProps = {
   decorative?: boolean
 }
 
+function TdMonogram({ className }: { className?: string }) {
+  return (
+    <g fill="currentColor" className={className}>
+      <path d={TD_PATH_T} />
+      <path d={TD_PATH_D} />
+    </g>
+  )
+}
+
 /**
- * Neon TD + Talent Desk mark — lime glow + depth shadow, hover lift/shine.
- * Lockup: `/brand/td-lockup-*.png` · Mark: `/brand/td-mark-*.png`
+ * Crisp neon TD + Talent Desk mark — SVG vectors (no soft PNG upscale).
+ * Lime glow via `.brand-logo` CSS drop-shadow.
  */
 export function BrandLogo({
   size = 'sm',
@@ -40,11 +56,12 @@ export function BrandLogo({
   const isLockup = variant === 'lockup'
   const lockup = LOCKUP_SIZES[size]
   const mark = MARK_SIZES[size]
+  const label = decorative ? undefined : `${APP_NAME} logo`
 
   return (
     <motion.div
       className={cn(
-        'brand-logo relative shrink-0',
+        'brand-logo relative shrink-0 text-[#A3FF12]',
         isLockup ? lockup.className : mark.className,
         isLockup && 'brand-logo--lockup',
         className,
@@ -77,28 +94,50 @@ export function BrandLogo({
       }
     >
       {isLockup ? (
-        <img
-          src="/brand/td-lockup-md.png"
-          srcSet="/brand/td-lockup-sm.png 141w, /brand/td-lockup-md.png 197w, /brand/td-lockup-lg.png 282w"
-          sizes={`${lockup.height * 3.5}px`}
+        <svg
+          viewBox={TD_LOCKUP_VIEWBOX}
           height={lockup.height}
-          alt={decorative ? '' : `${APP_NAME} logo`}
+          className="brand-logo-img h-full w-auto max-w-none select-none"
+          role={decorative ? 'presentation' : 'img'}
           aria-hidden={decorative || undefined}
-          draggable={false}
-          className="brand-logo-img h-full w-auto max-w-none select-none object-contain object-left"
-        />
+          aria-label={label}
+        >
+          <TdMonogram />
+          <rect
+            x={TD_MARK_WIDTH + 5}
+            y={TD_MARK_HEIGHT - 15}
+            width={11}
+            height={5}
+            rx={1}
+            fill="currentColor"
+          />
+          <text
+            x={TD_MARK_WIDTH + 26}
+            y={TD_MARK_HEIGHT * 0.655}
+            fill="currentColor"
+            style={{
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              fontSize: 36,
+              fontWeight: 600,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            Talent Desk
+          </text>
+        </svg>
       ) : (
-        <img
-          src="/brand/td-mark-256.png"
-          srcSet="/brand/td-mark-128.png 128w, /brand/td-mark-256.png 256w, /brand/td-mark-512.png 512w"
-          sizes={`${mark.dim}px`}
+        <svg
+          viewBox={TD_MARK_VIEWBOX}
           width={mark.dim}
           height={mark.dim}
-          alt={decorative ? '' : `${APP_NAME} logo`}
+          className="brand-logo-img h-full w-full select-none"
+          role={decorative ? 'presentation' : 'img'}
           aria-hidden={decorative || undefined}
-          draggable={false}
-          className="brand-logo-img h-full w-full select-none object-contain"
-        />
+          aria-label={label}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <TdMonogram />
+        </svg>
       )}
       {!reduce ? <span className="brand-logo-shine" aria-hidden /> : null}
     </motion.div>
