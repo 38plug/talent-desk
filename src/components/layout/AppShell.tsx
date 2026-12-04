@@ -159,7 +159,7 @@ export function AppShell() {
                 className={cn(
                   'nav-item group relative z-10 flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm font-medium',
                   isFocused && isActive
-                    ? 'text-lime'
+                    ? 'text-canvas'
                     : isFocused
                       ? 'text-ink'
                       : 'text-ink-muted',
@@ -170,7 +170,6 @@ export function AppShell() {
                     'nav-item-icon h-4 w-4 shrink-0',
                     isFocused && 'is-focused',
                     isActive && isFocused && 'is-active',
-                    isActive && isFocused && 'text-lime',
                   )}
                   aria-hidden
                 />

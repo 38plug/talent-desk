@@ -430,12 +430,11 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: transparent;
-    border: 1.5px solid #a3ff12;
+    background: #a3ff12;
     border-radius: 14px;
     box-shadow:
-      0 0 18px rgb(163 255 18 / 0.45),
-      inset 0 0 18px rgb(163 230 53 / 0.08);
+      0 0 24px rgb(163 255 18 / 0.55),
+      0 0 8px rgb(163 230 53 / 0.4);
     pointer-events: none;
     z-index: 0;
     will-change: clip-path;
