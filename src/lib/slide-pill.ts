@@ -1,14 +1,11 @@
 import gsap from 'gsap'
 
+/** Absolute edges relative to the nav box (not CSS insets). */
 type Edges = { l: number; r: number; t: number; b: number }
 
 type PillEl = HTMLElement & {
   __pillEdges?: Edges
   __pillAnim?: Edges
-}
-
-function clip(st: Edges) {
-  return `inset(${st.t}px ${st.r}px ${st.b}px ${st.l}px round 14px)`
 }
 
 function measure(el: HTMLElement, box: HTMLElement): Edges {
@@ -17,15 +14,27 @@ function measure(el: HTMLElement, box: HTMLElement): Edges {
   return {
     l: elRect.left - boxRect.left,
     t: elRect.top - boxRect.top,
-    r: boxRect.right - elRect.right,
-    b: boxRect.bottom - elRect.bottom,
+    r: elRect.right - boxRect.left,
+    b: elRect.bottom - boxRect.top,
   }
 }
 
+function paint(pill: HTMLElement, st: Edges) {
+  gsap.set(pill, {
+    left: st.l,
+    top: st.t,
+    width: Math.max(0, st.r - st.l),
+    height: Math.max(0, st.b - st.t),
+    right: 'auto',
+    bottom: 'auto',
+  })
+}
+
 /**
- * Stretchy sliding pill — lead edge snaps ahead, trail catches up
- * (reel-matched lime indicator). Kills in-flight tweens so rapid hover
- * never snaps or stacks.
+ * Stretchy sliding pill — lead edge snaps ahead, trail catches up.
+ * Animates left/top/width/height from absolute edges (not clip-path) so
+ * neon box-shadow bloom is not clipped. Kills in-flight tweens so rapid
+ * hover never stacks.
  */
 export function slidePill(
   pill: HTMLElement,
@@ -40,13 +49,7 @@ export function slidePill(
     if (node.__pillAnim) gsap.killTweensOf(node.__pillAnim)
     gsap.killTweensOf(pill)
     node.__pillEdges = to
-    gsap.set(pill, {
-      width: '100%',
-      height: '100%',
-      left: 0,
-      top: 0,
-      clipPath: clip(to),
-    })
+    paint(pill, to)
     return
   }
 
@@ -72,40 +75,30 @@ export function slidePill(
     trailKey = fwd ? 't' : 'b'
   }
 
-  const paint = () => {
-    gsap.set(pill, { clipPath: clip(st) })
-  }
-
-  gsap.set(pill, {
-    width: '100%',
-    height: '100%',
-    left: 0,
-    top: 0,
-  })
-
-  paint()
+  const redraw = () => paint(pill, st)
+  paint(pill, st)
 
   // Lead edge races ahead; trail follows with a softer catch-up (stretch).
   gsap.to(st, {
     [leadKey]: to[leadKey],
-    duration: 0.32,
-    ease: 'power3.out',
-    onUpdate: paint,
+    duration: 0.28,
+    ease: 'power2.out',
+    onUpdate: redraw,
   })
   gsap.to(st, {
     [trailKey]: to[trailKey],
-    duration: 0.52,
-    ease: 'power3.inOut',
-    onUpdate: paint,
+    duration: 0.42,
+    ease: 'power2.inOut',
+    onUpdate: redraw,
   })
 
   const others = (['l', 'r', 't', 'b'] as const).filter((k) => k !== leadKey && k !== trailKey)
   for (const k of others) {
     gsap.to(st, {
       [k]: to[k],
-      duration: 0.38,
-      ease: 'power3.out',
-      onUpdate: paint,
+      duration: 0.34,
+      ease: 'power2.out',
+      onUpdate: redraw,
     })
   }
 }
@@ -116,11 +109,5 @@ export function setPillImmediate(pill: HTMLElement, el: HTMLElement, box: HTMLEl
   gsap.killTweensOf(pill)
   const to = measure(el, box)
   node.__pillEdges = to
-  gsap.set(pill, {
-    width: '100%',
-    height: '100%',
-    left: 0,
-    top: 0,
-    clipPath: clip(to),
-  })
+  paint(pill, to)
 }
