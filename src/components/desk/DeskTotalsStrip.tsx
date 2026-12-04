@@ -57,13 +57,14 @@ export function DeskTotalsStrip() {
       aria-live="polite"
       aria-atomic="true"
       optics={{
-        blurAmount: 0.34,
-        refraction: 0.55,
-        chromAberration: 0.045,
-        edgeHighlight: 0.18,
-        specular: 0.14,
+        blurAmount: 0.52,
+        refraction: 0.3,
+        chromAberration: 0.02,
+        edgeHighlight: 0.05,
+        specular: 0.03,
+        fresnel: 0.4,
         cornerRadius: 20,
-        zRadius: 18,
+        zRadius: 12,
       }}
     >
       <div className="relative z-10 grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">

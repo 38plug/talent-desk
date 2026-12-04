@@ -55,7 +55,15 @@ export function Modal({
   const config = {
     ...DESK_GLASS_MODAL,
     ...(compact
-      ? { blurAmount: 0.45, refraction: 0.36, chromAberration: 0.03, zRadius: 14 }
+      ? {
+          blurAmount: 0.6,
+          refraction: 0.22,
+          chromAberration: 0.015,
+          edgeHighlight: 0.04,
+          specular: 0.02,
+          fresnel: 0.32,
+          zRadius: 10,
+        }
       : null),
   }
 

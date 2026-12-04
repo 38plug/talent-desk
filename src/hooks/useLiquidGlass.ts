@@ -9,25 +9,25 @@ import {
 /**
  * Talent Desk WebGL glass — Apple LiquidGlass skill (@ybouane/liquidglass).
  * Neon charcoal palette; no cool-cyan tintStrength (keeps lime brand).
- * Preset A–inspired VisionOS frost, tuned for desk panes.
+ * Diffused frost over chrome: high blur, soft refraction, low specular/rim.
  */
 export const DESK_GLASS: Partial<GlassConfig> = {
-  blurAmount: 0.32,
-  refraction: 0.52,
-  chromAberration: 0.045,
-  edgeHighlight: 0.16,
-  specular: 0.12,
-  fresnel: 0.9,
-  distortion: 0.008,
+  blurAmount: 0.5,
+  refraction: 0.3,
+  chromAberration: 0.022,
+  edgeHighlight: 0.05,
+  specular: 0.03,
+  fresnel: 0.42,
+  distortion: 0.003,
   cornerRadius: 20,
-  zRadius: 18,
+  zRadius: 12,
   opacity: 1,
-  saturation: 0.12,
+  saturation: 0.05,
   tintStrength: 0,
-  brightness: 0.02,
-  shadowOpacity: 0.28,
-  shadowSpread: 16,
-  shadowOffsetY: 4,
+  brightness: -0.02,
+  shadowOpacity: 0.22,
+  shadowSpread: 14,
+  shadowOffsetY: 3,
   floating: false,
   button: false,
   bevelMode: 0,
@@ -36,48 +36,50 @@ export const DESK_GLASS: Partial<GlassConfig> = {
 /** Compact / mobile — heavier frost, gentler bend (no left-edge ripples). */
 export const DESK_GLASS_COMPACT: Partial<GlassConfig> = {
   ...DESK_GLASS,
-  blurAmount: 0.42,
-  refraction: 0.38,
-  chromAberration: 0.03,
-  edgeHighlight: 0.14,
-  specular: 0.1,
-  zRadius: 14,
+  blurAmount: 0.58,
+  refraction: 0.24,
+  chromAberration: 0.015,
+  edgeHighlight: 0.04,
+  specular: 0.02,
+  fresnel: 0.35,
+  zRadius: 10,
   distortion: 0,
 }
 
-/** Glass chrome buttons — skill Preset C, lime-desk tuned. */
+/** Glass chrome buttons — frosted capsule (CSS frost path; optics kept for docs). */
 export const DESK_GLASS_BUTTON: Partial<GlassConfig> = {
-  blurAmount: 0.18,
-  refraction: 0.48,
-  chromAberration: 0.04,
-  edgeHighlight: 0.22,
-  specular: 0.14,
-  fresnel: 0.85,
+  blurAmount: 0.4,
+  refraction: 0.28,
+  chromAberration: 0.02,
+  edgeHighlight: 0.06,
+  specular: 0.03,
+  fresnel: 0.4,
   cornerRadius: 12,
-  zRadius: 12,
-  shadowOpacity: 0.22,
-  shadowSpread: 10,
+  zRadius: 8,
+  shadowOpacity: 0.18,
+  shadowSpread: 8,
   shadowOffsetY: 2,
   floating: false,
   button: true,
   bevelMode: 0,
   tintStrength: 0,
-  saturation: 0.1,
+  saturation: 0.04,
 }
 
 /** Offer-preview / glass modal. */
 export const DESK_GLASS_MODAL: Partial<GlassConfig> = {
   ...DESK_GLASS,
-  blurAmount: 0.36,
-  refraction: 0.48,
-  chromAberration: 0.04,
-  edgeHighlight: 0.14,
-  specular: 0.1,
+  blurAmount: 0.54,
+  refraction: 0.28,
+  chromAberration: 0.02,
+  edgeHighlight: 0.045,
+  specular: 0.025,
+  fresnel: 0.38,
   cornerRadius: 20,
-  zRadius: 16,
-  shadowOpacity: 0.4,
-  shadowSpread: 24,
-  shadowOffsetY: 8,
+  zRadius: 12,
+  shadowOpacity: 0.32,
+  shadowSpread: 20,
+  shadowOffsetY: 6,
 }
 
 export function prefersReducedTransparency(): boolean {
