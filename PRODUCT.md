@@ -34,8 +34,8 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 | Interview Calendar | Month / week / day of `scheduledAt`; deep-link `?candidate=` from Candidates |
 | Earnings | Estimated → Pending → Paid / Overdue; per-row status select; CSV export; interview Confirmed seeds Estimated awaiting |
 | Telegram | Personal MTProto chat (teleproto, not a bot); Chats vs Groups; candidate match panel; optional `VITE_TELEGRAM_*` or paste api_id/hash |
-| Header | Live clock + notification bell (Added candidate / Added offer, 1s poll) |
-| Settings | Profile, password, interview alerts, JSON desk import/export, cloud upload |
+| Header | Bright-lime `APP_NAME` kicker; Last 24 Hours (Overview) + Refresh; notification bell (Added candidate / Added offer, 1s poll). HeaderClock unused. |
+| Settings | Profile, password, interview alerts, JSON desk import/export, cloud upload, Visual system accent swatches (`visual-theme.ts`) |
 | Admin | Role-gated seats console |
 
 ## Constraints
@@ -51,7 +51,7 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 
 - Name: **Talent Desk**
 - Descriptor: Forex Recruiting Command Center
-- Visual SoT: [`DESIGN.md`](./DESIGN.md) — canvas `#08080a`, lime `#A3E635` conversion / `#A3FF12` pill+lockup, peach kickers, Plus Jakarta Sans + JetBrains Mono, CSS frost command-center Overview, stretchy lime nav pill
+- Visual SoT: [`DESIGN.md`](./DESIGN.md) — canvas `#08080a`, lime `#A3E635` conversion / `#A3FF12` pill+lockup, peach kickers, Plus Jakarta Sans + JetBrains Mono, CSS frost command-center Overview, stretchy lime nav pill, Settings Visual system remounts accents on-device (default Signal Lime)
 
 ## Product principles
 

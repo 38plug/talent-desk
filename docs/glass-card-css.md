@@ -1,13 +1,13 @@
 # Talent Desk — premium glass card CSS
 
-Complete Overview rebuild (PR #41). Translucent frosted glass — not opaque dark slabs.
+Complete Overview rebuild (PR #41) plus sticky header frost (PR #42) and live accent remount (PR #45). Translucent frosted glass — not opaque dark slabs.
 
 **Tokens**
 - Canvas: `#08080a` + large purple/lime ambient blobs (`.bg-mesh`)
-- Accent: `#A3E635`
+- Accent: `#A3E635` default (`--accent-rgb`); Settings Visual system remounts the RGB channels
 - Frost fill: `rgba(255,255,255,0.045)` over ambient (reads glassy)
-- Blur: `40px` + `saturate(180%)`
-- Border: `1px solid rgba(163,230,53,0.42)` + multi-layer outer lime glow
+- Blur: `40px` + `saturate(180%)` on floating cards; sticky `.glass-header` is `64px`
+- Border: `1px solid rgb(var(--accent-rgb) / 0.42)` + multi-layer outer lime glow
 - Radius: `1.75rem`–`2rem`
 
 ## Plain CSS (canonical)
