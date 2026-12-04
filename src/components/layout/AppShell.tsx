@@ -273,7 +273,7 @@ export function AppShell() {
             <Menu className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1 overflow-hidden">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-[#A3FF12] uppercase">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-bright-lime uppercase">
               {APP_NAME}
             </p>
             <h1 className="truncate text-xl font-extrabold tracking-tight text-ink sm:text-2xl">

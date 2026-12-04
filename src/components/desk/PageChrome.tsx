@@ -33,7 +33,7 @@ export function CommandHero({
       <div className="command-hero__map" aria-hidden />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
         <div className="min-w-0 max-w-2xl">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-bright-lime uppercase">
             {kicker}
           </p>
           <h2 className="mt-2 text-[1.45rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-[1.75rem]">

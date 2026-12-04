@@ -19,7 +19,7 @@ After sign-in:
 5. **Interview Calendar** (`/calendar`) — month / week / day views of `scheduledAt`. Create or edit via modal (candidate picker + datetime). Deep-link `?candidate=<id>` opens the schedule modal preselected (from Candidates row / drawer).
 6. **Earnings** (`/earnings`) — Estimated → Pending (confirm) → Paid / Overdue; per-row status select; CSV export. Interview **Confirmed** seeds Estimated awaiting.
 7. **Telegram** (`/telegram`) — personal MTProto client (teleproto, **not** a bot): api_id/api_hash from my.telegram.org (env `VITE_TELEGRAM_*` or paste on page → `talent-desk.telegram-api.v1`); phone + code (+ 2FA); session `talent-desk.telegram-session.v1`. Dialog list splits **Chats** (private DMs) vs **Groups** (groups/channels) with lime selected tab, `999+` unread cap, then message pane + send; side panel matches `@username` / name to desk candidates. Unofficial client — account-limit risk; session stays in this browser.
-8. **Settings** (`/settings`) — profile, **Storage** row (cloud vs this-browser), **Interview alerts** (reminders + Notification permission), change password, **JSON import/export**. When `cloudSync`: a **Cloud sync** card with “Upload this browser’s local desk to cloud”. Pipeline copy.
+8. **Settings** (`/settings`) — profile, **Storage** row (cloud vs this-browser), **Interview alerts** (reminders + Notification permission), change password, **JSON import/export**, **Visual system** accent swatches (`visual-theme.ts` → localStorage). When `cloudSync`: a **Cloud sync** card with “Upload this browser’s local desk to cloud”. Pipeline copy.
 9. **Admin** (`/admin`) — role-gated seats console. KPI cards: seats used, accounts, pipeline row totals, estimated aggregate. Accounts table with role `Select`. Local mode: password/delete + Add account. Cloud mode: role change + delete profile row still work; Add account / set password / reset **throw** (create seats via Register or Dashboard; password via Dashboard). Owner / admin manage; moderator is view-only.
 
 Export is **table CSV** plus a Settings **JSON dump**. Header search is chrome only.
@@ -113,6 +113,7 @@ App façade: `src/lib/api.ts`. Cloud store: `src/lib/cloud-db.ts` + `supabase/mi
 | `talent-desk.session.v1` | Local `{ userId, email }` |
 | `talent-desk.bootstrap.prof-admin.v1` | `'1'` after preferred-admin → `admin` bootstrap (local) |
 | `talent-desk.cloud-auto-migrated.v1` | `'1'` after first-login auto-upload (or empty skip / forced Settings upload) |
+| `talent-desk.visual-accent.v1` | Accent id for Settings Visual system (`lime` default) |
 | `talent-desk.sidebar-collapsed` | `'1'` / `'0'` (always local) |
 | `talent-desk.sfx-muted` | `'1'` (default) / `'0'` (always local) |
 | `talent-desk.interview-reminders.v1` | `'1'` (default when unset) / `'0'` — interview start alerts |
@@ -197,7 +198,8 @@ src/lib/datetime.ts                    → datetime-local helpers
 src/pages/EarningsPage.tsx             → Estimated awaiting + per-row payment status select
 src/pages/TelegramPage.tsx             → personal MTProto chat; Chats vs Groups tabs; NewMessage + light poll (msgs 1s / dialogs 5s)
 src/lib/telegram-mtproto.ts            → api creds / session helpers for Telegram user client
-src/pages/SettingsPage.tsx              → Storage row; Cloud sync upload card when flag on; JSON import/export
+src/pages/SettingsPage.tsx              → Storage row; Cloud sync upload card when flag on; JSON import/export; Visual system accent swatches
+src/lib/visual-theme.ts                 → Accent swatch tokens + localStorage persist; remaps --color-lime / --accent-rgb on :root
 src/pages/AdminPage.tsx               → seats KPIs, role Select, Add account, Protected owner
 src/components/layout/AppShell.tsx     → fixed 16.5rem .glass-rail + BrandLogo SVG + #A3FF12 hover pill + Overview Last 24 Hours/Refresh + InterviewReminderWatcher
 src/components/layout/HeaderClock.tsx  → unused leftover (not mounted)
@@ -257,7 +259,7 @@ AGENTS.md                              → Vite SPA contributor / agent guardrai
 
 ## Leftovers (not canon)
 
-- Settings “Visual system” copy and swatches still list violet / cyan / magenta as the brand, and one swatch is `#FFB5A0` (not peach `#F4B183`). Shipped tokens are `#08080a` / `#A3E635` — `DESIGN.md` wins.
+- Settings “Visual system” swatches are interactive accents (device-local `talent-desk.visual-accent.v1`). Default remains Signal Lime (`#A3E635`); picking cyan/magenta/violet remaps conversion + glass edge for that session/device — heritage chart sparks still exist as separate tokens. Graphite (`#08080a` swatch) maps to a readable slate accent so the desk stays usable.
 - Cloud Admin Add account / set password / reset still render, then **throw** (no Edge Function). Do not document those throws as the intended local password UX.
 - Login helper copy is muted 12px, not a conversion chip. Do not promote it into a “CLOUD” badge.
 - `Input` / `Textarea` / `Select` still use a **violet** focus ring; header search and `:focus-visible` are lime. New fields should follow lime.

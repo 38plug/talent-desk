@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -30,9 +31,12 @@ import { getDashboardData } from '@/lib/api'
 import { SPARK_SERIES } from '@/lib/demo-data'
 import { springSoft } from '@/lib/motion'
 import { playSfx } from '@/lib/sfx'
+import {
+  getAccentHex,
+  getBrightAccentHex,
+  subscribeVisualAccent,
+} from '@/lib/visual-theme'
 import { cn, formatMoney, initials } from '@/lib/utils'
-
-const PIPELINE_COLORS = ['#A3FF12', '#4ADE80', '#EAB308', '#64748B']
 
 function relativeAgo(iso: string): string {
   const ms = Date.now() - new Date(iso).getTime()
@@ -45,6 +49,13 @@ function relativeAgo(iso: string): string {
 
 export function DashboardPage() {
   const reduce = useReducedMotion()
+  const accent = useSyncExternalStore(subscribeVisualAccent, getAccentHex, () => '#A3E635')
+  const bright = useSyncExternalStore(
+    subscribeVisualAccent,
+    getBrightAccentHex,
+    () => '#A3FF12',
+  )
+  const pipelineColors = [bright, '#4ADE80', '#EAB308', '#64748B']
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['dashboard'],
     queryFn: getDashboardData,
@@ -145,13 +156,13 @@ export function DashboardPage() {
         <div className="command-hero__map" aria-hidden />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-end">
           <div className="min-w-0 max-w-xl">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-bright-lime uppercase">
               Command Center
             </p>
             <h2 className="mt-2 text-[1.65rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-3xl">
               Talent fuels performance.
               <br />
-              We connect the <span className="text-[#A3FF12] text-glow-lime">right traders</span>.
+              We connect the <span className="text-bright-lime text-glow-lime">right traders</span>.
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
               Monitor active desks, pipeline velocity, and interview load across every forex
@@ -161,7 +172,7 @@ export function DashboardPage() {
               to="/offers"
               onMouseEnter={() => playSfx('pop')}
               onClick={() => playSfx('bass')}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#A3FF12] px-4 py-2.5 text-sm font-bold text-canvas shadow-[0_0_28px_rgb(163_255_18/0.45)] transition hover:brightness-110"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-bright-lime px-4 py-2.5 text-sm font-bold text-canvas shadow-[0_0_28px_rgb(var(--bright-rgb)/0.45)] transition hover:brightness-110"
             >
               View Active Pipelines <ArrowRight className="h-4 w-4" />
             </Link>
@@ -178,7 +189,7 @@ export function DashboardPage() {
                   i >= 2 && 'border-t border-lime/15 sm:border-t-0',
                 )}
               >
-                <k.icon className="h-3.5 w-3.5 text-[#A3FF12]" aria-hidden />
+                <k.icon className="h-3.5 w-3.5 text-bright-lime" aria-hidden />
                 <p className="mt-2 text-2xl font-extrabold tabular text-ink sm:text-[1.75rem]">
                   <AnimatedNumber value={k.value} />
                 </p>
@@ -218,7 +229,7 @@ export function DashboardPage() {
                       stroke="none"
                     >
                       {stageData.map((_, i) => (
-                        <Cell key={i} fill={PIPELINE_COLORS[i % PIPELINE_COLORS.length]} />
+                        <Cell key={i} fill={pipelineColors[i % pipelineColors.length]} />
                       ))}
                     </Pie>
                   </PieChart>
@@ -266,7 +277,7 @@ export function DashboardPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] font-bold text-lime">{t.match}% match</p>
-                    <Sparkline data={t.sparkData} color="#A3E635" />
+                    <Sparkline data={t.sparkData} color={accent} />
                   </div>
                 </motion.li>
               ))}
@@ -296,8 +307,8 @@ export function DashboardPage() {
               <AreaChart data={healthSeries} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="healthFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#A3E635" stopOpacity={0.45} />
-                    <stop offset="100%" stopColor="#A3E635" stopOpacity={0} />
+                    <stop offset="0%" stopColor={accent} stopOpacity={0.45} />
+                    <stop offset="100%" stopColor={accent} stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
@@ -306,7 +317,7 @@ export function DashboardPage() {
                 <Tooltip
                   contentStyle={{
                     background: '#12141a',
-                    border: '1px solid rgba(163,230,53,0.3)',
+                    border: `1px solid color-mix(in srgb, ${accent} 45%, transparent)`,
                     borderRadius: 10,
                     fontSize: 12,
                   }}
@@ -314,10 +325,10 @@ export function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="value"
-                  stroke="#A3E635"
+                  stroke={accent}
                   fill="url(#healthFill)"
                   strokeWidth={2.5}
-                  style={{ filter: 'drop-shadow(0 0 6px rgba(163,230,53,0.65))' }}
+                  style={{ filter: `drop-shadow(0 0 6px ${accent}a6)` }}
                 />
               </AreaChart>
             </ResponsiveContainer>

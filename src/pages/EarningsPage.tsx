@@ -144,7 +144,7 @@ export function EarningsPage() {
         kicker="Analytics"
         title={
           <>
-            Provision <span className="text-[#A3FF12] text-glow-lime">ledger</span>
+            Provision <span className="text-bright-lime text-glow-lime">ledger</span>
           </>
         }
         description="Estimated → Pending → Paid on the shared desk. Empty ledger stays at zero — no demo rows."

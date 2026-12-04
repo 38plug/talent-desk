@@ -121,7 +121,7 @@ export function InterviewCalendarPage() {
         kicker="Client Briefs"
         title={
           <>
-            Interview <span className="text-[#A3FF12] text-glow-lime">calendar</span>
+            Interview <span className="text-bright-lime text-glow-lime">calendar</span>
           </>
         }
         description="Month, week, and day views of real scheduledAt slots. Empty calendar means nothing booked yet."

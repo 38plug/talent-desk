@@ -178,7 +178,7 @@ export function InterviewsPage() {
         kicker="Interviews"
         title={
           <>
-            Schedule & <span className="text-[#A3FF12] text-glow-lime">decide</span>
+            Schedule & <span className="text-bright-lime text-glow-lime">decide</span>
           </>
         }
         description="Upcoming slots, past decisions, and Confirmed / Declined outcomes. Commission estimates stay tied to real offers."

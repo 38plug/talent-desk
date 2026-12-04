@@ -318,7 +318,7 @@ export function CandidatesPage() {
         kicker="Talent Desk"
         title={
           <>
-            Candidate <span className="text-[#A3FF12] text-glow-lime">pipeline</span>
+            Candidate <span className="text-bright-lime text-glow-lime">pipeline</span>
           </>
         }
         description="Search, stage, and attribute every trader on the shared desk. Empty stays empty until you add rows or import JSON."

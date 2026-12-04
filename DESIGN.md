@@ -174,7 +174,7 @@ components:
 
 # Design System: Talent Desk
 
-> Visual SoT for the Vite + React 19 SPA on Vercel. Companion: [`.impeccable/design.json`](./.impeccable/design.json). Product/architecture: [`HANDOFF.md`](./HANDOFF.md), [`PRODUCT.md`](./PRODUCT.md). Settings UI still shows a leftover violet/cyan/magenta swatch card — this file wins. Extracted from `main` `6cfaaaf3` (merge PR #41).
+> Visual SoT for the Vite + React 19 SPA on Vercel. Companion: [`.impeccable/design.json`](./.impeccable/design.json). Product/architecture: [`HANDOFF.md`](./HANDOFF.md), [`PRODUCT.md`](./PRODUCT.md). Settings → Visual system swatches remount conversion/glass accents via `src/lib/visual-theme.ts` (default Signal Lime). Extracted from `main` `6cfaaaf3` (merge PR #41); accent switcher landed after #44.
 
 ## Overview
 

@@ -59,7 +59,7 @@ export function RegisterPage() {
         <motion.div variants={reduce ? undefined : fadeUp}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold tracking-tight">Create account</h2>
-            <span className="rounded-full border border-lime/40 bg-[#A3FF12]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#A3FF12] uppercase">
+            <span className="rounded-full border border-lime/40 bg-bright-lime/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-bright-lime uppercase">
               {APP_NAME}
             </span>
           </div>

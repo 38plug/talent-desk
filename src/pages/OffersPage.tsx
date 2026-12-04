@@ -192,7 +192,7 @@ export function OffersPage() {
         kicker="Recruitment Pipelines"
         title={
           <>
-            Live <span className="text-[#A3FF12] text-glow-lime">offer desks</span>
+            Live <span className="text-bright-lime text-glow-lime">offer desks</span>
           </>
         }
         description="Forex and Chinese packages on glass cards. Scan a screenshot or post manually — nothing is seeded."
