@@ -54,8 +54,8 @@ export function LoginPage() {
           className="flex items-center justify-between gap-2"
           variants={reduce ? undefined : fadeUp}
         >
-          <h2 className="text-lg font-bold">Sign in</h2>
-          <span className="rounded-full border border-lime/35 bg-lime/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-lime uppercase">
+          <h2 className="text-lg font-extrabold tracking-tight">Sign in</h2>
+          <span className="rounded-full border border-lime/40 bg-[#A3FF12]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#A3FF12] uppercase">
             {APP_NAME}
           </span>
         </motion.div>

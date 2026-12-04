@@ -17,6 +17,7 @@ import {
   marketTone,
   stageTone,
 } from '@/components/ui'
+import { CommandHero, DeskToolbar, PageStage } from '@/components/desk/PageChrome'
 import { DeskTotalsStrip } from '@/components/desk/DeskTotalsStrip'
 import { useAuth } from '@/auth/AuthProvider'
 import {
@@ -312,10 +313,27 @@ export function CandidatesPage() {
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-5">
+    <PageStage>
+      <CommandHero
+        kicker="Talent Desk"
+        title={
+          <>
+            Candidate <span className="text-[#A3FF12] text-glow-lime">pipeline</span>
+          </>
+        }
+        description="Search, stage, and attribute every trader on the shared desk. Empty stays empty until you add rows or import JSON."
+        action={
+          canEdit ? (
+            <Button onClick={openAdd}>
+              <Plus className="h-4 w-4" /> Add candidate
+            </Button>
+          ) : undefined
+        }
+      />
+
       <DeskTotalsStrip />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <DeskToolbar>
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-dim" />
           <Input className="pl-9" placeholder="Search candidates…" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -340,12 +358,7 @@ export function CandidatesPage() {
           <option value="female">Female</option>
           <option value="unset">Unset</option>
         </Select>
-        {canEdit ? (
-          <Button onClick={openAdd}>
-            <Plus className="h-4 w-4" /> Add candidate
-          </Button>
-        ) : null}
-      </div>
+      </DeskToolbar>
 
       {filtered.length === 0 ? (
         <EmptyState
@@ -360,7 +373,7 @@ export function CandidatesPage() {
           }
         />
       ) : (
-        <div className="card-surface overflow-hidden !p-0">
+        <div className="cc-card overflow-hidden !p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1040px] text-left text-sm">
               <thead className="bg-white/[0.02] text-xs uppercase tracking-wide text-ink-dim">
@@ -799,6 +812,6 @@ export function CandidatesPage() {
           </div>
         ) : null}
       </Modal>
-    </div>
+    </PageStage>
   )
 }

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/auth/AuthProvider'
+import { CommandHero, PageStage } from '@/components/desk/PageChrome'
 import { Button, Card, CardHeader, CardTitle, Input, Label } from '@/components/ui'
 import {
   changePassword,
@@ -131,7 +132,17 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-5">
+    <PageStage className="mx-auto max-w-4xl">
+      <CommandHero
+        kicker="Settings"
+        title={
+          <>
+            Desk <span className="text-[#A3FF12] text-glow-lime">controls</span>
+          </>
+        }
+        description="Account, alerts, password, and real JSON import/export. No demo seed — import only restores your data."
+      />
+
       <Card>
         <CardHeader>
           <CardTitle>Account</CardTitle>
@@ -341,16 +352,18 @@ export function SettingsPage() {
           Lime Glass Desk for {APP_NAME}. See DESIGN.md for tokens.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {['#C6F432', '#FFB5A0', '#111111', '#1A1A1A', '#22D3EE', '#EC4899'].map((c) => (
-            <span
-              key={c}
-              className="h-8 w-8 rounded-full border border-white/10"
-              style={{ background: c }}
-              title={c}
-            />
-          ))}
+          {['#A3E635', '#A3FF12', '#F4B183', '#08080a', '#22D3EE', '#EC4899', '#7C3AED'].map(
+            (c) => (
+              <span
+                key={c}
+                className="h-8 w-8 rounded-full border border-white/10"
+                style={{ background: c }}
+                title={c}
+              />
+            ),
+          )}
         </div>
       </Card>
-    </div>
+    </PageStage>
   )
 }

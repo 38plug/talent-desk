@@ -21,13 +21,13 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 - Pipeline: Screening → Interview → Offer → Accepted → Hired / Rejected.
 - Offers: Live / Paused / Closed; categories `forex` | `chinese`.
 - Auth is email/password. With hosted Supabase env set: shared cloud Auth + desk. Without: browser `localStorage` (PBKDF2) fallback.
-- Empty desk shows honest zeros on pipeline pages — never seeded demo KPIs as live money. Overview may fill Pedro’s command-center mock when the pipeline is empty.
+- Empty desk shows honest zeros on every page including Overview — never seeded demo KPIs, mock talent, or forced chrome badges.
 
 ## Capabilities
 
 | Module | What it does |
 |--------|----------------|
-| Overview | Command-center stage (hero KPIs, pipeline donut, top talent, health, hiring snapshot, activity). Empty pipeline fills mock chrome; not live income |
+| Overview | Command-center stage (hero KPIs, pipeline donut, top talent, health, hiring snapshot, activity). Empty pipeline stays at zeros with empty-desk banner |
 | Candidates | CRUD table + drawer; languages / market / gender; filters; schedule → calendar; named delete (cascades interviews + earnings); stage reconciles from latest interview on load |
 | Offers | Card grid with glass preview (linked candidates by `offerId`); OCR scan (tesseract.js); MyMemory translate; provision + Telegram |
 | Interviews | Upcoming / past lists; schedule against candidate / optional offer; past **Confirmed** (Estimated commission + Accepted) / **Declined** (Rejected); start alerts (~1 min before) |
@@ -60,7 +60,7 @@ Provision/commission lives on the **offer** (fixed fee or percent of expected sa
 3. History is never lost: stage changes write activity; candidate delete is named and cascading (offers stay).
 4. Dense information stays scannable under time pressure.
 5. Account scarcity is deliberate; do not hide the four-seat cap.
-6. Empty desks stay empty of live money — no fake demo income. Overview mock fill is chrome only.
+6. Empty desks stay empty — no fake demo income, mock talent, or forced chrome badges on any page.
 7. Interview decisions and schedule keep STAGE honest without manual retagging.
 
 ## Accessibility

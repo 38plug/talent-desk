@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Briefcase, Calendar, Users, type LucideIcon } from 'lucide-react'
 import { AnimatedNumber } from '@/components/motion/AnimatedNumber'
-import { GlassPanel } from '@/components/ui/GlassPanel'
 import { fetchCandidates, fetchInterviews, fetchOffers } from '@/lib/api'
 
 type Stat = {
@@ -29,7 +28,7 @@ function StatCell({ label, value, icon: Icon }: Omit<Stat, 'key'>) {
   )
 }
 
-/** Live unfiltered desk totals — candidates, offers, interviews. Lime-glass strip. */
+/** Live unfiltered desk totals — candidates, offers, interviews. Command-center strip. */
 export function DeskTotalsStrip() {
   const reduce = useReducedMotion()
   const { data: candidates = [] } = useQuery({
@@ -52,22 +51,8 @@ export function DeskTotalsStrip() {
   ]
 
   return (
-    <GlassPanel
-      className="relative overflow-hidden !p-4 sm:!px-5 sm:!py-4"
-      aria-live="polite"
-      aria-atomic="true"
-      optics={{
-        blurAmount: 0.52,
-        refraction: 0.3,
-        chromAberration: 0.02,
-        edgeHighlight: 0.05,
-        specular: 0.03,
-        fresnel: 0.4,
-        cornerRadius: 20,
-        zRadius: 12,
-      }}
-    >
-      <div className="relative z-10 grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
+    <div className="cc-card relative overflow-hidden p-4 sm:px-5 sm:py-4" aria-live="polite" aria-atomic="true">
+      <div className="relative z-10 grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-lime/15">
         {stats.map((stat) => (
           <div key={stat.key} className="sm:px-5 first:sm:pl-0 last:sm:pr-0">
             <StatCell label={stat.label} value={stat.value} icon={stat.icon} />
@@ -75,15 +60,15 @@ export function DeskTotalsStrip() {
         ))}
       </div>
       <motion.div
-        className="pointer-events-none absolute -right-6 -top-8 h-36 w-36 rounded-full bg-lime/20 blur-3xl"
+        className="pointer-events-none absolute -right-6 -top-8 z-0 h-36 w-36 rounded-full bg-lime/20 blur-3xl"
         aria-hidden
         animate={reduce ? undefined : { scale: [1, 1.2, 1], opacity: [0.35, 0.55, 0.35] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
       />
       <div
-        className="pointer-events-none absolute -bottom-10 left-1/3 h-24 w-40 rounded-full bg-lime/10 blur-2xl"
+        className="pointer-events-none absolute -bottom-10 left-1/3 z-0 h-24 w-40 rounded-full bg-lime/10 blur-2xl"
         aria-hidden
       />
-    </GlassPanel>
+    </div>
   )
 }
