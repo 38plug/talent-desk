@@ -62,7 +62,7 @@ export function AuthShell({
             <BrandLogo size="lg" variant="lockup" pulse />
           </div>
           <h1 className="sr-only">{APP_NAME}</h1>
-          <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-bright-lime uppercase">
             Command Center
           </p>
           <p className="mt-1.5 text-sm text-ink-muted">{APP_TAGLINE}</p>
@@ -75,7 +75,7 @@ export function AuthShell({
               aria-hidden
               style={{
                 backgroundImage:
-                  'radial-gradient(rgb(163 255 18 / 0.55) 1px, transparent 1.2px)',
+                  'radial-gradient(rgb(var(--bright-rgb) / 0.55) 1px, transparent 1.2px)',
                 backgroundSize: '18px 18px',
                 maskImage: 'radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 70%)',
               }}

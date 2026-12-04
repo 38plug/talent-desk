@@ -235,7 +235,7 @@ export function HeaderNotifications({ forceBadge }: { forceBadge?: number } = {}
       >
         <Bell className="h-4 w-4" />
         {unread > 0 ? (
-          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(163_230_53/0.55)]">
+          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(var(--accent-rgb)/0.55)]">
             {unread > 9 ? '9+' : unread}
           </span>
         ) : null}

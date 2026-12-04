@@ -140,7 +140,7 @@ export function AdminPage() {
         kicker="Reports"
         title={
           <>
-            Seats & <span className="text-[#A3FF12] text-glow-lime">access</span>
+            Seats & <span className="text-bright-lime text-glow-lime">access</span>
           </>
         }
         description="Real registered accounts only. Cap is four non-owner seats — nothing is invented for demo."

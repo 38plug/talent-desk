@@ -4,12 +4,11 @@ import { cn } from '@/lib/utils'
 
 const variants = {
   primary:
-    'bg-lime text-canvas hover:bg-lime-glow rounded-full border-transparent shadow-[0_0_24px_rgb(163_230_53/0.4),0_8px_20px_rgb(0_0_0/0.35)]',
+    'bg-lime text-canvas hover:bg-lime-glow glow-lime rounded-full border-transparent shadow-[0_8px_20px_rgb(0_0_0/0.35)]',
   secondary:
-    'bg-[rgb(12_12_16/0.55)] text-ink border-[rgb(163_230_53/0.22)] backdrop-blur-xl hover:border-lime/40 hover:bg-[rgb(12_12_16/0.7)]',
+    'bg-[rgb(12_12_16/0.55)] text-ink border-lime/22 backdrop-blur-xl hover:border-lime/40 hover:bg-[rgb(12_12_16/0.7)]',
   /** Frosted glass chrome — CSS only (matches Pedro Overview rebuild). */
-  glass:
-    'glass-card !rounded-full border-[rgb(163_230_53/0.28)] text-ink hover:border-lime/45',
+  glass: 'glass-card !rounded-full border-lime/28 text-ink hover:border-lime/45',
   ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-white/5 border-transparent',
   danger: 'bg-rose/15 text-rose border-rose/30 hover:bg-rose/25',
   cyan: 'bg-cyan text-canvas hover:bg-cyan-glow border-transparent glow-cyan',

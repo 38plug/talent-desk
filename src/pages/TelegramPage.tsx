@@ -448,7 +448,7 @@ export function TelegramPage() {
           kicker="Talent Pool"
           title={
             <>
-              Personal <span className="text-[#A3FF12] text-glow-lime">Telegram</span>
+              Personal <span className="text-bright-lime text-glow-lime">Telegram</span>
             </>
           }
           description="MTProto user client — not a bot. Session stays in this browser; credentials are never committed."
@@ -554,7 +554,7 @@ export function TelegramPage() {
     <PageStage className="flex h-[calc(100vh-8.5rem)] min-h-[420px] flex-col gap-3">
       <div className="cc-card flex flex-wrap items-center gap-3 p-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-bright-lime uppercase">
             Talent Pool
           </p>
           <p className="truncate text-sm text-ink-muted">{meLabel ?? 'Connected'}</p>

@@ -55,7 +55,7 @@ export function LoginPage() {
           variants={reduce ? undefined : fadeUp}
         >
           <h2 className="text-lg font-extrabold tracking-tight">Sign in</h2>
-          <span className="rounded-full border border-lime/40 bg-[#A3FF12]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#A3FF12] uppercase">
+          <span className="rounded-full border border-lime/40 bg-bright-lime/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-bright-lime uppercase">
             {APP_NAME}
           </span>
         </motion.div>

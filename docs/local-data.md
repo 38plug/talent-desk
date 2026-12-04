@@ -18,6 +18,7 @@ Fallback store when cloud sync is off (`VITE_SUPABASE_*` unset). Nothing is seed
 | `talent-desk.telegram-session.v1` | Telegram MTProto session string (sensitive) |
 | `talent-desk.notifications-seen.v1` | ISO timestamp watermark for header notification unread |
 | `talent-desk.cloud-auto-migrated.v1` | `'1'` after one-time local → cloud upload attempt |
+| `talent-desk.visual-accent.v1` | Accent id (`lime` default, or `bright-lime` / `peach` / `canvas` / `cyan` / `magenta` / `violet`) — Settings → Visual system; remaps `--color-lime` + glass RGB channels on this device |
 
 ## Candidate row shape (in `data.candidates`)
 

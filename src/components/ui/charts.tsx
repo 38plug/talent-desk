@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import {
   Area,
   AreaChart,
@@ -14,16 +15,23 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { getAccentHex, subscribeVisualAccent } from '@/lib/visual-theme'
+
+function useAccentHex(): string {
+  return useSyncExternalStore(subscribeVisualAccent, getAccentHex, () => '#A3E635')
+}
 
 export function Sparkline({
   data,
-  color = '#22D3EE',
+  color,
 }: {
   data: number[]
   color?: string
 }) {
+  const accent = useAccentHex()
+  const stroke = color ?? accent
   const series = data.map((v, i) => ({ i, v }))
-  const filterId = `sparkGlow-${color.replace('#', '')}`
+  const filterId = `sparkGlow-${stroke.replace('#', '')}`
   return (
     <div className="h-7 w-16 shrink-0 overflow-hidden sm:h-12 sm:w-28">
       <ResponsiveContainer width="100%" height="100%">
@@ -40,7 +48,7 @@ export function Sparkline({
           <Line
             type="monotone"
             dataKey="v"
-            stroke={color}
+            stroke={stroke}
             strokeWidth={2.25}
             dot={false}
             filter={`url(#${filterId})`}
@@ -65,14 +73,15 @@ export function NeonAreaChart({
   aKey?: string
   bKey?: string
 }) {
+  const accent = useAccentHex()
   return (
     <div className="h-48 w-full min-w-0 sm:h-64">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#A3E635" stopOpacity={0.45} />
-              <stop offset="100%" stopColor="#A3E635" stopOpacity={0} />
+              <stop offset="0%" stopColor={accent} stopOpacity={0.45} />
+              <stop offset="100%" stopColor={accent} stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#F4B183" stopOpacity={0.4} />
@@ -109,13 +118,13 @@ export function NeonAreaChart({
           <Area
             type="monotone"
             dataKey={aKey}
-            stroke="#A3E635"
+            stroke={accent}
             fill="url(#gCyan)"
             strokeWidth={3}
             isAnimationActive
             animationDuration={1100}
             animationEasing="ease-out"
-            style={{ filter: 'drop-shadow(0 0 6px rgba(163,230,53,0.65))' }}
+            style={{ filter: `drop-shadow(0 0 6px ${accent}a6)` }}
           />
           <Area
             type="monotone"
@@ -142,13 +151,14 @@ export function NeonBarChart({
   data: Array<Record<string, string | number>>
   dataKey?: string
 }) {
+  const accent = useAccentHex()
   return (
     <div className="h-48 w-full min-w-0 sm:h-56">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#A3E635" />
+              <stop offset="0%" stopColor={accent} />
               <stop offset="100%" stopColor="#F4B183" />
             </linearGradient>
           </defs>
@@ -193,13 +203,15 @@ export function NeonBarChart({
   )
 }
 
-const DONUT_COLORS = ['#A3E635', '#F4B183', '#7C3AED', '#10B981', '#F59E0B', '#F43F5E']
+const DONUT_COLORS_REST = ['#F4B183', '#7C3AED', '#10B981', '#F59E0B', '#F43F5E']
 
 export function NeonDonut({
   data,
 }: {
   data: Array<{ name: string; value: number }>
 }) {
+  const accent = useAccentHex()
+  const colors = [accent, ...DONUT_COLORS_REST]
   return (
     <div className="flex min-h-0 flex-col items-stretch gap-3 sm:h-56 sm:flex-row sm:items-center sm:gap-4">
       <div className="mx-auto h-40 w-full max-w-[11rem] sm:mx-0 sm:h-full sm:w-1/2 sm:max-w-none">
@@ -218,7 +230,7 @@ export function NeonDonut({
               animationEasing="ease-out"
             >
               {data.map((_, i) => (
-                <Cell key={i} fill={DONUT_COLORS[i % DONUT_COLORS.length]} />
+                <Cell key={i} fill={colors[i % colors.length]} />
               ))}
             </Pie>
             <Tooltip
@@ -237,7 +249,7 @@ export function NeonDonut({
             <span className="flex min-w-0 items-center gap-2 text-ink-muted sm:gap-2.5">
               <span
                 className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3"
-                style={{ background: DONUT_COLORS[i % DONUT_COLORS.length] }}
+                style={{ background: colors[i % colors.length] }}
               />
               <span className="truncate">{d.name}</span>
             </span>

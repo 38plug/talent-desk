@@ -19,7 +19,7 @@ export function EmptyState({
         className,
       )}
     >
-      <p className="mb-1 text-[11px] font-bold tracking-[0.22em] text-[#A3FF12] uppercase">
+      <p className="mb-1 text-[11px] font-bold tracking-[0.22em] text-bright-lime uppercase">
         {APP_NAME}
       </p>
       <h3 className="text-lg font-extrabold tracking-tight text-ink">{title}</h3>

@@ -61,7 +61,7 @@ export function BrandLogo({
   return (
     <motion.div
       className={cn(
-        'brand-logo relative shrink-0 text-[#A3FF12]',
+        'brand-logo relative shrink-0 text-bright-lime',
         isLockup ? lockup.className : mark.className,
         isLockup && 'brand-logo--lockup',
         className,

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/auth/AuthProvider'
 import { CommandHero, PageStage } from '@/components/desk/PageChrome'
@@ -20,6 +20,14 @@ import {
 } from '@/lib/interview-reminders'
 import { friendlyAuthError } from '@/lib/local-db'
 import { friendlyCloudAuthError } from '@/lib/supabase'
+import {
+  getVisualAccent,
+  setVisualAccent,
+  VISUAL_ACCENT_SWATCHES,
+  type VisualAccentId,
+} from '@/lib/visual-theme'
+import { cn } from '@/lib/utils'
+import { playSfx } from '@/lib/sfx'
 
 export function SettingsPage() {
   const { profile, user, notifyAuthChanged, cloudSync } = useAuth()
@@ -41,6 +49,21 @@ export function SettingsPage() {
     getNotificationPermission(),
   )
   const [remindMsg, setRemindMsg] = useState<string | null>(null)
+  const [accentId, setAccentId] = useState<VisualAccentId>(() => getVisualAccent())
+
+  useEffect(() => {
+    const onAccent = (e: Event) => {
+      const detail = (e as CustomEvent<VisualAccentId>).detail
+      if (detail) setAccentId(detail)
+    }
+    window.addEventListener('talent-desk:visual-accent', onAccent)
+    return () => window.removeEventListener('talent-desk:visual-accent', onAccent)
+  }, [])
+
+  function onPickAccent(id: VisualAccentId) {
+    setAccentId(setVisualAccent(id))
+    playSfx('tap')
+  }
 
   async function onToggleReminders(next: boolean) {
     setRemindMsg(null)
@@ -137,7 +160,7 @@ export function SettingsPage() {
         kicker="Settings"
         title={
           <>
-            Desk <span className="text-[#A3FF12] text-glow-lime">controls</span>
+            Desk <span className="text-bright-lime text-glow-lime">controls</span>
           </>
         }
         description="Account, alerts, password, and real JSON import/export. No demo seed — import only restores your data."
@@ -349,20 +372,45 @@ export function SettingsPage() {
           <CardTitle>Visual system</CardTitle>
         </CardHeader>
         <p className="text-sm text-ink-muted">
-          Lime Glass Desk for {APP_NAME}. See DESIGN.md for tokens.
+          Lime Glass Desk for {APP_NAME}. Pick an accent — conversion fill, glass edge, and nav
+          pill remount to that token. Default is Signal Lime. Choice stays on this device
+          (localStorage). See DESIGN.md for the token map.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {['#A3E635', '#A3FF12', '#F4B183', '#08080a', '#22D3EE', '#EC4899', '#7C3AED'].map(
-            (c) => (
-              <span
-                key={c}
-                className="h-8 w-8 rounded-full border border-white/10"
-                style={{ background: c }}
-                title={c}
-              />
-            ),
-          )}
+        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Desk accent">
+          {VISUAL_ACCENT_SWATCHES.map((swatch) => {
+            const selected = accentId === swatch.id
+            return (
+              <button
+                key={swatch.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                aria-label={`${swatch.label} (${swatch.hex})`}
+                title={`${swatch.label} · ${swatch.hex}`}
+                onClick={() => onPickAccent(swatch.id)}
+                className={cn(
+                  'relative h-8 w-8 rounded-full border transition-[box-shadow,transform,border-color] duration-200',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+                  selected
+                    ? 'scale-110 border-ink shadow-[0_0_0_2px_var(--color-canvas),0_0_0_4px_var(--color-lime),0_0_18px_rgb(var(--accent-rgb)/0.55)]'
+                    : 'border-white/15 hover:scale-105 hover:border-white/35',
+                  swatch.id === 'canvas' && !selected && 'border-white/35',
+                )}
+                style={{ background: swatch.hex }}
+              >
+                {selected ? (
+                  <span className="sr-only">Selected</span>
+                ) : null}
+              </button>
+            )
+          })}
         </div>
+        <p className="mt-3 text-xs text-ink-dim">
+          Active:{' '}
+          <span className="font-semibold text-ink-muted">
+            {VISUAL_ACCENT_SWATCHES.find((s) => s.id === accentId)?.label ?? 'Signal Lime'}
+          </span>
+        </p>
       </Card>
     </PageStage>
   )
