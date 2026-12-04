@@ -544,27 +544,30 @@
     border-radius: 14px;
     filter:
       drop-shadow(0 10px 18px rgb(0 0 0 / 0.55))
-      drop-shadow(0 0 16px rgb(163 230 53 / 0.45))
-      drop-shadow(0 0 4px rgb(163 230 53 / 0.35));
+      drop-shadow(0 0 16px rgb(163 230 53 / 0.5))
+      drop-shadow(0 0 4px rgb(163 230 53 / 0.4));
     transition: filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, filter;
+  }
+  .brand-logo--lockup {
+    border-radius: 8px;
   }
   .brand-logo:hover,
   .brand-logo:focus-within {
     filter:
       drop-shadow(0 14px 22px rgb(0 0 0 / 0.6))
-      drop-shadow(0 0 26px rgb(163 230 53 / 0.7))
-      drop-shadow(0 0 8px rgb(190 242 100 / 0.55));
+      drop-shadow(0 0 28px rgb(163 230 53 / 0.75))
+      drop-shadow(0 0 10px rgb(190 242 100 / 0.55));
   }
   .brand-logo-img {
     display: block;
-    border-radius: 14px;
+    border-radius: inherit;
   }
   .brand-logo-shine {
     pointer-events: none;
     position: absolute;
     inset: 0;
-    border-radius: 14px;
+    border-radius: inherit;
     overflow: hidden;
     opacity: 0;
     transition: opacity 200ms ease;

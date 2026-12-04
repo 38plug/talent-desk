@@ -54,11 +54,11 @@ export function AuthShell({
         animate="show"
       >
         <motion.div className="mb-8 text-center" variants={reduce ? undefined : fadeUp}>
-          <div className="mx-auto mb-4 flex justify-center">
-            <BrandLogo size="md" pulse />
+          <div className="mx-auto mb-3 flex justify-center">
+            <BrandLogo size="lg" variant="lockup" pulse />
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink text-glow-lime">{APP_NAME}</h1>
-          <p className="floating-label mt-2 text-sm">{APP_TAGLINE}</p>
+          <h1 className="sr-only">{APP_NAME}</h1>
+          <p className="floating-label mt-1 text-sm">{APP_TAGLINE}</p>
         </motion.div>
 
         <motion.div variants={reduce ? undefined : fadeScale}>

@@ -24,7 +24,7 @@ import { InterviewReminderWatcher } from '@/components/interviews/InterviewRemin
 import { HeaderNotifications } from '@/components/layout/HeaderNotifications'
 import { PageTransition } from '@/components/motion/PageTransition'
 import { canViewAdmin, fetchCandidates } from '@/lib/api'
-import { ADMIN_NAV, APP_NAME, APP_TAGLINE, NAV_ITEMS } from '@/lib/constants'
+import { ADMIN_NAV, APP_NAME, NAV_ITEMS } from '@/lib/constants'
 import { playSfx } from '@/lib/sfx'
 import { setPillImmediate, slidePill } from '@/lib/slide-pill'
 import { cn, initials } from '@/lib/utils'
@@ -106,15 +106,11 @@ export function AppShell() {
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
-          <BrandLogo size="sm" decorative />
-          <div className="min-w-0">
-            <p className="truncate text-[15px] font-extrabold tracking-tight text-ink">{APP_NAME}</p>
-            <p className="truncate text-[10px] text-ink-dim">{APP_TAGLINE}</p>
-          </div>
+        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-4">
+          <BrandLogo size="sm" variant="lockup" decorative className="min-w-0 flex-1" />
           <button
             type="button"
-            className="ml-auto rounded-xl p-1.5 text-ink-muted hover:bg-white/5 lg:hidden"
+            className="shrink-0 rounded-xl p-1.5 text-ink-muted hover:bg-white/5 lg:hidden"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
           >
