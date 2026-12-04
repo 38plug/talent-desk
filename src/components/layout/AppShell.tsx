@@ -146,7 +146,7 @@ export function AppShell() {
     <div className="bg-mesh flex min-h-dvh overflow-x-hidden" data-td-glass-stage>
       <aside
         className={cn(
-          'glass-rail fixed inset-y-0 left-0 z-40 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-[width,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:static lg:translate-x-0',
+          'glass-rail fixed inset-y-0 left-0 z-40 flex h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-[width,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-0 lg:translate-x-0',
           collapsed ? 'w-[4.75rem]' : 'w-[17rem]',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}

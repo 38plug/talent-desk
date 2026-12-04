@@ -61,7 +61,7 @@ export function CardEmpty({
   return (
     <div
       className={cn(
-        'flex min-h-[11rem] items-center justify-center rounded-[16px] border border-dashed border-white/12 bg-white/[0.03] px-6 py-10 text-center text-base font-medium leading-relaxed text-ink-muted sm:min-h-[12.5rem] sm:text-lg',
+        'glass-inset flex min-h-[11rem] items-center justify-center px-6 py-10 text-center text-base font-medium leading-relaxed text-ink-muted sm:min-h-[12.5rem] sm:text-lg',
         className,
       )}
       {...props}
