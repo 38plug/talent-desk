@@ -23,9 +23,9 @@ This is a **Vite + React 19** static SPA, not Next.js. Ignore Next.js App Router
 
 ## Do
 
-- Keep brand **Talent Desk** and lime `#C6F432` as conversion on `#111` charcoal.
+- Keep brand **Talent Desk** and lime `#A3E635` as conversion on `#08080a` deep glass canvas.
 - Portal `Modal` / `Drawer` to `document.body`. Do not put CSS `filter` on `PageTransition`.
-- Liquid glass lives on leaf panes/buttons only (`GlassPanel`, `Button variant="glass"`, glass `Modal`) via `src/lib/liquid-glass.js` — never on page shells.
+- Liquid glass lives on leaf panes/buttons only (`GlassPanel`, `Button variant="glass"`, glass `Modal`) via `@ybouane/liquidglass` (Apple LiquidGlass skill; vendored at `vendor/ybouane-liquidglass`) — never on page shells.
 - Keep SFX muted by default; honor `prefers-reduced-motion`.
 - Migrate missing candidate fields to `null` on load/import — do not wipe older rows.
 - Confirm candidate delete by name; cascade interviews + earnings; leave linked offers.

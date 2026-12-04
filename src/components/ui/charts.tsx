@@ -71,8 +71,8 @@ export function NeonAreaChart({
         <AreaChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#C6F432" stopOpacity={0.45} />
-              <stop offset="100%" stopColor="#C6F432" stopOpacity={0} />
+              <stop offset="0%" stopColor="#A3E635" stopOpacity={0.45} />
+              <stop offset="100%" stopColor="#A3E635" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#F4B183" stopOpacity={0.4} />
@@ -109,13 +109,13 @@ export function NeonAreaChart({
           <Area
             type="monotone"
             dataKey={aKey}
-            stroke="#C6F432"
+            stroke="#A3E635"
             fill="url(#gCyan)"
             strokeWidth={3}
             isAnimationActive
             animationDuration={1100}
             animationEasing="ease-out"
-            style={{ filter: 'drop-shadow(0 0 6px rgba(198,244,50,0.65))' }}
+            style={{ filter: 'drop-shadow(0 0 6px rgba(163,230,53,0.65))' }}
           />
           <Area
             type="monotone"
@@ -148,7 +148,7 @@ export function NeonBarChart({
         <BarChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#C6F432" />
+              <stop offset="0%" stopColor="#A3E635" />
               <stop offset="100%" stopColor="#F4B183" />
             </linearGradient>
           </defs>
@@ -193,7 +193,7 @@ export function NeonBarChart({
   )
 }
 
-const DONUT_COLORS = ['#C6F432', '#F4B183', '#7C3AED', '#10B981', '#F59E0B', '#F43F5E']
+const DONUT_COLORS = ['#A3E635', '#F4B183', '#7C3AED', '#10B981', '#F59E0B', '#F43F5E']
 
 export function NeonDonut({
   data,

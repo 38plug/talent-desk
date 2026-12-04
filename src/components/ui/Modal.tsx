@@ -3,11 +3,11 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import {
-  DESK_GLASS,
+  DESK_GLASS_MODAL,
   prefersReducedTransparency,
   useCompactGlassViewport,
+  useYbouaneGlass,
 } from '@/hooks/useLiquidGlass'
-import { createGlass, type GlassController } from '@/lib/liquid-glass.js'
 import { springSnappy } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { Button } from './Button'
@@ -46,11 +46,34 @@ export function Modal({
 }) {
   const reduce = useReducedMotion()
   const compact = useCompactGlassViewport()
-  const panelRef = useRef<HTMLDivElement | null>(null)
-  const glassCtrl = useRef<GlassController | null>(null)
-  const useRefraction = Boolean(
-    glass && !compact && !reduce && !prefersReducedTransparency(),
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const glassRef = useRef<HTMLDivElement | null>(null)
+  const useWebGL = Boolean(
+    glass && open && !reduce && !prefersReducedTransparency(),
   )
+
+  const config = {
+    ...DESK_GLASS_MODAL,
+    ...(compact
+      ? {
+          blurAmount: 0.6,
+          refraction: 0.22,
+          chromAberration: 0.015,
+          edgeHighlight: 0.04,
+          specular: 0.02,
+          fresnel: 0.32,
+          zRadius: 10,
+        }
+      : null),
+  }
+
+  const live = useYbouaneGlass({
+    rootRef,
+    glassRef,
+    enabled: useWebGL,
+    config,
+    force: true,
+  })
 
   useEffect(() => {
     if (!open) return
@@ -64,32 +87,6 @@ export function Modal({
       lockBodyScroll(false)
     }
   }, [open, onClose])
-
-  useEffect(() => {
-    if (!open || !useRefraction) return
-    const host = panelRef.current
-    if (!host) return
-
-    const ctrl = createGlass(host, {
-      mode: 'backdrop',
-      ...DESK_GLASS,
-      refraction: 16,
-      bezel: 0.26,
-      chroma: 0.05,
-      specular: 0.32,
-      fallback: 'blur(28px) saturate(1.7)',
-    })
-    glassCtrl.current = ctrl
-    ctrl.flush()
-    const ro = new ResizeObserver(() => ctrl.flush())
-    ro.observe(host)
-
-    return () => {
-      ctrl.destroy()
-      glassCtrl.current = null
-      ro.disconnect()
-    }
-  }, [open, useRefraction])
 
   if (typeof document === 'undefined') return null
 
@@ -114,59 +111,108 @@ export function Modal({
   return createPortal(
     <AnimatePresence>
       {open ? (
-        <motion.div
-          key="modal-root"
-          className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto overscroll-none bg-black/75 p-4 sm:p-6"
-          role="presentation"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0.01 : 0.2 }}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) onClose()
-          }}
-        >
+        glass ? (
           <motion.div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-            initial={enterExit.initial}
-            animate={enterExit.animate}
-            exit={enterExit.exit}
-            transition={reduce ? { duration: 0.01 } : springSnappy}
-            className={cn(
-              'relative my-auto flex w-full flex-col rounded-[20px] border border-border bg-surface shadow-2xl',
-              'max-h-[min(90vh,calc(100dvh-2rem))]',
-              glass &&
-                cn(
-                  'liquid-glass-host isolate overflow-hidden border-lime/25 bg-transparent shadow-[0_0_0_1px_rgb(198_244_50/0.12),0_24px_64px_rgb(0_0_0/0.55)]',
-                  (compact || !useRefraction) && 'liquid-glass-host--frost',
-                ),
-              wide ? 'max-w-2xl' : 'max-w-lg',
-              className,
-            )}
-            onMouseDown={(e) => e.stopPropagation()}
+            key="modal-glass-root"
+            ref={rootRef}
+            className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto overscroll-none p-4 sm:p-6"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0.01 : 0.2 }}
           >
-            {glass ? (
-              <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]" aria-hidden>
+            {/* Sibling of glass — captured for real refraction */}
+            <button
+              type="button"
+              aria-label="Close dialog"
+              className="absolute inset-0 bg-black/75"
+              onClick={onClose}
+            />
+            <motion.div
+              ref={glassRef}
+              data-glass="true"
+              role="dialog"
+              aria-modal="true"
+              aria-label={title}
+              initial={enterExit.initial}
+              animate={enterExit.animate}
+              exit={enterExit.exit}
+              transition={reduce ? { duration: 0.01 } : springSnappy}
+              className={cn(
+                'liquid-glass-host relative z-10 my-auto flex w-full flex-col rounded-[20px] border border-lime/25',
+                'max-h-[min(90vh,calc(100dvh-2rem))]',
+                'shadow-[0_0_0_1px_rgb(198_244_50/0.12),0_24px_64px_rgb(0_0_0/0.55)]',
+                !live && 'liquid-glass-host--frost',
+                live && 'liquid-glass-host--webgl',
+                wide ? 'max-w-2xl' : 'max-w-lg',
+                className,
+              )}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              <div
+                className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit]"
+                aria-hidden
+              >
                 <div className="td-glass-tint absolute inset-0 rounded-[inherit]" />
                 <div className="td-glass-rim absolute inset-0 rounded-[inherit]" />
               </div>
-            ) : null}
-            <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
-                <h2 className="text-lg font-bold text-ink sm:text-xl">{title}</h2>
-                <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
-                  <X className="h-4 w-4" />
-                </Button>
+              <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
+                  <h2 className="text-lg font-bold text-ink sm:text-xl">{title}</h2>
+                  <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 sm:py-6">
+                  {children}
+                </div>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 sm:py-6">
-                {children}
-              </div>
-            </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
+        ) : (
+          <motion.div
+            key="modal-root"
+            className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto overscroll-none bg-black/75 p-4 sm:p-6"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0.01 : 0.2 }}
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) onClose()
+            }}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={title}
+              initial={enterExit.initial}
+              animate={enterExit.animate}
+              exit={enterExit.exit}
+              transition={reduce ? { duration: 0.01 } : springSnappy}
+              className={cn(
+                'relative my-auto flex w-full flex-col rounded-[20px] border border-border bg-surface shadow-2xl',
+                'max-h-[min(90vh,calc(100dvh-2rem))]',
+                wide ? 'max-w-2xl' : 'max-w-lg',
+                className,
+              )}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
+                  <h2 className="text-lg font-bold text-ink sm:text-xl">{title}</h2>
+                  <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 sm:py-6">
+                  {children}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )
       ) : null}
     </AnimatePresence>,
     document.body,

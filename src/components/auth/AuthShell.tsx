@@ -54,18 +54,15 @@ export function AuthShell({
         animate="show"
       >
         <motion.div className="mb-8 text-center" variants={reduce ? undefined : fadeUp}>
-          <div className="mx-auto mb-4 flex justify-center">
-            <BrandLogo size="md" pulse />
+          <div className="mx-auto mb-3 flex justify-center">
+            <BrandLogo size="lg" variant="lockup" pulse />
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink text-glow-lime">{APP_NAME}</h1>
-          <p className="floating-label mt-2 text-sm">{APP_TAGLINE}</p>
+          <h1 className="sr-only">{APP_NAME}</h1>
+          <p className="floating-label mt-1 text-sm">{APP_TAGLINE}</p>
         </motion.div>
 
         <motion.div variants={reduce ? undefined : fadeScale}>
-          <GlassPanel
-            className="card-glow relative overflow-hidden p-7 shadow-[0_0_80px_rgb(198_244_50/0.12)]"
-            optics={{ refraction: 24, bezel: 0.34, chroma: 0.06, specular: 0.4, blur: 2.8 }}
-          >
+          <GlassPanel className="relative overflow-hidden p-7">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-lime/15 blur-3xl" />
             <div className="relative">{children}</div>
           </GlassPanel>

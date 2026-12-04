@@ -1,42 +1,28 @@
-import { forwardRef, useEffect, useRef, type ButtonHTMLAttributes } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import {
-  DESK_GLASS_BUTTON,
-  prefersReducedTransparency,
-  useCompactGlassViewport,
-} from '@/hooks/useLiquidGlass'
-import { createGlass, type GlassController } from '@/lib/liquid-glass.js'
+import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { playSfx } from '@/lib/sfx'
 import { cn } from '@/lib/utils'
 
 const variants = {
   primary:
-    'bg-lime text-canvas hover:bg-lime-glow shadow-[0_0_20px_rgb(198_244_50/0.35)] border-transparent',
+    'bg-lime text-canvas hover:bg-lime-glow rounded-full border-transparent shadow-[0_0_24px_rgb(163_230_53/0.4),0_8px_20px_rgb(0_0_0/0.35)]',
   secondary:
-    'bg-surface-raised text-ink border-border hover:border-border-strong hover:bg-surface-hover',
-  /** Liquid glass chrome — frost on mobile, backdrop lens on desktop. */
+    'bg-[rgb(12_12_16/0.55)] text-ink border-[rgb(163_230_53/0.22)] backdrop-blur-xl hover:border-lime/40 hover:bg-[rgb(12_12_16/0.7)]',
+  /** Frosted glass chrome — CSS only (matches Pedro Overview rebuild). */
   glass:
-    'liquid-glass-host relative isolate overflow-hidden border-white/12 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] hover:border-lime/35',
+    'glass-card !rounded-full border-[rgb(163_230_53/0.28)] text-ink hover:border-lime/45',
   ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-white/5 border-transparent',
   danger: 'bg-rose/15 text-rose border-rose/30 hover:bg-rose/25',
   cyan: 'bg-cyan text-canvas hover:bg-cyan-glow border-transparent glow-cyan',
   magenta: 'bg-magenta text-white hover:bg-magenta-glow border-transparent glow-magenta',
-  lime: 'bg-lime text-canvas hover:bg-lime-glow border-transparent glow-lime',
+  lime: 'bg-lime text-canvas hover:bg-lime-glow border-transparent glow-lime rounded-full',
 } as const
 
 const sizes = {
-  sm: 'h-8 px-3 text-xs rounded-[10px]',
-  md: 'h-10 px-4 text-sm rounded-[12px]',
-  lg: 'h-11 px-5 text-sm rounded-[12px]',
-  icon: 'h-10 w-10 rounded-[12px] p-0',
+  sm: 'h-8 px-3 text-xs rounded-full',
+  md: 'h-10 px-4 text-sm rounded-full',
+  lg: 'h-11 px-5 text-sm rounded-full',
+  icon: 'h-10 w-10 rounded-full p-0',
 } as const
-
-const glassRadius: Record<keyof typeof sizes, number> = {
-  sm: 10,
-  md: 12,
-  lg: 12,
-  icon: 12,
-}
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: keyof typeof variants
@@ -44,6 +30,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   sfx?: boolean
 }
 
+/** Primary = solid lime + soft glow; glass = CSS frost (no WebGL). */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -60,42 +47,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const localRef = useRef<HTMLButtonElement | null>(null)
-    const glassRef = useRef<GlassController | null>(null)
-    const reduceMotion = useReducedMotion()
-    const compact = useCompactGlassViewport()
-    const liquid = variant === 'glass'
-    const useRefraction = liquid && !compact && !disabled && !reduceMotion && !prefersReducedTransparency()
-
-    useEffect(() => {
-      const host = localRef.current
-      if (!host || !useRefraction) return
-
-      const glass = createGlass(host, {
-        mode: 'backdrop',
-        ...DESK_GLASS_BUTTON,
-        radius: glassRadius[size],
-        fallback: 'blur(16px) saturate(1.5)',
-      })
-      glassRef.current = glass
-      glass.flush()
-      const ro = new ResizeObserver(() => glass.flush())
-      ro.observe(host)
-
-      return () => {
-        glass.destroy()
-        glassRef.current = null
-        ro.disconnect()
-      }
-    }, [useRefraction, size])
-
     return (
       <button
-        ref={(node) => {
-          localRef.current = node
-          if (typeof ref === 'function') ref(node)
-          else if (ref) ref.current = node
-        }}
+        ref={ref}
         type={type}
         disabled={disabled}
         className={cn(
@@ -103,7 +57,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           'disabled:pointer-events-none disabled:opacity-45',
           variants[variant],
           sizes[size],
-          liquid && (compact || !useRefraction) && 'liquid-glass-host--frost',
           className,
         )}
         onMouseEnter={(e) => {
@@ -116,17 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         }}
         {...props}
       >
-        {liquid ? (
-          <>
-            <span className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]" aria-hidden>
-              <span className="td-glass-tint absolute inset-0 rounded-[inherit]" />
-              <span className="td-glass-rim absolute inset-0 rounded-[inherit]" />
-            </span>
-            <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
-          </>
-        ) : (
-          children
-        )}
+        {children}
       </button>
     )
   },

@@ -56,7 +56,7 @@ function computePanelBox(anchor: DOMRect): PanelBox {
  * Panel portals to `document.body` — header `backdrop-blur` would otherwise make
  * `position:fixed` resolve against the header (clipping on phones, overflowing on desktop).
  */
-export function HeaderNotifications() {
+export function HeaderNotifications({ forceBadge }: { forceBadge?: number } = {}) {
   const { data: activities = [] } = useQuery({
     queryKey: ['activities'],
     queryFn: () => fetchActivities(40),
@@ -88,9 +88,12 @@ export function HeaderNotifications() {
   }, [activities])
 
   const unread = useMemo(() => {
-    if (!seenAt) return notifyItems.length
-    return notifyItems.filter((a) => a.createdAt > seenAt).length
-  }, [notifyItems, seenAt])
+    const live = !seenAt
+      ? notifyItems.length
+      : notifyItems.filter((a) => a.createdAt > seenAt).length
+    if (forceBadge != null && live === 0) return forceBadge
+    return live
+  }, [notifyItems, seenAt, forceBadge])
 
   useEffect(() => {
     if (unread > prevUnread.current && unread > 0) {
@@ -160,7 +163,7 @@ export function HeaderNotifications() {
             ref={panelRef}
             role="dialog"
             aria-label="Desk notifications"
-            className="fixed z-[60] max-h-[min(24rem,calc(100dvh-5rem))] overflow-hidden rounded-[16px] border border-border bg-canvas-raised/95 shadow-[0_16px_48px_rgb(0_0_0/0.45)] backdrop-blur-xl"
+            className="glass-card fixed z-[60] max-h-[min(24rem,calc(100dvh-5rem))] overflow-hidden rounded-[16px]"
             style={{
               top: panelBox.top,
               left: panelBox.left,
@@ -224,7 +227,7 @@ export function HeaderNotifications() {
       <button
         ref={buttonRef}
         type="button"
-        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/80 text-ink-muted transition hover:border-lime/35 hover:text-lime sm:h-10 sm:w-10"
+        className="glass-inset relative flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition hover:border-lime/40 hover:text-lime sm:h-10 sm:w-10"
         aria-label={unread ? `${unread} new notifications` : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -232,7 +235,7 @@ export function HeaderNotifications() {
       >
         <Bell className="h-4 w-4" />
         {unread > 0 ? (
-          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(198_244_50/0.55)]">
+          <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[10px] font-bold text-canvas shadow-[0_0_12px_rgb(163_230_53/0.55)]">
             {unread > 9 ? '9+' : unread}
           </span>
         ) : null}
